@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Synth AI — Series B Deck (Pure Backend Output)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; padding: 60px 0; display: flex; flex-direction: column; align-items: center; gap: 48px; }
+.slide-wrapper { position: relative; width: 960px; height: 540px; overflow: hidden; border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,0.6); }
+.slide-label { color: #555; font-family: monospace; font-size: 11px; margin-bottom: -40px; margin-top: 8px; }
+h1 { color: #fff; font-family: Inter, sans-serif; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; opacity: 0.6; }
+</style>
+</head>
+<body>
+<h1>Synth AI — Series B (Backend Compiled HTML, No Frontend)</h1>
+<div class="slide-label">Slide 1 — CinematicHero — title</div>
+<div class="slide-wrapper" id="slide-0">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-0 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide-error { color: var(--color-danger); padding: 24px; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="CinematicHero" id="slide-000" data-motion-protocol="barise.motion.v1" data-motion-preset="title" data-motion-style-preset="founder-cover-reveal" data-motion-duration-ms="900" data-poster-frame-ms="828" data-layer-count="1" data-seek-protocol="barise.motion.v1"><div class="slide-error" role="alert" data-kit="CinematicHero">Unknown kit component: CinematicHero</div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 900, "entries": [], "motion_spec": {"poster_frame": {"progress": 0.92, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 828}, "preset": "title", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.46, "time_ms": 414}, {"label": "poster", "progress": 0.92, "time_ms": 828}, {"label": "final", "progress": 1.0, "time_ms": 900}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 1}, "spring_timeline": {"animation_ir_fingerprint": "9b031faec8da", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "0ms", "--barise-spring-total-duration": "275ms"}, "entry_duration_ms": 0, "fingerprint": "1a015cc04bad", "kind": "barise.v4.spring_timeline", "node_count": 1, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 0, "delay_gap_multiplier": 0, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 275, "version": 1}, "style_preset": "founder-cover-reveal"}, "poster_ms": 828};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 2 — FeatureGrid — problem</div>
+<div class="slide-wrapper" id="slide-1">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-1 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-lift { from { transform: translate3d(0, 0, 0); box-shadow: var(--lift-shadow-from, 0 0 0 rgba(0,0,0,0)); } to { transform: translate3d(0, -3px, 0); box-shadow: var(--lift-shadow-to, 0 8px 18px rgba(0,0,0,0.18)); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.380s ease-out 0.060s 1 both; }
+.ir-anim-entry-features { animation: ir-fade-up 0.420s ease-out 0.200s 1 both; }
+.ir-anim-hover-card { animation: ir-lift 0.180s ease-out 0.000s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="FeatureGrid" id="slide-001" data-motion-protocol="barise.motion.v1" data-motion-preset="problem" data-motion-style-preset="problem-tension-reveal" data-motion-duration-ms="1180" data-poster-frame-ms="1038" data-layer-count="8" data-seek-protocol="barise.motion.v1"><div class="fg-head ir-anim-entry-headline"><h2 class="slide-h2">Static Lists Go Stale</h2><p class="slide-sub">The market moves faster than your CRM can update.</p></div><div class="fg-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));"><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></div><div class="fg-title">One-Sided Fit Wastes Effort</div><div class="fg-desc">You reach out without knowing if their mandate aligns.</div></div><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></div><div class="fg-title">Evidence Is Rarely Attached</div><div class="fg-desc">Deal memos lack the specific signals that triggered contact.</div></div></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 1180, "entries": [{"delay_ms": 60, "duration_ms": 380, "id": "entry-headline", "target": "headline"}, {"delay_ms": 200, "duration_ms": 420, "id": "entry-features", "target": "features"}], "motion_spec": {"poster_frame": {"progress": 0.8797, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 1038}, "preset": "problem", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.4398, "time_ms": 519}, {"label": "poster", "progress": 0.8797, "time_ms": 1038}, {"label": "final", "progress": 1.0, "time_ms": 1180}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 5}, "spring_timeline": {"animation_ir_fingerprint": "6396f99ed23d", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "700ms", "--barise-spring-total-duration": "700ms"}, "entry_duration_ms": 700, "fingerprint": "11a5f98192dc", "kind": "barise.v4.spring_timeline", "node_count": 5, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}, {"aliases": ["card"], "css_variables": {"--barise-layer-damping": "22.88", "--barise-layer-delay": "0ms", "--barise-layer-duration": "315ms", "--barise-layer-easing": "cubic-bezier(0.16, 1, 0.32, 1)", "--barise-layer-mass": "0.9", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "178.6", "--barise-layer-x": "0px", "--barise-layer-y": "3px"}, "delay_ms": 0, "duration_ms": 315, "easing": "ease-out", "element_id": "card", "id": "hover-card", "motion_props": {"animate": {"y": -3}, "initial": {"y": 0}, "transition": {"damping": 22.88, "delay": 0.0, "duration": 0.315, "mass": 0.9, "stiffness": 178.6, "type": "spring"}}, "phase": "hover", "physics": {"damping": 22.88, "mass": 0.9, "stiffness": 178.6}, "settle_duration_ms": 315, "source_duration_ms": 180, "target": "card", "transition_type": "lift", "trigger": "on_hover"}, {"aliases": ["headline"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "60ms", "--barise-layer-duration": "380ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 60, "duration_ms": 380, "easing": "ease-out", "element_id": "headline", "id": "entry-headline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.06, "duration": 0.38, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 380, "target": "headline", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.0", "bullets.0", "bullet.0", "items.0", "item.0", "cards.0", "card.0"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "200ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 200, "duration_ms": 420, "easing": "ease-out", "element_id": "features.0", "id": "entry-features-0", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.2, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 0, "stagger_ms": 80, "target": "features.0", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.1", "bullets.1", "bullet.1", "items.1", "item.1", "cards.1", "card.1"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "280ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 280, "duration_ms": 420, "easing": "ease-out", "element_id": "features.1", "id": "entry-features-1", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.28, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 1, "stagger_ms": 80, "target": "features.1", "transition_type": "fade-up", "trigger": "on_mount"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 80, "delay_gap_multiplier": 80, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 700, "version": 1}, "style_preset": "problem-tension-reveal"}, "poster_ms": 1038};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 3 — BentoGrid — solution</div>
+<div class="slide-wrapper" id="slide-2">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-2 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="BentoGrid" id="slide-002" data-motion-protocol="barise.motion.v1" data-motion-preset="solution" data-motion-style-preset="solution-build" data-motion-duration-ms="900" data-poster-frame-ms="810" data-layer-count="11" data-seek-protocol="barise.motion.v1"><div class="fg-head"><h2 class="slide-h2">Match via Mutual Mandate</h2><p class="slide-sub">We built a live stream of reciprocal fits, not a static list.</p></div><div class="fg-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));"></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 900, "entries": [], "motion_spec": {"poster_frame": {"progress": 0.9, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 810}, "preset": "solution", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.45, "time_ms": 405}, {"label": "poster", "progress": 0.9, "time_ms": 810}, {"label": "final", "progress": 1.0, "time_ms": 900}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 1}, "spring_timeline": {"animation_ir_fingerprint": "ce3d8c21e890", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "0ms", "--barise-spring-total-duration": "275ms"}, "entry_duration_ms": 0, "fingerprint": "0fefb91fa1b8", "kind": "barise.v4.spring_timeline", "node_count": 1, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 0, "delay_gap_multiplier": 0, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 275, "version": 1}, "style_preset": "solution-build"}, "poster_ms": 810};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 4 — TimelineBlock — how_it_works</div>
+<div class="slide-wrapper" id="slide-3">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-3 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.timeline-head { margin-bottom: calc(var(--space-section-gap) * 0.6); }
+.timeline { position: relative; flex: 1; align-items: flex-start; gap: calc(var(--space-gap) * 1.5); }
+.timeline[data-orient="horizontal"] { display: grid; }
+.timeline[data-orient="vertical"]   { display: flex; flex-direction: column; }
+.timeline-track {
+  position: absolute; z-index: 0;
+  background: color-mix(in oklch, var(--color-text-muted) 40%, transparent);
+}
+.timeline[data-orient="horizontal"] .timeline-track { left: 0; right: 0; top: 12px; height: 2px; }
+.timeline[data-orient="vertical"]   .timeline-track { left: 11px; top: 0; bottom: 0; width: 2px; }
+.timeline-item {
+  position: relative; display: flex; gap: 10px; z-index: 1;
+}
+.timeline[data-orient="horizontal"] .timeline-item { flex-direction: column; align-items: flex-start; }
+.timeline[data-orient="vertical"]   .timeline-item { flex-direction: row;    align-items: flex-start; gap: 16px; }
+.timeline-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--color-primary); flex-shrink: 0;
+}
+.timeline-dot.done    { background: var(--color-primary); }
+.timeline-dot.pending { background: var(--color-surface); }
+.timeline-date {
+  font-size: var(--type-caption); color: var(--color-primary);
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.timeline-title {
+  margin-top: 4px; font-family: var(--font-heading);
+  font-size: var(--type-h3); font-weight: 600; color: var(--color-text-primary);
+}
+.timeline-desc {
+  margin-top: 4px; font-size: var(--type-body);
+  color: var(--color-text-secondary); max-width: 32ch;
+}
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-slide-in { from { opacity: 0; transform: translate3d(-24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.380s ease-out 0.060s 1 both; }
+.ir-anim-entry-milestones { animation: ir-slide-in 0.420s ease-out 0.200s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="TimelineBlock" id="slide-003" data-motion-protocol="barise.motion.v1" data-motion-preset="architecture" data-motion-style-preset="architecture-trace" data-motion-duration-ms="1380" data-poster-frame-ms="1311" data-layer-count="12" data-seek-protocol="barise.motion.v1"><div class="timeline-head ir-anim-entry-headline"><h2 class="slide-h2">Three-Step Pipeline To Fit</h2><p class="slide-sub">From raw profile data to a ranked, evidence-backed match card.</p></div><div class="timeline" data-orient="horizontal" style="grid-template-columns: repeat(3, minmax(0, 1fr));"><div class="timeline-track"></div><div class="timeline-item ir-anim-entry-milestones"><div class="timeline-dot pending"></div><div class="timeline-body"><div class="timeline-date">01</div><div class="timeline-title">Hybrid Retrieval</div><div class="timeline-desc">Fetch 1000s of profiles using vector + keyword search.</div></div></div><div class="timeline-item ir-anim-entry-milestones"><div class="timeline-dot pending"></div><div class="timeline-body"><div class="timeline-date">02</div><div class="timeline-title">Reciprocal Reranking</div><div class="timeline-desc">Score each lead against your fund&#x27;s active mandate.</div></div></div><div class="timeline-item ir-anim-entry-milestones"><div class="timeline-dot pending"></div><div class="timeline-body"><div class="timeline-date">03</div><div class="timeline-title">Evidence-Linked Streaming</div><div class="timeline-desc">Persist matches with attached signals and stream to UI.</div></div></div></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 1380, "entries": [{"delay_ms": 60, "duration_ms": 380, "id": "entry-headline", "target": "headline"}, {"delay_ms": 200, "duration_ms": 420, "id": "entry-milestones", "target": "milestones"}], "motion_spec": {"poster_frame": {"progress": 0.95, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 1311}, "preset": "architecture", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.4746, "time_ms": 655}, {"label": "poster", "progress": 0.95, "time_ms": 1311}, {"label": "final", "progress": 1.0, "time_ms": 1380}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 5}, "spring_timeline": {"animation_ir_fingerprint": "73016af89924", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "860ms", "--barise-spring-total-duration": "860ms"}, "entry_duration_ms": 860, "fingerprint": "f3f3025c6f6e", "kind": "barise.v4.spring_timeline", "node_count": 5, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}, {"aliases": ["headline"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "60ms", "--barise-layer-duration": "380ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 60, "duration_ms": 380, "easing": "ease-out", "element_id": "headline", "id": "entry-headline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.06, "duration": 0.38, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 380, "target": "headline", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["milestones.0", "timeline.0", "event.0"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "200ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.16, 1, 0.32, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "173.9", "--barise-layer-x": "-24px", "--barise-layer-y": "0px"}, "delay_ms": 200, "duration_ms": 420, "easing": "ease-out", "element_id": "milestones.0", "id": "entry-milestones-0", "motion_props": {"animate": {"opacity": 1, "x": 0}, "initial": {"opacity": 0, "x": -24}, "transition": {"damping": 24.96, "delay": 0.2, "duration": 0.42, "mass": 1.0, "stiffness": 173.9, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 173.9}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 0, "stagger_ms": 120, "target": "milestones.0", "transition_type": "slide-in", "trigger": "on_mount"}, {"aliases": ["milestones.1", "timeline.1", "event.1"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "320ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.16, 1, 0.32, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "173.9", "--barise-layer-x": "-24px", "--barise-layer-y": "0px"}, "delay_ms": 320, "duration_ms": 420, "easing": "ease-out", "element_id": "milestones.1", "id": "entry-milestones-1", "motion_props": {"animate": {"opacity": 1, "x": 0}, "initial": {"opacity": 0, "x": -24}, "transition": {"damping": 24.96, "delay": 0.32, "duration": 0.42, "mass": 1.0, "stiffness": 173.9, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 173.9}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 1, "stagger_ms": 120, "target": "milestones.1", "transition_type": "slide-in", "trigger": "on_mount"}, {"aliases": ["milestones.2", "timeline.2", "event.2"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "440ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.16, 1, 0.32, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "173.9", "--barise-layer-x": "-24px", "--barise-layer-y": "0px"}, "delay_ms": 440, "duration_ms": 420, "easing": "ease-out", "element_id": "milestones.2", "id": "entry-milestones-2", "motion_props": {"animate": {"opacity": 1, "x": 0}, "initial": {"opacity": 0, "x": -24}, "transition": {"damping": 24.96, "delay": 0.44, "duration": 0.42, "mass": 1.0, "stiffness": 173.9, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 173.9}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 2, "stagger_ms": 120, "target": "milestones.2", "transition_type": "slide-in", "trigger": "on_mount"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 120, "delay_gap_multiplier": 120, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 860, "version": 1}, "style_preset": "architecture-trace"}, "poster_ms": 1311};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 5 — TitleHero — market</div>
+<div class="slide-wrapper" id="slide-4">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-4 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide[data-variant="gradient"] {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-background);
+}
+.slide[data-variant="image"] { background: var(--color-background); }
+.slide-bleed-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.slide-bleed-scrim {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 100%);
+}
+.slide-logo {
+  position: absolute; top: var(--space-margin); left: var(--space-margin);
+  height: 36px; width: auto; z-index: 1;
+}
+.slide-titlehero-stack {
+  position: relative; z-index: 1; max-width: 24ch;
+  display: flex; flex-direction: column; gap: calc(var(--space-gap) * 1.4);
+}
+.slide-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-weight: var(--weight-heading, 700);
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0;
+}
+.slide[data-variant="image"] .slide-display { color: #fff; }
+.slide-sub {
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  color: var(--color-text-secondary);
+  font-weight: 400; line-height: 1.35; max-width: 80ch; margin: 0;
+}
+.slide[data-variant="image"] .slide-sub { color: rgba(255,255,255,.82); }
+.slide-eyebrow { display: block; }
+.slide-footer {
+  position: absolute; bottom: var(--space-margin);
+  left: var(--space-margin); right: var(--space-margin);
+  display: flex; justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption); letter-spacing: 0.04em;
+  z-index: 1;
+}
+.slide[data-variant="image"] .slide-footer { color: rgba(255,255,255,.7); }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.520s ease-out 0.080s 1 both; }
+.ir-anim-entry-subheadline { animation: ir-fade-up 0.480s ease-out 0.240s 1 both; }
+.ir-anim-entry-eyebrow { animation: ir-fade 0.360s linear 0.040s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="TitleHero" data-variant="gradient" id="slide-004" data-motion-protocol="barise.motion.v1" data-motion-preset="title" data-motion-style-preset="founder-cover-reveal" data-motion-duration-ms="1440" data-poster-frame-ms="1325" data-layer-count="1" data-seek-protocol="barise.motion.v1"><div class="slide-titlehero-stack"><h1 class="slide-headline ir-anim-entry-headline slide-display">Data Required</h1></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 1440, "entries": [{"delay_ms": 80, "duration_ms": 520, "id": "entry-headline", "target": "headline"}, {"delay_ms": 240, "duration_ms": 480, "id": "entry-subheadline", "target": "subheadline"}, {"delay_ms": 40, "duration_ms": 360, "id": "entry-eyebrow", "target": "eyebrow"}], "motion_spec": {"poster_frame": {"progress": 0.9201, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 1325}, "preset": "title", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.4597, "time_ms": 662}, {"label": "poster", "progress": 0.9201, "time_ms": 1325}, {"label": "final", "progress": 1.0, "time_ms": 1440}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 4}, "spring_timeline": {"animation_ir_fingerprint": "25af3cbdefae", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "720ms", "--barise-spring-total-duration": "720ms"}, "entry_duration_ms": 720, "fingerprint": "1ff09f9ee9e4", "kind": "barise.v4.spring_timeline", "node_count": 4, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}, {"aliases": ["eyebrow"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "40ms", "--barise-layer-duration": "360ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 40, "duration_ms": 360, "easing": "linear", "element_id": "eyebrow", "id": "entry-eyebrow", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.04, "duration": 0.36, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "entry", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 360, "target": "eyebrow", "transition_type": "fade", "trigger": "on_mount"}, {"aliases": ["headline"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "80ms", "--barise-layer-duration": "520ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 80, "duration_ms": 520, "easing": "ease-out", "element_id": "headline", "id": "entry-headline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.08, "duration": 0.52, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 520, "target": "headline", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["subheadline", "copy"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "240ms", "--barise-layer-duration": "480ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 240, "duration_ms": 480, "easing": "ease-out", "element_id": "subheadline", "id": "entry-subheadline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.24, "duration": 0.48, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 480, "target": "subheadline", "transition_type": "fade-up", "trigger": "on_mount"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 0, "delay_gap_multiplier": 0, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 720, "version": 1}, "style_preset": "founder-cover-reveal"}, "poster_ms": 1325};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 6 — BentoGrid — business_model</div>
+<div class="slide-wrapper" id="slide-5">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-5 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="BentoGrid" id="slide-005" data-motion-protocol="barise.motion.v1" data-motion-preset="default" data-motion-style-preset="content-stagger" data-motion-duration-ms="900" data-poster-frame-ms="792" data-layer-count="11" data-seek-protocol="barise.motion.v1"><div class="fg-head"><h2 class="slide-h2">Data Required</h2><p class="slide-sub">Provide 3 missing data point(s).</p></div><div class="fg-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));"></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 900, "entries": [], "motion_spec": {"poster_frame": {"progress": 0.88, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 792}, "preset": "default", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.44, "time_ms": 396}, {"label": "poster", "progress": 0.88, "time_ms": 792}, {"label": "final", "progress": 1.0, "time_ms": 900}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 1}, "spring_timeline": {"animation_ir_fingerprint": "ce3d8c21e890", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "0ms", "--barise-spring-total-duration": "275ms"}, "entry_duration_ms": 0, "fingerprint": "0fefb91fa1b8", "kind": "barise.v4.spring_timeline", "node_count": 1, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 0, "delay_gap_multiplier": 0, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 275, "version": 1}, "style_preset": "content-stagger"}, "poster_ms": 792};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 7 — TitleHero — competition</div>
+<div class="slide-wrapper" id="slide-6">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-6 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide[data-variant="gradient"] {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-background);
+}
+.slide[data-variant="image"] { background: var(--color-background); }
+.slide-bleed-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.slide-bleed-scrim {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 100%);
+}
+.slide-logo {
+  position: absolute; top: var(--space-margin); left: var(--space-margin);
+  height: 36px; width: auto; z-index: 1;
+}
+.slide-titlehero-stack {
+  position: relative; z-index: 1; max-width: 24ch;
+  display: flex; flex-direction: column; gap: calc(var(--space-gap) * 1.4);
+}
+.slide-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-weight: var(--weight-heading, 700);
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0;
+}
+.slide[data-variant="image"] .slide-display { color: #fff; }
+.slide-sub {
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  color: var(--color-text-secondary);
+  font-weight: 400; line-height: 1.35; max-width: 80ch; margin: 0;
+}
+.slide[data-variant="image"] .slide-sub { color: rgba(255,255,255,.82); }
+.slide-eyebrow { display: block; }
+.slide-footer {
+  position: absolute; bottom: var(--space-margin);
+  left: var(--space-margin); right: var(--space-margin);
+  display: flex; justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption); letter-spacing: 0.04em;
+  z-index: 1;
+}
+.slide[data-variant="image"] .slide-footer { color: rgba(255,255,255,.7); }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.520s ease-out 0.080s 1 both; }
+.ir-anim-entry-subheadline { animation: ir-fade-up 0.480s ease-out 0.240s 1 both; }
+.ir-anim-entry-eyebrow { animation: ir-fade 0.360s linear 0.040s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="TitleHero" data-variant="gradient" id="slide-006" data-motion-protocol="barise.motion.v1" data-motion-preset="title" data-motion-style-preset="founder-cover-reveal" data-motion-duration-ms="1440" data-poster-frame-ms="1325" data-layer-count="1" data-seek-protocol="barise.motion.v1"><div class="slide-titlehero-stack"><h1 class="slide-headline ir-anim-entry-headline slide-display">Data Required</h1></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 1440, "entries": [{"delay_ms": 80, "duration_ms": 520, "id": "entry-headline", "target": "headline"}, {"delay_ms": 240, "duration_ms": 480, "id": "entry-subheadline", "target": "subheadline"}, {"delay_ms": 40, "duration_ms": 360, "id": "entry-eyebrow", "target": "eyebrow"}], "motion_spec": {"poster_frame": {"progress": 0.9201, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 1325}, "preset": "title", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.4597, "time_ms": 662}, {"label": "poster", "progress": 0.9201, "time_ms": 1325}, {"label": "final", "progress": 1.0, "time_ms": 1440}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 4}, "spring_timeline": {"animation_ir_fingerprint": "25af3cbdefae", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "720ms", "--barise-spring-total-duration": "720ms"}, "entry_duration_ms": 720, "fingerprint": "1ff09f9ee9e4", "kind": "barise.v4.spring_timeline", "node_count": 4, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}, {"aliases": ["eyebrow"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "40ms", "--barise-layer-duration": "360ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 40, "duration_ms": 360, "easing": "linear", "element_id": "eyebrow", "id": "entry-eyebrow", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.04, "duration": 0.36, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "entry", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 360, "target": "eyebrow", "transition_type": "fade", "trigger": "on_mount"}, {"aliases": ["headline"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "80ms", "--barise-layer-duration": "520ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 80, "duration_ms": 520, "easing": "ease-out", "element_id": "headline", "id": "entry-headline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.08, "duration": 0.52, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 520, "target": "headline", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["subheadline", "copy"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "240ms", "--barise-layer-duration": "480ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 240, "duration_ms": 480, "easing": "ease-out", "element_id": "subheadline", "id": "entry-subheadline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.24, "duration": 0.48, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 480, "target": "subheadline", "transition_type": "fade-up", "trigger": "on_mount"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 0, "delay_gap_multiplier": 0, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 720, "version": 1}, "style_preset": "founder-cover-reveal"}, "poster_ms": 1325};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 8 — BentoGrid — go_to_market</div>
+<div class="slide-wrapper" id="slide-7">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-7 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="BentoGrid" id="slide-007" data-motion-protocol="barise.motion.v1" data-motion-preset="market" data-motion-style-preset="market-proof-reveal" data-motion-duration-ms="900" data-poster-frame-ms="810" data-layer-count="11" data-seek-protocol="barise.motion.v1"><div class="fg-head"><h2 class="slide-h2">Data Required</h2><p class="slide-sub">Provide 3 missing data point(s).</p></div><div class="fg-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));"></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 900, "entries": [], "motion_spec": {"poster_frame": {"progress": 0.9, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 810}, "preset": "market", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.45, "time_ms": 405}, {"label": "poster", "progress": 0.9, "time_ms": 810}, {"label": "final", "progress": 1.0, "time_ms": 900}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 1}, "spring_timeline": {"animation_ir_fingerprint": "ce3d8c21e890", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "0ms", "--barise-spring-total-duration": "275ms"}, "entry_duration_ms": 0, "fingerprint": "0fefb91fa1b8", "kind": "barise.v4.spring_timeline", "node_count": 1, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 0, "delay_gap_multiplier": 0, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 275, "version": 1}, "style_preset": "market-proof-reveal"}, "poster_ms": 810};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 9 — FeatureGrid — ask</div>
+<div class="slide-wrapper" id="slide-8">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-8 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-lift { from { transform: translate3d(0, 0, 0); box-shadow: var(--lift-shadow-from, 0 0 0 rgba(0,0,0,0)); } to { transform: translate3d(0, -3px, 0); box-shadow: var(--lift-shadow-to, 0 8px 18px rgba(0,0,0,0.18)); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.380s ease-out 0.060s 1 both; }
+.ir-anim-entry-features { animation: ir-fade-up 0.420s ease-out 0.200s 1 both; }
+.ir-anim-hover-card { animation: ir-lift 0.180s ease-out 0.000s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="FeatureGrid" id="slide-008" data-motion-protocol="barise.motion.v1" data-motion-preset="ask" data-motion-style-preset="ask-milestone-focus" data-motion-duration-ms="1180" data-poster-frame-ms="1015" data-layer-count="11" data-seek-protocol="barise.motion.v1"><div class="fg-head ir-anim-entry-headline"><h2 class="slide-h2">Data Required</h2><p class="slide-sub">Provide 3 missing data point(s).</p></div><div class="fg-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));"><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></div><div class="fg-title">Founder Names, Roles, An</div><div class="fg-desc">Awaiting input</div></div><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><circle cx="11.0" cy="11.0" r="5" fill="currentColor"/></svg></div><div class="fg-title">Specific Team Achievemen</div><div class="fg-desc">Awaiting input</div></div><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></div><div class="fg-title">Quantitative Evidence Of</div><div class="fg-desc">Awaiting input</div></div></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 1180, "entries": [{"delay_ms": 60, "duration_ms": 380, "id": "entry-headline", "target": "headline"}, {"delay_ms": 200, "duration_ms": 420, "id": "entry-features", "target": "features"}], "motion_spec": {"poster_frame": {"progress": 0.8602, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 1015}, "preset": "ask", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.4297, "time_ms": 507}, {"label": "poster", "progress": 0.8602, "time_ms": 1015}, {"label": "final", "progress": 1.0, "time_ms": 1180}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 6}, "spring_timeline": {"animation_ir_fingerprint": "6396f99ed23d", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "780ms", "--barise-spring-total-duration": "780ms"}, "entry_duration_ms": 780, "fingerprint": "17dd07fe6122", "kind": "barise.v4.spring_timeline", "node_count": 6, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}, {"aliases": ["card"], "css_variables": {"--barise-layer-damping": "22.88", "--barise-layer-delay": "0ms", "--barise-layer-duration": "315ms", "--barise-layer-easing": "cubic-bezier(0.16, 1, 0.32, 1)", "--barise-layer-mass": "0.9", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "178.6", "--barise-layer-x": "0px", "--barise-layer-y": "3px"}, "delay_ms": 0, "duration_ms": 315, "easing": "ease-out", "element_id": "card", "id": "hover-card", "motion_props": {"animate": {"y": -3}, "initial": {"y": 0}, "transition": {"damping": 22.88, "delay": 0.0, "duration": 0.315, "mass": 0.9, "stiffness": 178.6, "type": "spring"}}, "phase": "hover", "physics": {"damping": 22.88, "mass": 0.9, "stiffness": 178.6}, "settle_duration_ms": 315, "source_duration_ms": 180, "target": "card", "transition_type": "lift", "trigger": "on_hover"}, {"aliases": ["headline"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "60ms", "--barise-layer-duration": "380ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 60, "duration_ms": 380, "easing": "ease-out", "element_id": "headline", "id": "entry-headline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.06, "duration": 0.38, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 380, "target": "headline", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.0", "bullets.0", "bullet.0", "items.0", "item.0", "cards.0", "card.0"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "200ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 200, "duration_ms": 420, "easing": "ease-out", "element_id": "features.0", "id": "entry-features-0", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.2, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 0, "stagger_ms": 80, "target": "features.0", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.1", "bullets.1", "bullet.1", "items.1", "item.1", "cards.1", "card.1"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "280ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 280, "duration_ms": 420, "easing": "ease-out", "element_id": "features.1", "id": "entry-features-1", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.28, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 1, "stagger_ms": 80, "target": "features.1", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.2", "bullets.2", "bullet.2", "items.2", "item.2", "cards.2", "card.2"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "360ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 360, "duration_ms": 420, "easing": "ease-out", "element_id": "features.2", "id": "entry-features-2", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.36, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 2, "stagger_ms": 80, "target": "features.2", "transition_type": "fade-up", "trigger": "on_mount"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 80, "delay_gap_multiplier": 80, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 780, "version": 1}, "style_preset": "ask-milestone-focus"}, "poster_ms": 1015};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+<div class="slide-label">Slide 10 — FeatureGrid — thank_you</div>
+<div class="slide-wrapper" id="slide-9">
+<style>*, *::before, *::after { box-sizing: border-box; }
+html, #slide-9 { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-lift { from { transform: translate3d(0, 0, 0); box-shadow: var(--lift-shadow-from, 0 0 0 rgba(0,0,0,0)); } to { transform: translate3d(0, -3px, 0); box-shadow: var(--lift-shadow-to, 0 8px 18px rgba(0,0,0,0.18)); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.380s ease-out 0.060s 1 both; }
+.ir-anim-entry-features { animation: ir-fade-up 0.420s ease-out 0.200s 1 both; }
+.ir-anim-hover-card { animation: ir-lift 0.180s ease-out 0.000s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+<section class="slide" data-kit="FeatureGrid" id="slide-009" data-motion-protocol="barise.motion.v1" data-motion-preset="title" data-motion-style-preset="founder-cover-reveal" data-motion-duration-ms="1340" data-poster-frame-ms="1233" data-layer-count="14" data-seek-protocol="barise.motion.v1"><div class="fg-head ir-anim-entry-headline"><h2 class="slide-h2">Data Required</h2><p class="slide-sub">Provide 5 missing data point(s).</p></div><div class="fg-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));"><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></div><div class="fg-title">Company Name And Specifi</div><div class="fg-desc">Awaiting input</div></div><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></div><div class="fg-title">Specific Metrics For Tra</div><div class="fg-desc">Awaiting input</div></div><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><circle cx="11.0" cy="11.0" r="5" fill="currentColor"/></svg></div><div class="fg-title">Founder Names And Team D</div><div class="fg-desc">Awaiting input</div></div><div class="fg-card ir-anim-entry-features"><div class="fg-icon"><svg width="22" height="22" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><circle cx="11.0" cy="11.0" r="5" fill="currentColor"/></svg></div><div class="fg-title">Go-To-Market Strategy Sp</div><div class="fg-desc">Awaiting input</div></div></div></section>
+<script>(function(){(function() {
+  var spec = {"duration_ms": 1340, "entries": [{"delay_ms": 60, "duration_ms": 380, "id": "entry-headline", "target": "headline"}, {"delay_ms": 200, "duration_ms": 420, "id": "entry-features", "target": "features"}], "motion_spec": {"poster_frame": {"progress": 0.9201, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 1233}, "preset": "title", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.4597, "time_ms": 616}, {"label": "poster", "progress": 0.9201, "time_ms": 1233}, {"label": "final", "progress": 1.0, "time_ms": 1340}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 7}, "spring_timeline": {"animation_ir_fingerprint": "6396f99ed23d", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "860ms", "--barise-spring-total-duration": "860ms"}, "entry_duration_ms": 860, "fingerprint": "ee34027e4a23", "kind": "barise.v4.spring_timeline", "node_count": 7, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}, {"aliases": ["card"], "css_variables": {"--barise-layer-damping": "22.88", "--barise-layer-delay": "0ms", "--barise-layer-duration": "315ms", "--barise-layer-easing": "cubic-bezier(0.16, 1, 0.32, 1)", "--barise-layer-mass": "0.9", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "178.6", "--barise-layer-x": "0px", "--barise-layer-y": "3px"}, "delay_ms": 0, "duration_ms": 315, "easing": "ease-out", "element_id": "card", "id": "hover-card", "motion_props": {"animate": {"y": -3}, "initial": {"y": 0}, "transition": {"damping": 22.88, "delay": 0.0, "duration": 0.315, "mass": 0.9, "stiffness": 178.6, "type": "spring"}}, "phase": "hover", "physics": {"damping": 22.88, "mass": 0.9, "stiffness": 178.6}, "settle_duration_ms": 315, "source_duration_ms": 180, "target": "card", "transition_type": "lift", "trigger": "on_hover"}, {"aliases": ["headline"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "60ms", "--barise-layer-duration": "380ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 60, "duration_ms": 380, "easing": "ease-out", "element_id": "headline", "id": "entry-headline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.06, "duration": 0.38, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 380, "target": "headline", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.0", "bullets.0", "bullet.0", "items.0", "item.0", "cards.0", "card.0"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "200ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 200, "duration_ms": 420, "easing": "ease-out", "element_id": "features.0", "id": "entry-features-0", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.2, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 0, "stagger_ms": 80, "target": "features.0", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.1", "bullets.1", "bullet.1", "items.1", "item.1", "cards.1", "card.1"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "280ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 280, "duration_ms": 420, "easing": "ease-out", "element_id": "features.1", "id": "entry-features-1", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.28, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 1, "stagger_ms": 80, "target": "features.1", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.2", "bullets.2", "bullet.2", "items.2", "item.2", "cards.2", "card.2"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "360ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 360, "duration_ms": 420, "easing": "ease-out", "element_id": "features.2", "id": "entry-features-2", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.36, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 2, "stagger_ms": 80, "target": "features.2", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["features.3", "bullets.3", "bullet.3", "items.3", "item.3", "cards.3", "card.3"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "440ms", "--barise-layer-duration": "420ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 440, "duration_ms": 420, "easing": "ease-out", "element_id": "features.3", "id": "entry-features-3", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.44, "duration": 0.42, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 420, "stagger_index": 3, "stagger_ms": 80, "target": "features.3", "transition_type": "fade-up", "trigger": "on_mount"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 80, "delay_gap_multiplier": 80, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 860, "version": 1}, "style_preset": "founder-cover-reveal"}, "poster_ms": 1233};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();})()</script>
+</div>
+</body></html>

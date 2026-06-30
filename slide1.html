@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide-error { color: var(--color-danger); padding: 24px; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class="slide" data-kit="CinematicHero" id="slide-000" data-motion-protocol="barise.motion.v1" data-motion-preset="title" data-motion-style-preset="founder-cover-reveal" data-motion-duration-ms="900" data-poster-frame-ms="828" data-layer-count="1" data-seek-protocol="barise.motion.v1"><div class="slide-error" role="alert" data-kit="CinematicHero">Unknown kit component: CinematicHero</div></section><script>(function() {
+  var spec = {"duration_ms": 900, "entries": [], "motion_spec": {"poster_frame": {"progress": 0.92, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 828}, "preset": "title", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.46, "time_ms": 414}, {"label": "poster", "progress": 0.92, "time_ms": 828}, {"label": "final", "progress": 1.0, "time_ms": 900}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 1}, "spring_timeline": {"animation_ir_fingerprint": "9b031faec8da", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "0ms", "--barise-spring-total-duration": "275ms"}, "entry_duration_ms": 0, "fingerprint": "1a015cc04bad", "kind": "barise.v4.spring_timeline", "node_count": 1, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 0, "delay_gap_multiplier": 0, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 275, "version": 1}, "style_preset": "founder-cover-reveal"}, "poster_ms": 828};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Content Placement Lab — BARISE Bible Specifications</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;font-family:'Inter',system-ui,sans-serif;color:#fff}
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:#0a0a0a;border-bottom:1px solid #1a1a1a;padding:16px 24px}
+.header h1{font-size:14px;font-weight:500;color:#888}
+.header p{font-size:11px;color:#555;margin-top:4px}
+.nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.nav-btn{padding:8px 14px;background:#111;border:1px solid #222;border-radius:6px;color:#666;font-size:11px;cursor:pointer}
+.nav-btn:hover{background:#1a1a1a;color:#999}
+.nav-btn.active{background:#1a1525;border-color:#6366f1;color:#a5b4fc}
+.content{margin-top:130px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.slide-wrap{width:100%;max-width:1200px}
+.slide-info{margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.slide-title{font-size:12px;font-weight:600;color:#888}
+.slide-meta{font-size:10px;color:#555}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>📐 Content Placement Lab — BARISE Bible Specifications</h1>
+<p>Visual verification of text content placement rules. Each slide follows the Content Placement Bible exactly.</p>
+<div class="nav" id="nav"></div>
+</div>
+<div class="content" id="content"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// CONTENT PLACEMENT BIBLE — JavaScript Implementation
+// ═══════════════════════════════════════════════════════════════════════════
+
+var BIBLE = {
+  canvas: { width: 1920, height: 1080 },
+  safe: { top: 64, bottom: 64, left: 80, right: 80 },
+  
+  // Type Scale (Perfect Fourth 1.333)
+  type: {
+    base: 18,      // Captions, labels
+    body: 24,      // Body text
+    h3: 32,        // Subheadlines
+    h2: 42,        // Section headlines  
+    h1: 56,        // Primary headlines
+    display: 80,   // Hero numbers
+    mega: 140      // Massive metrics
+  },
+  
+  // Line Heights
+  lineHeight: {
+    display: 1.0,
+    h1: 1.1,
+    h2: 1.2,
+    h3: 1.3,
+    body: 1.6,
+    caption: 1.4
+  },
+  
+  // Colors (dark mode)
+  colors: {
+    headline: '#ffffff',
+    subheadline: 'rgba(255,255,255,0.7)',
+    body: 'rgba(255,255,255,0.55)',
+    muted: 'rgba(255,255,255,0.35)',
+    label: 'rgba(255,255,255,0.25)',
+    accent: '#6366F1'
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SLIDE TYPE SPECIFICATIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+var SLIDES = {
+
+  title: {
+    name: 'SLIDE 1: Title / Cover',
+    emotion: 'INTRIGUE, CONFIDENCE',
+    emptySpace: '75%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Company Name: MAX 120px for cover, 800 weight, centered -->
+          <div style="font-size:120px;font-weight:800;color:${BIBLE.colors.headline};letter-spacing:-0.04em;line-height:0.95">
+            NovaPay
+          </div>
+          <!-- Tagline: 28-32px, 400 weight, 40px gap - SHORTER copy -->
+          <div style="margin-top:40px;font-size:30px;font-weight:400;color:${BIBLE.colors.subheadline};max-width:550px;text-align:center;line-height:1.35">
+            Enterprise payments infrastructure
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  problem: {
+    name: 'SLIDE 2: Problem',
+    emotion: 'TENSION, URGENCY',
+    emptySpace: '65%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Problem Statement: 42-56px, 700 weight, left-aligned, upper-third -->
+          <div style="position:absolute;top:25%;left:${BIBLE.safe.left}px;max-width:65%">
+            <div style="font-size:48px;font-weight:700;color:${BIBLE.colors.headline};line-height:1.15;letter-spacing:-0.02em">
+              Enterprise payment systems lose <span style="color:${BIBLE.colors.accent}">$340B annually</span> to manual reconciliation and fraud.
+            </div>
+            <!-- Supporting context: 20-24px, 40px gap -->
+            <div style="margin-top:40px;font-size:22px;font-weight:400;color:${BIBLE.colors.body};line-height:1.6;max-width:85%">
+              Legacy payment rails weren't built for modern commerce. Teams spend 40+ hours monthly reconciling transactions that AI could handle in seconds.
+            </div>
+          </div>
+          <!-- Pain metric: bottom-right, subtle -->
+          <div style="position:absolute;bottom:15%;right:${BIBLE.safe.right}px;text-align:right">
+            <div style="font-size:14px;font-weight:500;color:${BIBLE.colors.label};text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">
+              Industry Loss
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:42px;font-weight:600;color:${BIBLE.colors.muted}">
+              $340B/yr
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  solution: {
+    name: 'SLIDE 3: Solution',
+    emotion: 'RELIEF, CLARITY',
+    emptySpace: '60%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Solution Headline: 42-48px, 700 weight, left-aligned -->
+          <div style="position:absolute;top:20%;left:${BIBLE.safe.left}px;max-width:70%">
+            <div style="font-size:46px;font-weight:700;color:${BIBLE.colors.headline};line-height:1.15;letter-spacing:-0.02em">
+              AI-native payment infrastructure that reconciles itself
+            </div>
+            <!-- Value Proposition: 24-28px, 32px gap -->
+            <div style="margin-top:32px;font-size:24px;font-weight:400;color:${BIBLE.colors.body};line-height:1.6;max-width:80%">
+              NovaPay automates the entire payment lifecycle—from authorization to reconciliation—reducing manual work by 95%.
+            </div>
+            <!-- Key Benefits: 20px, 48px gap, vertical list - USING SUBTLE WHITESPACE INDENT -->
+            <div style="margin-top:48px;display:flex;flex-direction:column;gap:18px;padding-left:4px">
+              <div style="font-size:20px;color:${BIBLE.colors.subheadline};line-height:1.5;padding-left:20px;border-left:2px solid rgba(99,102,241,0.3)">
+                Real-time fraud detection with 99.7% accuracy
+              </div>
+              <div style="font-size:20px;color:${BIBLE.colors.subheadline};line-height:1.5;padding-left:20px;border-left:2px solid rgba(99,102,241,0.3)">
+                Auto-reconciliation across 200+ payment methods
+              </div>
+              <div style="font-size:20px;color:${BIBLE.colors.subheadline};line-height:1.5;padding-left:20px;border-left:2px solid rgba(99,102,241,0.3)">
+                One API, global coverage
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  howItWorks: {
+    name: 'SLIDE 4: How It Works',
+    emotion: 'UNDERSTANDING, CONFIDENCE',
+    emptySpace: '55%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Section Label: 11px, uppercase, accent -->
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:${BIBLE.colors.accent}">
+            How It Works
+          </div>
+          <!-- Process Headline: 36-42px, 16px gap -->
+          <div style="margin-top:16px;font-size:38px;font-weight:700;color:${BIBLE.colors.headline};line-height:1.15">
+            Three steps to intelligent payments
+          </div>
+          <!-- Steps: centered at 50% vertical, 3 columns - LARGER BOLDER STEP NUMBERS -->
+          <div style="position:absolute;top:50%;left:${BIBLE.safe.left}px;right:${BIBLE.safe.right}px;transform:translateY(-50%);display:flex;justify-content:space-between;gap:60px">
+            <div style="flex:1;text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:700;color:${BIBLE.colors.accent};margin-bottom:20px;opacity:0.9">01</div>
+              <div style="font-size:28px;font-weight:600;color:${BIBLE.colors.headline};margin-bottom:12px">Connect</div>
+              <div style="font-size:18px;color:${BIBLE.colors.body};line-height:1.5">One API integration with your existing stack</div>
+            </div>
+            <div style="flex:1;text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:700;color:${BIBLE.colors.accent};margin-bottom:20px;opacity:0.9">02</div>
+              <div style="font-size:28px;font-weight:600;color:${BIBLE.colors.headline};margin-bottom:12px">Configure</div>
+              <div style="font-size:18px;color:${BIBLE.colors.body};line-height:1.5">Set rules for fraud, routing, and reconciliation</div>
+            </div>
+            <div style="flex:1;text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:700;color:${BIBLE.colors.accent};margin-bottom:20px;opacity:0.9">03</div>
+              <div style="font-size:28px;font-weight:600;color:${BIBLE.colors.headline};margin-bottom:12px">Automate</div>
+              <div style="font-size:18px;color:${BIBLE.colors.body};line-height:1.5">AI handles the rest—24/7, no manual work</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  market: {
+    name: 'SLIDE 5: Market / TAM',
+    emotion: 'GROUNDING, EXCITEMENT',
+    emptySpace: '65%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+          <!-- THE NUMBER: 72-140px, mono, centered -->
+          <div style="font-family:'JetBrains Mono',monospace;font-size:140px;font-weight:800;color:${BIBLE.colors.headline};letter-spacing:-0.04em;line-height:1">
+            <span style="color:${BIBLE.colors.accent}">$</span>4.2T
+          </div>
+          <!-- Number Label: 18-24px, 16px gap -->
+          <div style="margin-top:16px;font-size:22px;font-weight:400;color:${BIBLE.colors.subheadline}">
+            Global digital payments market by 2028
+          </div>
+          <!-- Market Context: 20-24px, 32px gap -->
+          <div style="margin-top:32px;font-size:20px;color:${BIBLE.colors.body};max-width:500px;text-align:center;line-height:1.5">
+            Growing 15% annually. Enterprise payments software is the fastest-growing segment.
+          </div>
+          <!-- TAM/SAM/SOM footer strip -->
+          <div style="position:absolute;bottom:15%;left:${BIBLE.safe.left}px;right:${BIBLE.safe.right}px;display:flex;justify-content:center;gap:80px">
+            <div style="text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:600;color:${BIBLE.colors.subheadline}">$4.2T</div>
+              <div style="font-size:12px;color:${BIBLE.colors.muted};margin-top:8px;text-transform:uppercase;letter-spacing:0.1em">TAM</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:600;color:${BIBLE.colors.subheadline}">$180B</div>
+              <div style="font-size:12px;color:${BIBLE.colors.muted};margin-top:8px;text-transform:uppercase;letter-spacing:0.1em">SAM</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:600;color:${BIBLE.colors.subheadline}">$12B</div>
+              <div style="font-size:12px;color:${BIBLE.colors.muted};margin-top:8px;text-transform:uppercase;letter-spacing:0.1em">SOM</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  traction: {
+    name: 'SLIDE 6: Traction',
+    emotion: 'MOMENTUM, CONFIDENCE',
+    emptySpace: '60%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Section Label -->
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:${BIBLE.colors.accent}">
+            Traction
+          </div>
+          <!-- Hero Metric: 96-160px, centered, dominant -->
+          <div style="position:absolute;top:35%;left:50%;transform:translateX(-50%);text-align:center">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:140px;font-weight:800;color:${BIBLE.colors.accent};letter-spacing:-0.04em;line-height:1">
+              $8.2M
+            </div>
+            <div style="margin-top:16px;font-size:22px;font-weight:400;color:${BIBLE.colors.subheadline}">
+              ARR — up 340% YoY
+            </div>
+          </div>
+          <!-- Supporting Metrics: horizontal strip with dividers -->
+          <div style="position:absolute;bottom:15%;left:${BIBLE.safe.left}px;right:${BIBLE.safe.right}px;display:flex;justify-content:center;gap:80px">
+            <div style="text-align:center;padding-right:80px;border-right:1px solid rgba(255,255,255,0.08)">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:600;color:${BIBLE.colors.headline}">142</div>
+              <div style="font-size:14px;color:${BIBLE.colors.muted};margin-top:8px">Enterprise Customers</div>
+            </div>
+            <div style="text-align:center;padding-right:80px;border-right:1px solid rgba(255,255,255,0.08)">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:600;color:${BIBLE.colors.headline}">$2.4B</div>
+              <div style="font-size:14px;color:${BIBLE.colors.muted};margin-top:8px">Processed Volume</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:600;color:${BIBLE.colors.headline}">-4%</div>
+              <div style="font-size:14px;color:${BIBLE.colors.muted};margin-top:8px">Monthly Churn</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  businessModel: {
+    name: 'SLIDE 7: Business Model',
+    emotion: 'TRUST, LOGIC',
+    emptySpace: '55%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Section Label -->
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:${BIBLE.colors.accent}">
+            Business Model
+          </div>
+          <!-- Model Headline -->
+          <div style="margin-top:16px;font-size:38px;font-weight:700;color:${BIBLE.colors.headline};line-height:1.15;max-width:60%">
+            Usage-based SaaS with 82% gross margins
+          </div>
+          <!-- Two-column layout - MORE BREATHING ROOM, BIGGER NUMBERS -->
+          <div style="position:absolute;top:32%;left:${BIBLE.safe.left}px;right:${BIBLE.safe.right}px;display:flex;gap:120px">
+            <!-- Left: Revenue Streams -->
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:600;color:${BIBLE.colors.muted};text-transform:uppercase;letter-spacing:0.12em;margin-bottom:28px">Revenue Streams</div>
+              <div style="display:flex;flex-direction:column;gap:32px">
+                <div>
+                  <div style="font-size:24px;font-weight:600;color:${BIBLE.colors.headline}">Platform Fee</div>
+                  <div style="font-size:17px;color:${BIBLE.colors.body};margin-top:10px;line-height:1.5">0.15% per transaction</div>
+                </div>
+                <div>
+                  <div style="font-size:24px;font-weight:600;color:${BIBLE.colors.headline}">SaaS Subscription</div>
+                  <div style="font-size:17px;color:${BIBLE.colors.body};margin-top:10px;line-height:1.5">$2.5K–$25K/mo by volume</div>
+                </div>
+              </div>
+            </div>
+            <!-- Right: Unit Economics - BIGGER NUMBERS -->
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:600;color:${BIBLE.colors.muted};text-transform:uppercase;letter-spacing:0.12em;margin-bottom:28px">Unit Economics</div>
+              <div style="display:flex;flex-direction:column;gap:24px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline">
+                  <span style="font-size:17px;color:${BIBLE.colors.body}">Gross Margin</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:700;color:${BIBLE.colors.accent}">82%</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline">
+                  <span style="font-size:17px;color:${BIBLE.colors.body}">LTV:CAC</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:700;color:${BIBLE.colors.headline}">8.4x</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline">
+                  <span style="font-size:17px;color:${BIBLE.colors.body}">Payback</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:700;color:${BIBLE.colors.headline}">6mo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  competition: {
+    name: 'SLIDE 8: Competition / Why Us',
+    emotion: 'CONFIDENCE, DIFFERENTIATION',
+    emptySpace: '60%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Section Label -->
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:${BIBLE.colors.accent}">
+            Why Us
+          </div>
+          <!-- Moat Statement: 36-48px, dominant -->
+          <div style="margin-top:24px;font-size:44px;font-weight:700;color:${BIBLE.colors.headline};line-height:1.15;max-width:65%">
+            The only payment platform with built-in AI reconciliation
+          </div>
+          <!-- Differentiators: 20-24px, vertical list, 48px gap -->
+          <div style="margin-top:56px;display:flex;flex-direction:column;gap:24px;max-width:60%">
+            <div style="font-size:22px;color:${BIBLE.colors.subheadline};display:flex;align-items:flex-start;gap:16px;line-height:1.5">
+              <span style="color:${BIBLE.colors.accent};font-size:16px;margin-top:4px">—</span>
+              <span>Proprietary ML model trained on 4B+ transactions — competitors use rule-based systems</span>
+            </div>
+            <div style="font-size:22px;color:${BIBLE.colors.subheadline};display:flex;align-items:flex-start;gap:16px;line-height:1.5">
+              <span style="color:${BIBLE.colors.accent};font-size:16px;margin-top:4px">—</span>
+              <span>95% reduction in manual reconciliation vs. Stripe/Adyen</span>
+            </div>
+            <div style="font-size:22px;color:${BIBLE.colors.subheadline};display:flex;align-items:flex-start;gap:16px;line-height:1.5">
+              <span style="color:${BIBLE.colors.accent};font-size:16px;margin-top:4px">—</span>
+              <span>Team includes ex-Stripe Head of Payments and ex-Plaid CTO</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  team: {
+    name: 'SLIDE 9: Team',
+    emotion: 'TRUST, CREDIBILITY',
+    emptySpace: '60%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Section Label -->
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:${BIBLE.colors.accent}">
+            Built By Operators
+          </div>
+          <!-- Team Headline -->
+          <div style="margin-top:16px;font-size:34px;font-weight:700;color:${BIBLE.colors.headline};line-height:1.15">
+            The team that scaled Stripe's enterprise business
+          </div>
+          <!-- Team Members: vertical list, 40px gaps - SHORTER CREDENTIALS -->
+          <div style="margin-top:56px;display:flex;flex-direction:column;gap:40px">
+            <div>
+              <div style="font-size:22px;font-weight:600;color:${BIBLE.colors.headline}">Sarah Chen</div>
+              <div style="font-size:16px;color:${BIBLE.colors.body};margin-top:6px">CEO & Co-founder</div>
+              <div style="font-size:14px;color:${BIBLE.colors.muted};margin-top:6px">Ex-Stripe Head of Payments · $0→$200M ARR</div>
+            </div>
+            <div>
+              <div style="font-size:22px;font-weight:600;color:${BIBLE.colors.headline}">Marcus Williams</div>
+              <div style="font-size:16px;color:${BIBLE.colors.body};margin-top:6px">CTO & Co-founder</div>
+              <div style="font-size:14px;color:${BIBLE.colors.muted};margin-top:6px">Ex-Plaid CTO · $1T+ infra</div>
+            </div>
+            <div>
+              <div style="font-size:22px;font-weight:600;color:${BIBLE.colors.headline}">David Park</div>
+              <div style="font-size:16px;color:${BIBLE.colors.body};margin-top:6px">VP Engineering</div>
+              <div style="font-size:14px;color:${BIBLE.colors.muted};margin-top:6px">Ex-Google Cloud · 15yr systems</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  roadmap: {
+    name: 'SLIDE 10: Roadmap',
+    emotion: 'VISION, AMBITION',
+    emptySpace: '60%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Section Label -->
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:${BIBLE.colors.accent}">
+            Path Forward
+          </div>
+          <!-- Roadmap Headline -->
+          <div style="margin-top:16px;font-size:36px;font-weight:700;color:${BIBLE.colors.headline};line-height:1.15">
+            From product-market fit to market leadership
+          </div>
+          <!-- Milestones: horizontal timeline at vertical center -->
+          <div style="position:absolute;top:50%;left:${BIBLE.safe.left}px;right:${BIBLE.safe.right}px;transform:translateY(-50%)">
+            <!-- Timeline line -->
+            <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,0.08)"></div>
+            <!-- Milestones -->
+            <div style="display:flex;justify-content:space-between;position:relative">
+              <div style="text-align:center;width:200px">
+                <div style="font-size:14px;color:${BIBLE.colors.accent};margin-bottom:24px;font-weight:500">Q4 2024</div>
+                <div style="width:12px;height:12px;background:${BIBLE.colors.accent};border-radius:50%;margin:0 auto 24px"></div>
+                <div style="font-size:22px;font-weight:600;color:${BIBLE.colors.headline}">Series A Close</div>
+                <div style="font-size:16px;color:${BIBLE.colors.body};margin-top:8px">$15M at $80M valuation</div>
+              </div>
+              <div style="text-align:center;width:200px">
+                <div style="font-size:14px;color:${BIBLE.colors.muted};margin-bottom:24px;font-weight:500">Q2 2025</div>
+                <div style="width:12px;height:12px;background:rgba(255,255,255,0.2);border-radius:50%;margin:0 auto 24px"></div>
+                <div style="font-size:22px;font-weight:600;color:${BIBLE.colors.headline}">Europe Launch</div>
+                <div style="font-size:16px;color:${BIBLE.colors.body};margin-top:8px">PSD2/PSD3 compliance</div>
+              </div>
+              <div style="text-align:center;width:200px">
+                <div style="font-size:14px;color:${BIBLE.colors.muted};margin-bottom:24px;font-weight:500">Q4 2025</div>
+                <div style="width:12px;height:12px;background:rgba(255,255,255,0.2);border-radius:50%;margin:0 auto 24px"></div>
+                <div style="font-size:22px;font-weight:600;color:${BIBLE.colors.headline}">$25M ARR</div>
+                <div style="font-size:16px;color:${BIBLE.colors.body};margin-top:8px">500+ enterprise customers</div>
+              </div>
+              <div style="text-align:center;width:200px">
+                <div style="font-size:14px;color:${BIBLE.colors.muted};margin-bottom:24px;font-weight:500">2026</div>
+                <div style="width:12px;height:12px;background:rgba(255,255,255,0.2);border-radius:50%;margin:0 auto 24px"></div>
+                <div style="font-size:22px;font-weight:600;color:${BIBLE.colors.headline}">Series B</div>
+                <div style="font-size:16px;color:${BIBLE.colors.body};margin-top:8px">Path to $100M ARR</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  ask: {
+    name: 'SLIDE 11: The Ask',
+    emotion: 'ACTION, URGENCY',
+    emptySpace: '80%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Section Label -->
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:${BIBLE.colors.accent}">
+            The Ask
+          </div>
+          <!-- THE AMOUNT: 96-200px, centered, dominant -->
+          <div style="position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);text-align:center">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:180px;font-weight:800;color:${BIBLE.colors.accent};letter-spacing:-0.04em;line-height:1">
+              $15M
+            </div>
+            <!-- Round Type: 24-32px, 24px gap -->
+            <div style="margin-top:24px;font-size:28px;font-weight:400;color:${BIBLE.colors.subheadline}">
+              Series A
+            </div>
+          </div>
+          <!-- Use of Funds: footer strip -->
+          <div style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%);display:flex;gap:48px;font-size:16px;color:${BIBLE.colors.muted}">
+            <span>50% Engineering</span>
+            <span style="color:rgba(255,255,255,0.15)">|</span>
+            <span>30% Go-to-Market</span>
+            <span style="color:rgba(255,255,255,0.15)">|</span>
+            <span>20% Operations</span>
+          </div>
+        </div>
+      `;
+    }
+  },
+  
+  closing: {
+    name: 'SLIDE 12: Closing',
+    emotion: 'WARMTH, INVITATION',
+    emptySpace: '85%',
+    render: function(ctx) {
+      return `
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:${BIBLE.safe.top}px ${BIBLE.safe.right}px ${BIBLE.safe.bottom}px ${BIBLE.safe.left}px">
+          <!-- Company Name: 48-72px, centered -->
+          <div style="font-size:72px;font-weight:800;color:${BIBLE.colors.headline};letter-spacing:-0.03em">
+            NovaPay
+          </div>
+          <!-- Closing Statement: 24-32px, 24px gap -->
+          <div style="margin-top:24px;font-size:28px;font-weight:400;color:${BIBLE.colors.subheadline}">
+            Let's build the future of payments
+          </div>
+          <!-- Contact Info: bottom center, muted -->
+          <div style="position:absolute;bottom:15%;font-size:16px;color:${BIBLE.colors.muted}">
+            sarah@novapay.io  •  novapay.io
+          </div>
+        </div>
+      `;
+    }
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════════════════════════════════════════════════
+
+function renderSlide(slideKey) {
+  var slide = SLIDES[slideKey];
+  var content = document.getElementById('content');
+  
+  content.innerHTML = `
+    <div class="slide-wrap">
+      <div class="slide-info">
+        <div class="slide-title">${slide.name}</div>
+        <div class="slide-meta">Emotion: ${slide.emotion} | Target Empty Space: ${slide.emptySpace}</div>
+      </div>
+      <div style="width:100%;aspect-ratio:16/9;background:#0a0a0a;border-radius:12px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+        <!-- Grid overlay for debugging -->
+        <div style="position:absolute;inset:0;pointer-events:none">
+          <!-- Safe zone -->
+          <div style="position:absolute;top:${BIBLE.safe.top}px;left:${BIBLE.safe.left}px;right:${BIBLE.safe.right}px;bottom:${BIBLE.safe.bottom}px;border:1px dashed rgba(99,102,241,0.15)"></div>
+          <!-- Rule of thirds -->
+          <div style="position:absolute;top:33.33%;left:0;right:0;height:1px;background:rgba(255,255,255,0.03)"></div>
+          <div style="position:absolute;top:66.66%;left:0;right:0;height:1px;background:rgba(255,255,255,0.03)"></div>
+          <div style="position:absolute;left:33.33%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.03)"></div>
+          <div style="position:absolute;left:66.66%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.03)"></div>
+        </div>
+        ${slide.render({})}
+      </div>
+    </div>
+  `;
+  
+  // Update nav
+  document.querySelectorAll('.nav-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.dataset.slide === slideKey);
+  });
+}
+
+// Build navigation
+var nav = document.getElementById('nav');
+Object.keys(SLIDES).forEach(function(key) {
+  var btn = document.createElement('button');
+  btn.className = 'nav-btn';
+  btn.dataset.slide = key;
+  btn.textContent = SLIDES[key].name.replace('SLIDE ', '').split(':')[0];
+  btn.onclick = function() { renderSlide(key); };
+  nav.appendChild(btn);
+});
+
+// Render first slide
+renderSlide('title');
+</script>
+</body>
+</html>

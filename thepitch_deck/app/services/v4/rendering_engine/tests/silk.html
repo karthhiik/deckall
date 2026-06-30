@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Silk Background</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+canvas{width:100vw;height:100vh;display:block}
+.ui{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.p{width:70px;height:28px;border-radius:5px;cursor:pointer;border:2px solid transparent}
+.p:hover{border-color:rgba(255,255,255,0.4)}
+.p.on{border-color:#fff}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="ui" id="ui"></div>
+<script>
+// Palettes: [light, mid-light, mid, dark, deep]
+var PALETTES = {
+'Azure':['#FFFFFF','#BAE6FD','#38BDF8','#0284C7','#0C4A6E'],
+'Ocean':['#FFFFFF','#99F6E4','#2DD4BF','#0D9488','#134E4A'],
+'Emerald':['#FFFFFF','#A7F3D0','#34D399','#059669','#064E3B'],
+'Amber':['#FFFFFF','#FDE68A','#FBBF24','#D97706','#78350F'],
+'Rose':['#FFFFFF','#FECDD3','#FB7185','#E11D48','#881337'],
+'Violet':['#FFFFFF','#DDD6FE','#A78BFA','#7C3AED','#4C1D95'],
+'Slate':['#FFFFFF','#CBD5E1','#64748B','#334155','#0F172A'],
+};
+
+var current = 'Azure';
+
+var c = document.getElementById('bg');
+var gl = c.getContext('webgl', {alpha: false});
+
+function resize() {
+    var d = Math.min(devicePixelRatio, 1.5);
+    c.width = c.clientWidth * d;
+    c.height = c.clientHeight * d;
+    gl.viewport(0, 0, c.width, c.height);
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Exact vertex shader from synth_ai_deck
+var V = 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}';
+
+// Enhanced fragment shader based on synth_ai_deck (which WORKS)
+var F = [
+'precision highp float;',
+'uniform float t;',
+'uniform vec2 r;',
+'uniform vec3 c0,c1,c2,c3,c4;',
+'',
+'vec3 m2(vec3 x){return x-floor(x/289.)*289.;}',
+'vec2 m2v(vec2 x){return x-floor(x/289.)*289.;}',
+'vec3 pm(vec3 x){return m2((x*34.+1.)*x);}',
+'',
+'float sn(vec2 v){',
+'  const vec4 C=vec4(.2113,.366,-.5774,.0244);',
+'  vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx);',
+'  vec2 i1=x0.x>x0.y?vec2(1,0):vec2(0,1);',
+'  vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;',
+'  i=m2v(i);',
+'  vec3 p=pm(pm(i.y+vec3(0,i1.y,1.))+i.x+vec3(0,i1.x,1.));',
+'  vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);',
+'  m=m*m*m*m;',
+'  vec3 x=2.*fract(p*C.www)-1.,h=abs(x)-.5,ox=floor(x+.5),a0=x-ox;',
+'  m*=1.793-.854*(a0*a0+h*h);',
+'  vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;',
+'  return 130.*dot(m,g);',
+'}',
+'',
+'void main(){',
+'  vec2 uv=gl_FragCoord.xy/r;',
+'  float T=t*.025;',
+'  ',
+'  float n1=sn(uv*1.2+T*.4)*.5+.5;',
+'  float n2=sn(uv*2.5-T*.3+2.)*.5+.5;',
+'  float n3=sn(uv*4.+T*.2+5.)*.5+.5;',
+'  float n4=sn(uv*.8-T*.15+8.)*.5+.5;',
+'  ',
+'  float blend=n1*.4+n2*.3+n3*.15+n4*.15;',
+'  blend=smoothstep(.25,.75,blend);',
+'  ',
+'  float light=uv.x*.3+(1.-uv.y)*.7;',
+'  blend=blend*.7+light*.3;',
+'  ',
+'  vec3 col=c4;',
+'  col=mix(col,c3,smoothstep(.0,.3,blend));',
+'  col=mix(col,c2,smoothstep(.25,.55,blend));',
+'  col=mix(col,c1,smoothstep(.45,.75,blend));',
+'  col=mix(col,c0,smoothstep(.65,.95,blend));',
+'  ',
+'  col+=c1*smoothstep(.85,.95,n3*n2)*.06;',
+'  col*=.85+.15*(1.-smoothstep(.3,.9,length((uv-.5)*1.4)));',
+'  ',
+'  gl_FragColor=vec4(col,1.);',
+'}'
+].join('\n');
+
+function cs(type, src) {
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(sh));
+    }
+    return sh;
+}
+
+var p = gl.createProgram();
+gl.attachShader(p, cs(gl.VERTEX_SHADER, V));
+gl.attachShader(p, cs(gl.FRAGMENT_SHADER, F));
+gl.linkProgram(p);
+gl.useProgram(p);
+
+var b = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+var a = gl.getAttribLocation(p, 'a');
+gl.enableVertexAttribArray(a);
+gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+
+var uT = gl.getUniformLocation(p, 't');
+var uR = gl.getUniformLocation(p, 'r');
+var uC0 = gl.getUniformLocation(p, 'c0');
+var uC1 = gl.getUniformLocation(p, 'c1');
+var uC2 = gl.getUniformLocation(p, 'c2');
+var uC3 = gl.getUniformLocation(p, 'c3');
+var uC4 = gl.getUniformLocation(p, 'c4');
+
+function hex(h) {
+    return [
+        parseInt(h.substr(1,2), 16) / 255,
+        parseInt(h.substr(3,2), 16) / 255,
+        parseInt(h.substr(5,2), 16) / 255
+    ];
+}
+
+// Build UI
+var ui = document.getElementById('ui');
+Object.keys(PALETTES).forEach(function(name) {
+    var el = document.createElement('div');
+    el.className = 'p' + (name === current ? ' on' : '');
+    el.setAttribute('data-name', name);
+    el.style.background = 'linear-gradient(135deg,' + PALETTES[name].join(',') + ')';
+    el.onclick = function() {
+        current = name;
+        var all = document.querySelectorAll('.p');
+        for (var i = 0; i < all.length; i++) {
+            all[i].className = 'p' + (all[i].getAttribute('data-name') === name ? ' on' : '');
+        }
+    };
+    ui.appendChild(el);
+});
+
+var start = performance.now();
+
+function render() {
+    var cols = PALETTES[current];
+    var now = (performance.now() - start) / 1000;
+    
+    gl.uniform1f(uT, now);
+    gl.uniform2f(uR, c.width, c.height);
+    gl.uniform3fv(uC0, hex(cols[0]));
+    gl.uniform3fv(uC1, hex(cols[1]));
+    gl.uniform3fv(uC2, hex(cols[2]));
+    gl.uniform3fv(uC3, hex(cols[3]));
+    gl.uniform3fv(uC4, hex(cols[4]));
+    
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+}
+
+render();
+</script>
+</body>
+</html>

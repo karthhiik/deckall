@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Deck v4 - Semantic Color Intelligence</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;font-family:system-ui,-apple-system,sans-serif;color:#fff}
+.header{position:fixed;top:0;left:0;right:0;background:#111;border-bottom:1px solid #222;padding:12px 24px;z-index:100}
+.header-top{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.header h1{font-size:13px;font-weight:500;color:#888}
+.btn{padding:8px 16px;border-radius:5px;background:#1a1a1a;border:1px solid #333;color:#999;font-size:11px;cursor:pointer;transition:all .15s}
+.btn:hover{background:#252525;color:#fff}
+.gen-btn{background:linear-gradient(135deg,#6366F1,#EC4899)!important;border:none;color:#fff!important;font-weight:600}
+.swatch-row{display:flex;gap:3px;padding:4px 8px;background:#000;border-radius:4px}
+.swatch{width:20px;height:20px;border-radius:3px}
+.meta-row{display:flex;gap:20px;font-size:10px;color:#666;flex-wrap:wrap}
+.meta-item{display:flex;align-items:center;gap:6px}
+.meta-label{color:#444}
+.meta-value{color:#888;font-weight:500}
+.archetype-badge{padding:3px 8px;background:#1a1030;border:1px solid #6366f155;border-radius:4px;color:#a5b4fc;font-size:10px}
+textarea{width:100%;height:60px;background:#0a0a0a;border:1px solid #333;border-radius:5px;color:#fff;padding:10px;font-size:11px;resize:none;font-family:inherit}
+.deck-scroll{margin-top:140px;padding:40px;display:flex;flex-direction:column;gap:30px;align-items:center}
+.slide-container{width:100%;max-width:1000px}
+.slide-label{font-size:11px;color:#555;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.slide-frame{width:100%;aspect-ratio:16/9;position:relative;border-radius:8px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.slide-frame canvas{position:absolute;inset:0;width:100%;height:100%}
+.slide-content{position:absolute;inset:0;padding:48px;display:flex;flex-direction:column;pointer-events:none}
+.slide-title{font-size:48px;font-weight:700;line-height:1.1;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.slide-subtitle{font-size:18px;color:rgba(255,255,255,.75);margin-top:12px}
+.slide-body{font-size:16px;color:rgba(255,255,255,.85);line-height:1.7;max-width:550px}
+.slide-metric{font-size:64px;font-weight:800;color:#fff}
+.slide-metric-label{font-size:14px;color:rgba(255,255,255,.65);margin-top:4px}
+.content-center{justify-content:center;align-items:center;text-align:center}
+.content-left{justify-content:center;align-items:flex-start}
+.metrics-row{display:flex;gap:60px;justify-content:center;align-items:center}
+.metric-item{text-align:center}
+.config-badge{position:absolute;bottom:8px;right:8px;padding:4px 10px;background:rgba(0,0,0,.6);border-radius:4px;font-size:9px;color:#888}
+.emotion-badge{position:absolute;bottom:8px;left:8px;padding:4px 10px;background:rgba(99,102,241,.3);border-radius:4px;font-size:9px;color:#a5b4fc}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="header-top">
+<h1>🧠 Deck v4 — Semantic Color Intelligence</h1>
+<div class="swatch-row">
+<div class="swatch" id="sw1"></div>
+<div class="swatch" id="sw2"></div>
+<div class="swatch" id="sw3"></div>
+</div>
+<div class="archetype-badge" id="archetypeBadge">MAGICIAN</div>
+<div class="btn gen-btn" id="regenerate">🎲 Regenerate</div>
+</div>
+<textarea id="brandInput" placeholder="Describe your brand: what you do, your values, your personality... (e.g., 'AI automation for enterprises, we believe in empowering teams, disruptive but trustworthy')"></textarea>
+<div class="meta-row" id="metaRow">
+<div class="meta-item"><span class="meta-label">Archetype:</span><span class="meta-value" id="mArch">—</span></div>
+<div class="meta-item"><span class="meta-label">Traits:</span><span class="meta-value" id="mTraits">—</span></div>
+<div class="meta-item"><span class="meta-label">Hue Anchor:</span><span class="meta-value" id="mHue">—</span></div>
+<div class="meta-item"><span class="meta-label">Energy:</span><span class="meta-value" id="mEnergy">—</span></div>
+<div class="meta-item"><span class="meta-label">Texture Style:</span><span class="meta-value" id="mTexture">—</span></div>
+</div>
+</div>
+<div class="deck-scroll" id="deckScroll"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════════
+// SEMANTIC COLOR INTELLIGENCE v4 — Beyond Industry Templates
+// ═══════════════════════════════════════════════════════════════════════════════
+//
+// THE PARADIGM SHIFT:
+// OLD WAY: "Tech = Purple, Finance = Blue" (static, boring, 2015)
+// NEW WAY: Extract MEANING from content → derive color from SEMANTICS
+//
+// This system uses:
+// 1. JUNG'S 12 BRAND ARCHETYPES - Each has a distinct visual language
+// 2. SEMANTIC KEYWORD EXTRACTION - Find personality traits in text
+// 3. EMOTIONAL ARC MAPPING - Narrative flow drives color temperature
+// 4. ADAPTIVE CHROMA CURVES - Energy level affects saturation
+// 5. CONTENT-AWARE SLIDE TREATMENT - Each slide's PURPOSE drives its color
+//
+// NOT "what industry" but "what PERSONALITY does this brand express?"
+// ═══════════════════════════════════════════════════════════════════════════════
+
+var SemanticColorEngine = {
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // JUNG'S 12 BRAND ARCHETYPES — Universal Personality Patterns
+  // Each archetype has: color anchor, energy level, chroma range, mood
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  ARCHETYPES: {
+    // MASTERY QUADRANT (Ego-driven)
+    hero: {
+      name: 'Hero', motto: 'Where there\'s a will, there\'s a way',
+      hueAnchor: 15,   // Bold red-orange (courage, action)
+      hueRange: 25,    // Tight range for focus
+      chroma: [0.18, 0.28], energy: 'high',
+      traits: ['courageous', 'bold', 'determined', 'strong', 'winning', 'champion'],
+      keywords: ['win', 'achieve', 'hero', 'champion', 'conquer', 'overcome', 'power', 'strength', 'victory', 'lead']
+    },
+    outlaw: {
+      name: 'Outlaw', motto: 'Rules are made to be broken',
+      hueAnchor: 0,    // Pure red (rebellion, disruption)
+      hueRange: 20,
+      chroma: [0.20, 0.30], energy: 'explosive',
+      traits: ['rebellious', 'disruptive', 'radical', 'free', 'revolutionary'],
+      keywords: ['disrupt', 'rebel', 'break', 'revolution', 'change', 'freedom', 'unconventional', 'wild', 'radical']
+    },
+    magician: {
+      name: 'Magician', motto: 'I make things happen',
+      hueAnchor: 280,  // Deep violet (transformation, AI, magic)
+      hueRange: 30,
+      chroma: [0.15, 0.25], energy: 'high',
+      traits: ['transformative', 'visionary', 'innovative', 'magical', 'powerful'],
+      keywords: ['transform', 'ai', 'magic', 'vision', 'future', 'innovate', 'create', 'technology', 'intelligence', 'automate']
+    },
+    
+    // FREEDOM QUADRANT (Soul-driven)
+    explorer: {
+      name: 'Explorer', motto: 'Don\'t fence me in',
+      hueAnchor: 200,  // Ocean blue (discovery, adventure)
+      hueRange: 35,
+      chroma: [0.12, 0.20], energy: 'medium-high',
+      traits: ['adventurous', 'independent', 'pioneering', 'ambitious', 'individualistic'],
+      keywords: ['explore', 'discover', 'journey', 'adventure', 'freedom', 'independent', 'pioneer', 'frontier', 'new']
+    },
+    sage: {
+      name: 'Sage', motto: 'The truth will set you free',
+      hueAnchor: 220,  // Wisdom blue (knowledge, truth)
+      hueRange: 25,
+      chroma: [0.08, 0.15], energy: 'calm',
+      traits: ['wise', 'knowledgeable', 'trusted', 'expert', 'thoughtful'],
+      keywords: ['wisdom', 'knowledge', 'truth', 'expert', 'research', 'data', 'insight', 'understand', 'learn', 'intelligence']
+    },
+    innocent: {
+      name: 'Innocent', motto: 'Free to be you and me',
+      hueAnchor: 50,   // Warm yellow (optimism, purity)
+      hueRange: 30,
+      chroma: [0.12, 0.20], energy: 'light',
+      traits: ['optimistic', 'honest', 'pure', 'simple', 'trustworthy'],
+      keywords: ['simple', 'honest', 'pure', 'good', 'happy', 'optimistic', 'safe', 'trust', 'clean', 'easy']
+    },
+
+    // BELONGING QUADRANT (Social-driven)
+    everyman: {
+      name: 'Everyman', motto: 'All people are created equal',
+      hueAnchor: 35,   // Warm earth (relatable, grounded)
+      hueRange: 25,
+      chroma: [0.08, 0.14], energy: 'steady',
+      traits: ['relatable', 'down-to-earth', 'authentic', 'friendly', 'humble'],
+      keywords: ['everyone', 'people', 'team', 'together', 'community', 'real', 'authentic', 'accessible', 'affordable']
+    },
+    lover: {
+      name: 'Lover', motto: 'You\'re the only one',
+      hueAnchor: 340,  // Rose/pink (passion, intimacy)
+      hueRange: 30,
+      chroma: [0.16, 0.26], energy: 'warm',
+      traits: ['passionate', 'sensual', 'intimate', 'romantic', 'warm'],
+      keywords: ['love', 'passion', 'beauty', 'desire', 'experience', 'feel', 'connection', 'relationship', 'pleasure']
+    },
+    jester: {
+      name: 'Jester', motto: 'You only live once',
+      hueAnchor: 45,   // Bright orange-yellow (fun, playful)
+      hueRange: 35,
+      chroma: [0.20, 0.30], energy: 'playful',
+      traits: ['fun', 'playful', 'humorous', 'light-hearted', 'irreverent'],
+      keywords: ['fun', 'play', 'laugh', 'joy', 'game', 'entertainment', 'humor', 'enjoy', 'happy']
+    },
+    
+    // ORDER QUADRANT (Structure-driven)
+    caregiver: {
+      name: 'Caregiver', motto: 'Love your neighbor as yourself',
+      hueAnchor: 160,  // Healing teal (nurturing, protection)
+      hueRange: 30,
+      chroma: [0.10, 0.18], energy: 'nurturing',
+      traits: ['caring', 'nurturing', 'protective', 'generous', 'compassionate'],
+      keywords: ['care', 'help', 'protect', 'support', 'health', 'wellness', 'safe', 'nurture', 'family', 'service']
+    },
+    ruler: {
+      name: 'Ruler', motto: 'Power isn\'t everything, it\'s the only thing',
+      hueAnchor: 250,  // Royal navy (authority, control)
+      hueRange: 20,
+      chroma: [0.06, 0.12], energy: 'commanding',
+      traits: ['authoritative', 'powerful', 'responsible', 'organized', 'leader'],
+      keywords: ['lead', 'control', 'manage', 'enterprise', 'corporate', 'executive', 'premium', 'authority', 'best']
+    },
+    creator: {
+      name: 'Creator', motto: 'If you can imagine it, it can be done',
+      hueAnchor: 300,  // Creative magenta (imagination, art)
+      hueRange: 40,
+      chroma: [0.14, 0.24], energy: 'inspired',
+      traits: ['creative', 'imaginative', 'artistic', 'inventive', 'expressive'],
+      keywords: ['create', 'design', 'build', 'imagine', 'art', 'craft', 'express', 'original', 'unique', 'make']
+    }
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ENERGY PROFILES — How energy level affects visual treatment
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  ENERGY_PROFILES: {
+    explosive:  { chromaMult: 1.3, lightBoost: 0.08, contrast: 'high' },
+    high:       { chromaMult: 1.15, lightBoost: 0.05, contrast: 'medium-high' },
+    'medium-high': { chromaMult: 1.0, lightBoost: 0.03, contrast: 'medium' },
+    warm:       { chromaMult: 0.95, lightBoost: 0.04, contrast: 'soft' },
+    playful:    { chromaMult: 1.2, lightBoost: 0.06, contrast: 'medium' },
+    nurturing:  { chromaMult: 0.85, lightBoost: 0.02, contrast: 'soft' },
+    calm:       { chromaMult: 0.75, lightBoost: 0.0, contrast: 'soft' },
+    steady:     { chromaMult: 0.80, lightBoost: 0.01, contrast: 'soft' },
+    light:      { chromaMult: 0.90, lightBoost: 0.05, contrast: 'soft' },
+    commanding: { chromaMult: 0.70, lightBoost: -0.02, contrast: 'medium' },
+    inspired:   { chromaMult: 1.05, lightBoost: 0.04, contrast: 'medium' }
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // SEMANTIC ANALYSIS — Extract archetype from text
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  analyzeText: function(text) {
+    var lower = text.toLowerCase();
+    var scores = {};
+    var self = this;
+    
+    // Score each archetype based on keyword matches
+    Object.keys(this.ARCHETYPES).forEach(function(key) {
+      var arch = self.ARCHETYPES[key];
+      var score = 0;
+      arch.keywords.forEach(function(kw) {
+        // Count occurrences, weight by word length (longer = more specific)
+        var regex = new RegExp('\\b' + kw + '\\w*\\b', 'gi');
+        var matches = lower.match(regex);
+        if (matches) {
+          score += matches.length * (1 + kw.length / 10);
+        }
+      });
+      if (score > 0) scores[key] = score;
+    });
+    
+    // Find top archetype(s)
+    var sorted = Object.entries(scores).sort(function(a, b) { return b[1] - a[1]; });
+    
+    if (sorted.length === 0) {
+      // Default to Magician for tech/innovation
+      return { primary: 'magician', secondary: null, confidence: 0.3 };
+    }
+    
+    var primary = sorted[0][0];
+    var secondary = sorted.length > 1 ? sorted[1][0] : null;
+    var totalScore = sorted.reduce(function(sum, s) { return sum + s[1]; }, 0);
+    var confidence = Math.min(sorted[0][1] / Math.max(totalScore, 1), 1);
+    
+    return { primary: primary, secondary: secondary, confidence: confidence, scores: scores };
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // OKLCH COLOR MATH — Perceptually uniform color generation
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  oklch2rgb: function(L, C, H) {
+    var hRad = H * Math.PI / 180;
+    var a = C * Math.cos(hRad);
+    var b = C * Math.sin(hRad);
+    
+    var l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+    var m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+    var s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+    
+    var l = l_ * l_ * l_;
+    var m = m_ * m_ * m_;
+    var s = s_ * s_ * s_;
+    
+    var r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+    var g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+    var bl = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+    
+    var maxC = Math.max(r, g, bl);
+    if (maxC > 1) { r /= maxC; g /= maxC; bl /= maxC; }
+    
+    function lin2srgb(c) {
+      c = Math.max(0, Math.min(1, c));
+      return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1/2.4) - 0.055;
+    }
+    return [lin2srgb(r), lin2srgb(g), lin2srgb(bl)];
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // PALETTE GENERATION — From archetype to colors
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  generatePalette: function(text) {
+    var analysis = this.analyzeText(text);
+    var arch = this.ARCHETYPES[analysis.primary];
+    var energyProfile = this.ENERGY_PROFILES[arch.energy];
+    
+    // Base hue from archetype, with variance
+    var baseHue = arch.hueAnchor + (Math.random() - 0.5) * arch.hueRange;
+    baseHue = ((baseHue % 360) + 360) % 360;
+    
+    // Chroma from archetype range, modified by energy
+    var baseChroma = randRange(arch.chroma[0], arch.chroma[1]) * energyProfile.chromaMult;
+    
+    // If secondary archetype exists, blend slightly
+    if (analysis.secondary && analysis.confidence < 0.7) {
+      var secArch = this.ARCHETYPES[analysis.secondary];
+      var blendFactor = 0.25;
+      baseHue = baseHue * (1 - blendFactor) + secArch.hueAnchor * blendFactor;
+    }
+    
+    // Generate analogous hue family
+    var h1 = baseHue;
+    var h2 = baseHue + randRange(15, 30) * (Math.random() < 0.5 ? 1 : -1);
+    var h3 = baseHue + randRange(25, 45) * (Math.random() < 0.5 ? 1 : -1);
+    
+    // Lightness curve based on energy
+    var lightBoost = energyProfile.lightBoost;
+    var c1L = randRange(0.16, 0.22) + lightBoost;
+    var c2L = randRange(0.46, 0.56) + lightBoost;
+    var c3L = randRange(0.62, 0.72) + lightBoost;
+    
+    // Generate colors
+    var c1 = this.oklch2rgb(c1L, baseChroma * 0.65, h1);
+    var c2 = this.oklch2rgb(c2L, baseChroma * 1.1, h2);
+    var c3 = this.oklch2rgb(c3L, baseChroma * 0.9, h3);
+    
+    return {
+      c1: c1, c2: c2, c3: c3,
+      hex1: rgb2hex(c1[0], c1[1], c1[2]),
+      hex2: rgb2hex(c2[0], c2[1], c2[2]),
+      hex3: rgb2hex(c3[0], c3[1], c3[2]),
+      meta: {
+        archetype: arch.name,
+        archetypeKey: analysis.primary,
+        secondary: analysis.secondary ? this.ARCHETYPES[analysis.secondary].name : null,
+        traits: arch.traits.slice(0, 3),
+        energy: arch.energy,
+        hueAnchor: Math.round(baseHue),
+        confidence: analysis.confidence
+      }
+    };
+  }
+};
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SLIDE INTELLIGENCE (same as v3)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+var SlideIntelligence = {
+  BLACKLIST: [
+    'Gradient+Editorial', 'Gradient+Soft',
+    'Clouds+Soft', 'Clouds+Editorial',
+    'Silk+Soft', 'Silk+Editorial',
+    'Organic+Soft', 'Organic+Editorial'
+  ],
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ARCHETYPE → TEXTURE MAPPING
+  // Each archetype has preferred patterns/shades that match its personality
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  ARCHETYPE_TEXTURES: {
+    // HERO: Bold, dynamic, powerful movement
+    hero: {
+      patterns: ['Aurora', 'Silk', 'Flow'],
+      shades: ['Cinema', 'Filmic'],
+      preferredCombos: ['Aurora+Cinema', 'Silk+Cinema'],
+      contrastBias: 'Medium', // Strong contrast for boldness
+      description: 'Dynamic sweeping motion, powerful presence'
+    },
+    // OUTLAW: Chaotic, unpredictable, edgy
+    outlaw: {
+      patterns: ['Organic', 'Aurora', 'Flow'],
+      shades: ['Cinema', 'Filmic'],
+      preferredCombos: ['Organic+Cinema', 'Aurora+Cinema'],
+      contrastBias: 'Medium',
+      description: 'Chaotic organic textures, rebellious energy'
+    },
+    // MAGICIAN: Ethereal, transformative, mysterious
+    magician: {
+      patterns: ['Aurora', 'Silk', 'Clouds'],
+      shades: ['Cinema', 'Filmic'],
+      preferredCombos: ['Aurora+Cinema', 'Silk+Filmic', 'Clouds+Filmic'],
+      contrastBias: 'Soft',
+      description: 'Ethereal flowing motion, mysterious depth'
+    },
+    // EXPLORER: Expansive, open, adventurous
+    explorer: {
+      patterns: ['Flow', 'Clouds', 'Aurora'],
+      shades: ['Natural', 'Filmic', 'Cinema'],
+      preferredCombos: ['Flow+Natural', 'Clouds+Filmic', 'Aurora+Natural'],
+      contrastBias: 'Soft',
+      description: 'Open flowing spaces, sense of journey'
+    },
+    // SAGE: Calm, structured, thoughtful
+    sage: {
+      patterns: ['Gradient', 'Flow', 'Silk'],
+      shades: ['Filmic', 'Natural'],
+      preferredCombos: ['Gradient+Filmic', 'Flow+Filmic', 'Silk+Filmic'],
+      contrastBias: 'Soft',
+      description: 'Subtle gradients, contemplative calm'
+    },
+    // INNOCENT: Light, airy, pure
+    innocent: {
+      patterns: ['Clouds', 'Flow', 'Gradient'],
+      shades: ['Natural', 'Filmic'],
+      preferredCombos: ['Clouds+Natural', 'Flow+Natural', 'Gradient+Natural'],
+      contrastBias: 'Lifted',
+      description: 'Soft clouds, light and airy'
+    },
+    // EVERYMAN: Grounded, accessible, relatable
+    everyman: {
+      patterns: ['Flow', 'Gradient', 'Clouds'],
+      shades: ['Natural', 'Filmic'],
+      preferredCombos: ['Flow+Natural', 'Gradient+Filmic'],
+      contrastBias: 'Soft',
+      description: 'Subtle movement, approachable warmth'
+    },
+    // LOVER: Sensual, flowing, intimate
+    lover: {
+      patterns: ['Silk', 'Flow', 'Clouds'],
+      shades: ['Cinema', 'Filmic', 'Natural'],
+      preferredCombos: ['Silk+Cinema', 'Flow+Filmic', 'Clouds+Filmic'],
+      contrastBias: 'Soft',
+      description: 'Silky flowing textures, intimate warmth'
+    },
+    // JESTER: Playful, dynamic, energetic
+    jester: {
+      patterns: ['Aurora', 'Silk', 'Flow'],
+      shades: ['Cinema', 'Filmic', 'Natural'],
+      preferredCombos: ['Aurora+Cinema', 'Silk+Filmic'],
+      contrastBias: 'Medium',
+      description: 'Playful dynamic motion, energetic flow'
+    },
+    // CAREGIVER: Soft, nurturing, protective
+    caregiver: {
+      patterns: ['Clouds', 'Flow', 'Gradient'],
+      shades: ['Natural', 'Filmic'],
+      preferredCombos: ['Clouds+Natural', 'Flow+Natural', 'Gradient+Filmic'],
+      contrastBias: 'Lifted',
+      description: 'Soft protective clouds, nurturing warmth'
+    },
+    // RULER: Controlled, structured, authoritative
+    ruler: {
+      patterns: ['Gradient', 'Flow', 'Silk'],
+      shades: ['Filmic', 'Cinema'],
+      preferredCombos: ['Gradient+Filmic', 'Flow+Filmic', 'Silk+Cinema'],
+      contrastBias: 'Soft',
+      description: 'Controlled gradients, authoritative presence'
+    },
+    // CREATOR: Expressive, artistic, imaginative
+    creator: {
+      patterns: ['Aurora', 'Organic', 'Silk'],
+      shades: ['Cinema', 'Filmic'],
+      preferredCombos: ['Aurora+Cinema', 'Organic+Filmic', 'Silk+Cinema'],
+      contrastBias: 'Medium',
+      description: 'Artistic flowing forms, creative expression'
+    }
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // SLIDE EMOTIONAL ARC — Base structure (modified by archetype)
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  SLIDE_EMOTIONS: {
+    title:    { emotion: 'HOOK',         energy: 'HIGH',        intensityMult: 1.0 },
+    problem:  { emotion: 'TENSION',      energy: 'MEDIUM-HIGH', intensityMult: 0.85 },
+    solution: { emotion: 'RELIEF',       energy: 'MEDIUM',      intensityMult: 0.75 },
+    market:   { emotion: 'GROUNDING',    energy: 'CALM',        intensityMult: 0.65 },
+    product:  { emotion: 'UNDERSTANDING',energy: 'CALM',        intensityMult: 0.70 },
+    traction: { emotion: 'MOMENTUM',     energy: 'RISING',      intensityMult: 0.85 },
+    team:     { emotion: 'TRUST',        energy: 'WARM',        intensityMult: 0.80 },
+    ask:      { emotion: 'ACTION',       energy: 'PEAK',        intensityMult: 1.0 }
+  },
+
+  currentArchetype: 'magician',
+
+  isBlacklisted: function(p, s) { return this.BLACKLIST.indexOf(p + '+' + s) >= 0; },
+  
+  setArchetype: function(archetypeKey) {
+    this.currentArchetype = archetypeKey || 'magician';
+  },
+  
+  getArchetypeTexture: function() {
+    return this.ARCHETYPE_TEXTURES[this.currentArchetype] || this.ARCHETYPE_TEXTURES.magician;
+  },
+  
+  selectForSlide: function(slideType, prevPattern) {
+    var slideEmotion = this.SLIDE_EMOTIONS[slideType] || this.SLIDE_EMOTIONS.product;
+    var archTex = this.getArchetypeTexture();
+    
+    // Build combos from archetype's preferred patterns/shades
+    var combos = [], self = this;
+    archTex.patterns.forEach(function(p) {
+      archTex.shades.forEach(function(s) {
+        if (!self.isBlacklisted(p, s)) {
+          combos.push({ 
+            pattern: p, shade: s, 
+            combo: p + '+' + s, 
+            isPreferred: archTex.preferredCombos.indexOf(p + '+' + s) >= 0 
+          });
+        }
+      });
+    });
+    
+    // Filter out previous pattern to avoid repetition
+    if (prevPattern) {
+      var filtered = combos.filter(function(c) { return c.pattern !== prevPattern; });
+      if (filtered.length > 0) combos = filtered;
+    }
+    
+    // For HIGH/PEAK energy slides (title, ask), prefer the dramatic combos
+    if (slideEmotion.intensityMult >= 0.95) {
+      var dramatic = combos.filter(function(c) { 
+        return c.pattern === 'Aurora' || c.shade === 'Cinema'; 
+      });
+      if (dramatic.length > 0) combos = dramatic;
+    }
+    
+    // For CALM/GROUNDING slides, prefer subtle combos
+    if (slideEmotion.intensityMult <= 0.70) {
+      var subtle = combos.filter(function(c) { 
+        return c.pattern !== 'Aurora' && c.pattern !== 'Organic'; 
+      });
+      if (subtle.length > 0) combos = subtle;
+    }
+    
+    // Prefer archetype's preferred combos 80% of time
+    var preferred = combos.filter(function(c) { return c.isPreferred; });
+    if (preferred.length > 0 && Math.random() < 0.8) combos = preferred;
+    
+    var selected = combos[Math.floor(Math.random() * combos.length)];
+    
+    // Contrast from archetype bias, but override for specific emotions
+    var contrast = archTex.contrastBias;
+    if (slideEmotion.emotion === 'TRUST') contrast = 'Lifted';
+    if (slideEmotion.emotion === 'HOOK' || slideEmotion.emotion === 'ACTION') contrast = 'Medium';
+    
+    return { 
+      pattern: selected.pattern, 
+      shade: selected.shade, 
+      contrast: contrast, 
+      emotion: slideEmotion.emotion, 
+      energy: slideEmotion.energy,
+      archetype: this.currentArchetype
+    };
+  },
+  
+  generateDeck: function(slideTypes, archetypeKey) {
+    this.setArchetype(archetypeKey);
+    var deck = [], prevPattern = null, self = this;
+    slideTypes.forEach(function(st, i) {
+      var sel = self.selectForSlide(st, prevPattern);
+      sel.slideType = st; 
+      sel.index = i + 1; 
+      deck.push(sel); 
+      prevPattern = sel.pattern;
+    });
+    return deck;
+  }
+};
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// WEBGL SHADERS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}';
+
+var COMMON='precision highp float;\n\
+uniform float t;\n\
+uniform vec2 r;\n\
+uniform vec3 c1,c2,c3;\n\
+vec3 s2l(vec3 c){return pow(c,vec3(2.2));}\n\
+vec3 l2s(vec3 c){return pow(max(c,vec3(0.)),vec3(.4545));}\n\
+vec3 l2ok(vec3 c){\n\
+  float l=.4122*c.r+.5363*c.g+.0514*c.b;\n\
+  float m=.2119*c.r+.6807*c.g+.1074*c.b;\n\
+  float s=.0883*c.r+.282*c.g+.6302*c.b;\n\
+  l=pow(max(l,0.),.333);m=pow(max(m,0.),.333);s=pow(max(s,0.),.333);\n\
+  return vec3(.2105*l+.7936*m-.0041*s,1.9779*l-2.4285*m+.4506*s,.0259*l+.7827*m-.8086*s);\n\
+}\n\
+vec3 ok2l(vec3 c){\n\
+  float l=c.x+.3963*c.y+.2158*c.z;\n\
+  float m=c.x-.1056*c.y-.0639*c.z;\n\
+  float s=c.x-.0894*c.y-1.2914*c.z;\n\
+  return vec3(4.0767*l*l*l-3.3077*m*m*m+.231*s*s*s,-1.2684*l*l*l+2.6097*m*m*m-.3413*s*s*s,-.0042*l*l*l-.7034*m*m*m+1.7076*s*s*s);\n\
+}\n\
+vec3 mixOK(vec3 a,vec3 b,float x){return l2s(max(ok2l(mix(l2ok(s2l(a)),l2ok(s2l(b)),clamp(x,0.,1.))),vec3(0.)));}\n\
+vec3 mod289(vec3 x){return x-floor(x/289.)*289.;}\n\
+vec2 mod289v(vec2 x){return x-floor(x/289.)*289.;}\n\
+vec3 perm(vec3 x){return mod289((x*34.+1.)*x);}\n\
+float snoise(vec2 v){\n\
+  vec4 C=vec4(.2113,.366,-.5774,.0244);\n\
+  vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx);\n\
+  vec2 i1=x0.x>x0.y?vec2(1,0):vec2(0,1);\n\
+  vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289v(i);\n\
+  vec3 p=perm(perm(i.y+vec3(0,i1.y,1.))+i.x+vec3(0,i1.x,1.));\n\
+  vec3 mm=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);\n\
+  mm=mm*mm*mm*mm;\n\
+  vec3 xx=2.*fract(p*C.www)-1.,h=abs(xx)-.5,ox=floor(xx+.5),a0=xx-ox;\n\
+  mm*=1.79-.85*(a0*a0+h*h);\n\
+  vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;\n\
+  return 130.*dot(mm,g);\n\
+}\n\
+float fbm(vec2 p,float T){float f=0.,a=.5;for(int i=0;i<5;i++){f+=a*snoise(p+T*(.04+float(i)*.01));p*=2.;a*=.5;}return f;}\n\
+float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}\n\
+';
+
+var PATTERNS={
+'Flow':'vec2 p=uv;p.x+=sin(p.y*1.8+T*2.5)*.04;p.y+=cos(p.x*1.5+T*2.)*.03;\n\
+float n1=snoise(p*.7+T)*.5+.5;float n2=snoise(p*1.4-T*.6+5.)*.5+.5;float n3=snoise(p*2.5+T*.4+10.)*.5+.5;\n\
+float blend=n1*.5+n2*.35+n3*.15;',
+'Clouds':'vec2 p=uv+vec2(T*.08,T*.04);\n\
+float blend=fbm(p*.5,T)*.5+.5;blend=pow(blend,1.1);blend=blend*.7+.15;',
+'Silk':'float ss=0.;\n\
+for(int i=0;i<4;i++){float f=float(i+1);ss+=sin(uv.y*f*3.+sin(uv.x*f*2.+T)*1.5+T*f*.4)*.2/f;}\n\
+float blend=ss*.8+.5;',
+'Organic':'vec2 p=uv;p+=vec2(snoise(uv*1.5+T)*.08,snoise(uv*1.8-T*.7+5.)*.06);\n\
+float blend=fbm(p*.6,T)*.5+.5;',
+'Aurora':'vec2 p=uv;\n\
+float w=sin(p.x*3.+T*1.2)*.5+sin(p.x*7.-T*.8)*.25;\n\
+p.y+=w*.08;float blend=fbm(p*vec2(.4,.8),T)*.5+.5;blend+=sin(p.y*12.+T*2.)*.04;',
+'Gradient':'float blend=uv.y*.4+uv.x*.2+snoise(uv*2.+T)*.12+snoise(uv*4.-T*.5)*.06+.2;'
+};
+
+var CONTRASTS={
+'Soft':'blend=blend*blend*(3.-2.*blend);',
+'Medium':'blend=1./(1.+exp(-5.*(blend-.5)));',
+'Linear':'',
+'Lifted':'blend=.08+blend*.84;'
+};
+
+var SHADES={
+'Natural':'float light=1./(1.+pow(length(uv-vec2(.7,.75)),2.)*2.5);\ncol*=light*.12+.88;\ncol*=1.-pow(length((uv-.5)*1.05),2.)*.15;',
+'Filmic':'col=col*col*(3.-2.*col);\ncol=max(col,vec3(.02));\nfloat fl=1./(1.+pow(length(uv-vec2(.6,.7)),2.)*1.5);\ncol*=fl*.08+.92;\ncol*=1.-pow(length((uv-.5)*1.0),2.)*.08;',
+'Cinema':'col=max(col,vec3(.012,.01,.015));\ncol=smoothstep(vec3(-.02),vec3(1.02),col);\nfloat lm=luma(col);\ncol.b+=.005*(1.-lm);\ncol.r+=.003*lm;\ncol*=1.-pow(length((uv-.5)*1.3),2.)*.25;\nfloat cl=1./(1.+pow(length(uv-vec2(.2,.85)),2.)*4.);\ncol*=cl*.1+.9;'
+};
+
+
+var SLIDE_CONTENT = {
+  title: '<div class="slide-content content-center"><div class="slide-title">SynthAI</div><div class="slide-subtitle">Revolutionizing Enterprise Automation</div></div>',
+  problem: '<div class="slide-content content-left"><div class="slide-title" style="font-size:36px;margin-bottom:20px">The Problem</div><div class="slide-body">Enterprises waste 40% of employee time on repetitive tasks. Manual processes cost Fortune 500 companies $3.2 trillion annually in lost productivity.</div></div>',
+  solution: '<div class="slide-content content-left"><div class="slide-title" style="font-size:36px;margin-bottom:20px">Our Solution</div><div class="slide-body">AI-powered workflow automation that learns from your team. No coding required. Deploy in hours, not months.</div></div>',
+  market: '<div class="slide-content content-center"><div class="slide-title" style="font-size:32px;margin-bottom:30px">Market Opportunity</div><div class="metrics-row"><div class="metric-item"><div class="slide-metric">$42B</div><div class="slide-metric-label">TAM by 2027</div></div><div class="metric-item"><div class="slide-metric">34%</div><div class="slide-metric-label">CAGR</div></div></div></div>',
+  product: '<div class="slide-content content-left"><div class="slide-title" style="font-size:36px;margin-bottom:20px">How It Works</div><div class="slide-body">1. Connect your tools<br>2. AI learns your workflows<br>3. Automate with one click<br><br>Works with Slack, Notion, Salesforce, and 200+ integrations.</div></div>',
+  traction: '<div class="slide-content content-center"><div class="slide-title" style="font-size:32px;margin-bottom:30px">Traction</div><div class="metrics-row"><div class="metric-item"><div class="slide-metric">$4.2M</div><div class="slide-metric-label">ARR</div></div><div class="metric-item"><div class="slide-metric">127%</div><div class="slide-metric-label">YoY Growth</div></div><div class="metric-item"><div class="slide-metric">94%</div><div class="slide-metric-label">Retention</div></div></div></div>',
+  team: '<div class="slide-content content-center"><div class="slide-title" style="font-size:36px;margin-bottom:16px">Our Team</div><div class="slide-subtitle">Ex-Google, Meta, Stripe engineers<br>3 successful exits combined</div></div>',
+  ask: '<div class="slide-content content-center"><div class="slide-title">Raising $8M Series A</div><div class="slide-subtitle" style="margin-top:20px">hello@synthai.com</div></div>'
+};
+
+function randRange(min, max) { return min + Math.random() * (max - min); }
+
+function rgb2hex(r,g,b){
+  return'#'+[r,g,b].map(function(x){
+    var h=Math.round(Math.min(1,Math.max(0,x))*255).toString(16);
+    return h.length===1?'0'+h:h;
+  }).join('').toUpperCase();
+}
+
+function buildFS(pattern, shade, contrast) {
+  return COMMON +
+'void main(){\n\
+  vec2 uv=gl_FragCoord.xy/r;\n\
+  float T=t*.008;\n\
+  '+PATTERNS[pattern]+'\n\
+  '+CONTRASTS[contrast]+'\n\
+  vec3 col;\n\
+  if(blend<.5){\n\
+    col=mixOK(c1,c2,blend*2.);\n\
+  }else{\n\
+    col=mixOK(c2,c3,(blend-.5)*2.);\n\
+  }\n\
+  col=mixOK(col,c3,pow(blend,3.)*.15);\n\
+  '+SHADES[shade]+'\n\
+  col*=.993+fract(sin(dot(floor(gl_FragCoord.xy*.5),vec2(12.9898,78.233)))*43758.)*.007;\n\
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);\n\
+}';
+}
+
+var slides = [];
+var currentPalette = null;
+
+function createSlide(slideConfig, index) {
+  var container = document.createElement('div');
+  container.className = 'slide-container';
+  var label = document.createElement('div');
+  label.className = 'slide-label';
+  label.textContent = (index + 1) + '. ' + slideConfig.slideType.toUpperCase();
+  container.appendChild(label);
+  var frame = document.createElement('div');
+  frame.className = 'slide-frame';
+  var canvas = document.createElement('canvas');
+  canvas.id = 'canvas' + index;
+  frame.appendChild(canvas);
+  var contentDiv = document.createElement('div');
+  contentDiv.innerHTML = SLIDE_CONTENT[slideConfig.slideType] || '';
+  if (contentDiv.firstChild) frame.appendChild(contentDiv.firstChild);
+  var badge = document.createElement('div');
+  badge.className = 'config-badge';
+  badge.textContent = slideConfig.pattern + ' · ' + slideConfig.shade + ' · ' + slideConfig.contrast;
+  frame.appendChild(badge);
+  var emotionBadge = document.createElement('div');
+  emotionBadge.className = 'emotion-badge';
+  emotionBadge.textContent = slideConfig.emotion + ' · ' + slideConfig.energy;
+  frame.appendChild(emotionBadge);
+  container.appendChild(frame);
+  return { container: container, canvas: canvas, config: slideConfig };
+}
+
+
+function initSlide(slideObj, palette) {
+  var canvas = slideObj.canvas;
+  var gl = canvas.getContext('webgl');
+  if (!gl) { console.error('No WebGL'); return; }
+  var rect = canvas.parentElement.getBoundingClientRect();
+  var dpr = Math.min(devicePixelRatio, 2);
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  var fs = buildFS(slideObj.config.pattern, slideObj.config.shade, slideObj.config.contrast);
+  function mk(ty, src) {
+    var sh = gl.createShader(ty);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error('Shader:', gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  var a = gl.getAttribLocation(prog, 'a');
+  gl.enableVertexAttribArray(a);
+  gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  var uT = gl.getUniformLocation(prog, 't');
+  var uR = gl.getUniformLocation(prog, 'r');
+  var uC1 = gl.getUniformLocation(prog, 'c1');
+  var uC2 = gl.getUniformLocation(prog, 'c2');
+  var uC3 = gl.getUniformLocation(prog, 'c3');
+  gl.uniform2f(uR, canvas.width, canvas.height);
+  gl.uniform3fv(uC1, palette.c1);
+  gl.uniform3fv(uC2, palette.c2);
+  gl.uniform3fv(uC3, palette.c3);
+  slideObj.gl = gl;
+  slideObj.uT = uT;
+}
+
+function renderDeck() {
+  var brandText = document.getElementById('brandInput').value || 'AI automation for enterprises, transformative technology, empowering teams';
+  currentPalette = SemanticColorEngine.generatePalette(brandText);
+  
+  // Update swatches
+  document.getElementById('sw1').style.background = currentPalette.hex1;
+  document.getElementById('sw2').style.background = currentPalette.hex2;
+  document.getElementById('sw3').style.background = currentPalette.hex3;
+  
+  // Update meta display
+  var meta = currentPalette.meta;
+  document.getElementById('archetypeBadge').textContent = meta.archetype.toUpperCase();
+  document.getElementById('mArch').textContent = meta.archetype + (meta.secondary ? ' + ' + meta.secondary : '');
+  document.getElementById('mTraits').textContent = meta.traits.join(', ');
+  document.getElementById('mHue').textContent = meta.hueAnchor + '°';
+  document.getElementById('mEnergy').textContent = meta.energy;
+  
+  // Get archetype texture info for display
+  var archTex = SlideIntelligence.ARCHETYPE_TEXTURES[meta.archetypeKey];
+  if (archTex) {
+    document.getElementById('mTexture').textContent = archTex.description;
+    console.log('Archetype Texture Profile:', meta.archetype);
+    console.log('  Preferred patterns:', archTex.patterns.join(', '));
+    console.log('  Preferred shades:', archTex.shades.join(', '));
+    console.log('  Style:', archTex.description);
+  }
+  
+  // Generate deck with archetype-aware patterns/shades
+  var deckConfig = SlideIntelligence.generateDeck(
+    ['title','problem','solution','market','product','traction','team','ask'],
+    meta.archetypeKey  // Pass archetype to slide intelligence
+  );
+  
+  console.log('Generated deck for', meta.archetype, 'archetype:');
+  deckConfig.forEach(function(s) {
+    console.log('  ' + s.index + '. ' + s.slideType + ' → ' + s.pattern + '+' + s.shade);
+  });
+  
+  var scroll = document.getElementById('deckScroll');
+  scroll.innerHTML = '';
+  slides = [];
+  deckConfig.forEach(function(slideConfig, i) {
+    var slideObj = createSlide(slideConfig, i);
+    scroll.appendChild(slideObj.container);
+    slides.push(slideObj);
+  });
+  setTimeout(function() {
+    slides.forEach(function(slideObj) { initSlide(slideObj, currentPalette); });
+  }, 50);
+}
+
+// Event listeners
+document.getElementById('regenerate').addEventListener('click', renderDeck);
+document.getElementById('brandInput').addEventListener('input', function() {
+  // Debounce
+  clearTimeout(this._timeout);
+  this._timeout = setTimeout(renderDeck, 500);
+});
+
+// Initial render
+renderDeck();
+
+// Animation loop
+var start = performance.now();
+(function loop() {
+  var t = (performance.now() - start) / 1000;
+  slides.forEach(function(slideObj) {
+    if (slideObj.gl && slideObj.uT) {
+      slideObj.gl.uniform1f(slideObj.uT, t);
+      slideObj.gl.drawArrays(slideObj.gl.TRIANGLE_STRIP, 0, 4);
+    }
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

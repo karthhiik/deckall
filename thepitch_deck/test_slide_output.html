@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280, initial-scale=1" />
+<title>Nexus AI — Series B</title>
+<meta name="description" content="Real-time observability for LLM deployments. Detect hallucinations, drift, and latency before your users do." />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+<style>/* DesignSystem v1 — version=da428a1b6b0a */
+:root {
+  --color-primary: #0f172a;
+  --color-secondary: #0e091c;
+  --color-accent: #38bdf8;
+  --color-background: #0b1120;
+  --color-surface: #141a2a;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #c7c9cb;
+  --color-text-muted: #9ea0a2;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-chart-1: #0f172a;
+  --color-chart-2: #38bdf8;
+  --color-chart-3: #955797;
+  --color-chart-4: #7c7500;
+  --color-chart-5: #9b6e00;
+  --color-chart-6: #443a84;
+  --color-chart-7: #cc8b85;
+  --color-chart-count: 7;
+  --font-heading: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --type-display: 76.0px;
+  --type-h1: 57.33px;
+  --type-h2: 42.67px;
+  --type-h3: 32.0px;
+  --type-body: 24.0px;
+  --type-caption: 17.33px;
+  --weight-heading: 700;
+  --weight-body: 400;
+  --space-margin: 52.8px;
+  --space-gap: 21.12px;
+  --space-section-gap: 48.0px;
+  --line-height: 1.4;
+  --letter-spacing: 0.0em;
+  --density: "comfortable";
+  --shape-radius-sm: 2px;
+  --shape-radius-md: 6px;
+  --shape-radius-lg: 12px;
+  --shape-radius-xl: 24px;
+  --shape-shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+  --shape-shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shape-shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --shape-shadow-glow: 0 0 40px #38bdf822;
+  --shape-border-width: 1px;
+  --shape-border-subtle: rgba(255,255,255,0.06);
+  --shape-glass-blur: blur(20px) saturate(180%);
+  --anim-entry-duration: 400;
+  --anim-stagger: 80;
+  --anim-hover-scale: 1.01;
+  --anim-hover-duration: 300;
+  --anim-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-page-transition: 300;
+  --anim-micro-duration: 150;
+  --grid-columns: 12;
+  --grid-gutter: 24;
+  --grid-baseline: 8;
+  --grid-max-content-width: 1240px;
+  --grid-slide-margin: 56;
+  --grid-safe-area: 48;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+/* Accent-colored text utility for headlines with split coloring */
+.text-accent { color: var(--color-accent); }
+.text-primary-accent { color: var(--color-primary); }
+/* Gradient text for hero stat numbers */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+/* ── Background Layers (from html_transformer v3) ── */
+.sl-bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+.sl-grid {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+.sl-bloom {
+  position: absolute; z-index: 2; pointer-events: none;
+  width: 420px; height: 420px; border-radius: 50%;
+  filter: blur(90px);
+}
+.sl-grain {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.sl-texture {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+.sl-atmo {
+  position: absolute; z-index: 3; pointer-events: none;
+  overflow: hidden;
+}
+.sl-atmo svg { width: 100%; height: 100%; }
+.sl-accent-rule {
+  position: absolute; left: 5%; top: 6%; z-index: 3;
+  width: 48px; height: 3px; border-radius: 999px; opacity: 0.8;
+  pointer-events: none;
+}
+.sl-scrim {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+}
+/* Ensure slide content sits above background layers */
+.slide > .sl-bg, .slide > .sl-grid, .slide > .sl-bloom,
+.slide > .sl-grain, .slide > .sl-texture, .slide > .sl-atmo,
+.slide > .sl-accent-rule, .slide > .sl-scrim {
+  position: absolute;
+}
+.slide-content {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column;
+  width: 100%; height: 100%;
+}
+
+/* Background motion */
+@keyframes bg-drift-0 {
+  0%, 100% { background-position: 0% 0%; }
+  25% { background-position: 1% -0.5%; }
+  50% { background-position: 2% 1%; }
+  75% { background-position: 0.5% 1.5%; }
+}
+.bg-motion-0 {
+  animation: bg-drift-0 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-motion-0 {
+    animation: none !important;
+  }
+}
+.stat-hero-head[data-align="center"] { text-align: center; max-width: 70ch; margin: 0 auto; }
+.stat-hero-head[data-align="left"]   { text-align: left;   max-width: 60ch; }
+.slide-h1 {
+  font-family: var(--font-heading); font-size: var(--type-h1);
+  font-weight: var(--weight-heading, 700); color: var(--color-text-primary);
+  line-height: 1.1; letter-spacing: -0.02em; margin: 0;
+}
+.slide-sub {
+  margin: calc(var(--space-gap) * 1.2) 0 0 0;
+  font-family: var(--font-body); font-size: var(--type-h3);
+  color: var(--color-text-secondary); line-height: 1.35; max-width: 80ch;
+}
+.caption {
+  font-family: var(--font-body); font-size: var(--type-caption);
+  color: var(--color-text-muted); text-transform: uppercase;
+  letter-spacing: 0.08em; font-weight: 500;
+  margin-bottom: var(--space-gap);
+}
+.stat-grid {
+  margin-top: var(--space-section-gap);
+  display: grid; gap: calc(var(--space-gap) * 2);
+  width: 100%; align-items: flex-start;
+}
+.stat-cell { display: flex; flex-direction: column; gap: 8px; }
+.stat-value {
+  font-family: var(--font-heading); font-size: var(--type-h1);
+  font-weight: 800; color: var(--color-primary);
+  line-height: 1; letter-spacing: -0.03em;
+  text-shadow: 0 0 40px color-mix(in oklch, var(--color-primary) 20%, transparent);
+}
+.stat-value-huge {
+  font-size: var(--type-display);
+  text-shadow: 0 0 60px color-mix(in oklch, var(--color-primary) 25%, transparent);
+}
+.stat-label {
+  font-size: var(--type-body); color: var(--color-text-secondary);
+  max-width: 22ch;
+}
+.stat-delta { font-size: var(--type-caption); font-weight: 600; }
+.trend-up   { color: var(--color-success); }
+.trend-down { color: var(--color-danger); }
+.trend-flat { color: var(--color-text-muted); }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ir-count-up { from { opacity: 0.85; } to { opacity: 1; } }
+@keyframes ir-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.440s ease-out 0.080s 1 both; }
+.ir-anim-entry-subheadline { animation: ir-fade 0.360s linear 0.200s 1 both; }
+.ir-anim-entry-stats { animation: ir-count-up 0.900s ease-out 0.320s 1 both; }
+.ir-anim-emphasis-stats { animation: ir-pulse 0.600s ease-out 0.000s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style>
+</head>
+<body>
+<section class="slide" data-kit="StatHero" id="slide-000" data-motion-protocol="barise.motion.v1" data-motion-preset="title" data-motion-style-preset="founder-cover-reveal" data-motion-duration-ms="1940" data-poster-frame-ms="1785" data-layer-count="10" data-seek-protocol="barise.motion.v1"><div class="sl-bg" style="background:radial-gradient(ellipse at 50% 50%, transparent 35%, #0000002d 100%), radial-gradient(ellipse at 65.0% 70.0%, #7c3aed42, transparent 60%), radial-gradient(ellipse at 50.0% 35.0%, #38bdf860, transparent 60%), linear-gradient(0deg, #07090e, #07090e);"></div><div class="sl-bloom" style="top:-60px;right:-60px;background:radial-gradient(circle,#38bdf840 0%,#38bdf818 40%,transparent 80%);"></div><div class="sl-grain" style="opacity:0.045;mix-blend-mode:screen;"></div><div class="sl-texture" style="background-image:radial-gradient(circle, #38bdf8 0.5px, transparent 0.5px);background-size:16px 16px;opacity:0.025;"></div><div class="slide-content"><div class="stat-hero-head" data-align="left"><h1 class="slide-h1 ir-anim-entry-headline">AI models fail silently.
+We make them loud.</h1><p class="slide-sub ir-anim-entry-subheadline">Real-time observability for LLM deployments. Detect hallucinations, drift, and latency before your users do.</p></div><div class="stat-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));"><div class="stat-cell ir-anim-entry-stats"><div class="stat-value">$12M</div><div class="stat-label">ARR</div></div><div class="stat-cell ir-anim-entry-stats"><div class="stat-value">280%</div><div class="stat-label">YoY</div></div><div class="stat-cell ir-anim-entry-stats"><div class="stat-value">2,400</div><div class="stat-label">Deployments monitored</div></div><div class="stat-cell ir-anim-entry-stats"><div class="stat-value">99.97%</div><div class="stat-label">Uptime</div></div></div></div></section>
+<script>(function() {
+  var spec = {"duration_ms": 1940, "entries": [{"delay_ms": 80, "duration_ms": 440, "id": "entry-headline", "target": "headline"}, {"delay_ms": 200, "duration_ms": 360, "id": "entry-subheadline", "target": "subheadline"}, {"delay_ms": 320, "duration_ms": 900, "id": "entry-stats", "target": "stats"}], "motion_spec": {"poster_frame": {"progress": 0.9201, "purpose": "pdf_export_and_static_preview", "reason": "pdf_poster_frame_auto", "time_ms": 1785}, "preset": "title", "protocol": "barise.motion.v1", "snapshot_plan": [{"label": "initial", "progress": 0.0, "time_ms": 0}, {"label": "mid_motion", "progress": 0.4598, "time_ms": 892}, {"label": "poster", "progress": 0.9201, "time_ms": 1785}, {"label": "final", "progress": 1.0, "time_ms": 1940}], "spring_runtime": {"adapter": "css-variable-spring", "deterministic": true, "frontend_contract": "motion-layer data targets consume normalized spring nodes", "node_count": 8}, "spring_timeline": {"animation_ir_fingerprint": "3476d8240f62", "coordinate_space": "normalized_16_9", "css_variables": {"--barise-spring-active": "1", "--barise-spring-default-damping": "26", "--barise-spring-default-mass": "1", "--barise-spring-default-stiffness": "170", "--barise-spring-entry-duration": "1580ms", "--barise-spring-total-duration": "1580ms"}, "entry_duration_ms": 1580, "fingerprint": "5aecd95f4fee", "kind": "barise.v4.spring_timeline", "node_count": 8, "nodes": [{"aliases": ["all"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "0ms", "--barise-layer-duration": "275ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 275, "easing": "ease-in", "element_id": "all", "id": "exit-all", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.0, "duration": 0.275, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "exit", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 220, "target": "all", "transition_type": "fade", "trigger": "on_step"}, {"aliases": ["stats", "stat", "metric", "chart"], "css_variables": {"--barise-layer-damping": "20.8", "--barise-layer-delay": "0ms", "--barise-layer-duration": "600ms", "--barise-layer-easing": "cubic-bezier(0.16, 1, 0.32, 1)", "--barise-layer-mass": "0.8", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "216.2", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 0, "duration_ms": 600, "easing": "ease-out", "element_id": "stats", "id": "emphasis-stats", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 20.8, "delay": 0.0, "duration": 0.6, "mass": 0.8, "stiffness": 216.2, "type": "spring"}}, "phase": "emphasis", "physics": {"damping": 20.8, "mass": 0.8, "stiffness": 216.2}, "settle_duration_ms": 308, "source_duration_ms": 600, "target": "stats", "transition_type": "pulse", "trigger": "on_enter"}, {"aliases": ["headline"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "80ms", "--barise-layer-duration": "440ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "159.8", "--barise-layer-x": "0px", "--barise-layer-y": "16px"}, "delay_ms": 80, "duration_ms": 440, "easing": "ease-out", "element_id": "headline", "id": "entry-headline", "motion_props": {"animate": {"opacity": 1, "y": 0}, "initial": {"opacity": 0, "y": 16}, "transition": {"damping": 24.96, "delay": 0.08, "duration": 0.44, "mass": 1.0, "stiffness": 159.8, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.0, "stiffness": 159.8}, "settle_duration_ms": 321, "source_duration_ms": 440, "target": "headline", "transition_type": "fade-up", "trigger": "on_mount"}, {"aliases": ["subheadline", "copy"], "css_variables": {"--barise-layer-damping": "29.12", "--barise-layer-delay": "200ms", "--barise-layer-duration": "360ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1", "--barise-layer-opacity-from": "0", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "141", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 200, "duration_ms": 360, "easing": "linear", "element_id": "subheadline", "id": "entry-subheadline", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0}, "transition": {"damping": 29.12, "delay": 0.2, "duration": 0.36, "mass": 1.0, "stiffness": 141.0, "type": "spring"}}, "phase": "entry", "physics": {"damping": 29.12, "mass": 1.0, "stiffness": 141.0}, "settle_duration_ms": 275, "source_duration_ms": 360, "target": "subheadline", "transition_type": "fade", "trigger": "on_mount"}, {"aliases": ["stats.0", "stat.0", "metric.0", "chart.0"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "320ms", "--barise-layer-duration": "900ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1.2", "--barise-layer-opacity-from": "0.82", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "131.6", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 320, "duration_ms": 900, "easing": "ease-out", "element_id": "stats.0", "id": "entry-stats-0", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0.82}, "transition": {"damping": 24.96, "delay": 0.32, "duration": 0.9, "mass": 1.2, "stiffness": 131.6, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.2, "stiffness": 131.6}, "settle_duration_ms": 385, "source_duration_ms": 900, "stagger_index": 0, "stagger_ms": 120, "target": "stats.0", "transition_type": "count-up", "trigger": "on_mount"}, {"aliases": ["stats.1", "stat.1", "metric.1", "chart.1"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "440ms", "--barise-layer-duration": "900ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1.2", "--barise-layer-opacity-from": "0.82", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "131.6", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 440, "duration_ms": 900, "easing": "ease-out", "element_id": "stats.1", "id": "entry-stats-1", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0.82}, "transition": {"damping": 24.96, "delay": 0.44, "duration": 0.9, "mass": 1.2, "stiffness": 131.6, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.2, "stiffness": 131.6}, "settle_duration_ms": 385, "source_duration_ms": 900, "stagger_index": 1, "stagger_ms": 120, "target": "stats.1", "transition_type": "count-up", "trigger": "on_mount"}, {"aliases": ["stats.2", "stat.2", "metric.2", "chart.2"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "560ms", "--barise-layer-duration": "900ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1.2", "--barise-layer-opacity-from": "0.82", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "131.6", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 560, "duration_ms": 900, "easing": "ease-out", "element_id": "stats.2", "id": "entry-stats-2", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0.82}, "transition": {"damping": 24.96, "delay": 0.56, "duration": 0.9, "mass": 1.2, "stiffness": 131.6, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.2, "stiffness": 131.6}, "settle_duration_ms": 385, "source_duration_ms": 900, "stagger_index": 2, "stagger_ms": 120, "target": "stats.2", "transition_type": "count-up", "trigger": "on_mount"}, {"aliases": ["stats.3", "stat.3", "metric.3", "chart.3"], "css_variables": {"--barise-layer-damping": "24.96", "--barise-layer-delay": "680ms", "--barise-layer-duration": "900ms", "--barise-layer-easing": "cubic-bezier(0.22, 1, 0.36, 1)", "--barise-layer-mass": "1.2", "--barise-layer-opacity-from": "0.82", "--barise-layer-scale-from": "1", "--barise-layer-scale-overshoot": "1.012", "--barise-layer-stiffness": "131.6", "--barise-layer-x": "0px", "--barise-layer-y": "0px"}, "delay_ms": 680, "duration_ms": 900, "easing": "ease-out", "element_id": "stats.3", "id": "entry-stats-3", "motion_props": {"animate": {"opacity": 1}, "initial": {"opacity": 0.82}, "transition": {"damping": 24.96, "delay": 0.68, "duration": 0.9, "mass": 1.2, "stiffness": 131.6, "type": "spring"}}, "phase": "entry", "physics": {"damping": 24.96, "mass": 1.2, "stiffness": 131.6}, "settle_duration_ms": 385, "source_duration_ms": 900, "stagger_index": 3, "stagger_ms": 120, "target": "stats.3", "transition_type": "count-up", "trigger": "on_mount"}], "protocol": "barise.motion.spring.v1", "qa": {"checks": ["spring_physics_present", "sequential_stagger_delays", "css_variables_sanitized", "motion_props_spring_transition"], "required": true, "sequential_stagger_delays": true, "stagger_delay_formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "schema_version": 1, "source": "animation_ir", "spring_defaults": {"damping": 26.0, "mass": 1.0, "stiffness": 170.0}, "stagger_policy": {"delay_gap_ms": 120, "delay_gap_multiplier": 120, "expanded_known_children": true, "formula": "delay_ms = base_delay_ms + index * delay_gap_multiplier"}, "total_duration_ms": 1580, "version": 1}, "style_preset": "founder-cover-reveal"}, "poster_ms": 1785};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script>
+</body>
+</html>

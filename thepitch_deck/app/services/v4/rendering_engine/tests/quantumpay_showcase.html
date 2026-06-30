@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>QuantumPay — Premium Pitch Deck</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;font-family:'Inter',sans-serif;color:#fff}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,8,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 20px}
+.hdr h1{font-size:11px;font-weight:500;color:rgba(255,255,255,.4);letter-spacing:.04em}
+.hdr-row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.sw{display:flex;gap:2px;padding:3px 6px;background:#000;border-radius:4px}
+.sw div{width:18px;height:18px;border-radius:3px}
+.badge{padding:4px 10px;background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.25);border-radius:4px;font-size:9px;color:#7dd3fc}
+.deck{margin-top:80px;padding:24px;display:flex;flex-direction:column;gap:32px;align-items:center}
+.swrap{width:100%;max-width:1100px}
+.slbl{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+.slide{width:100%;aspect-ratio:16/9;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.slide canvas{position:absolute;inset:0;width:100%;height:100%}
+.cnt{position:absolute;inset:0;padding:56px 72px;display:flex;flex-direction:column;z-index:10}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.disp{font-family:'Plus Jakarta Sans';font-size:88px;font-weight:800;line-height:.9;letter-spacing:-.04em}
+.hero{font-family:'Plus Jakarta Sans';font-size:56px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.h1{font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.h2{font-size:28px;font-weight:600;line-height:1.2}
+.body{font-size:18px;font-weight:400;line-height:1.6}
+.mono{font-family:'JetBrains Mono';font-variant-numeric:tabular-nums}
+.accent{color:#0ea5e9}
+.muted{color:rgba(255,255,255,.4)}
+.sub{color:rgba(255,255,255,.65)}
+</style>
+</head>
+<body>
+<div class="hdr">
+<h1>QUANTUMPAY — PREMIUM PITCH DECK SHOWCASE</h1>
+<div class="hdr-row">
+<div class="sw"><div style="background:#1a3a5c"></div><div style="background:#0d2847"></div><div style="background:#4da8c9"></div><div style="background:#0a1628"></div></div>
+<div class="badge">DEEP_OCEAN • FINTECH</div>
+<div class="badge" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2);color:#4ade80">WEBGL ACTIVE</div>
+</div>
+</div>
+<div class="deck" id="deck"></div>
+<script>
+var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}';
+var FS='precision highp float;uniform float t;uniform vec2 r;uniform vec3 c0,c1,c2,c3;'+
+'vec3 mod289(vec3 x){return x-floor(x/289.)*289.;}vec2 mod289v(vec2 x){return x-floor(x/289.)*289.;}'+
+'vec3 perm(vec3 x){return mod289((x*34.+1.)*x);}'+
+'float snoise(vec2 v){vec4 C=vec4(.2113,.366,-.5774,.0244);vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx);'+
+'vec2 i1=x0.x>x0.y?vec2(1,0):vec2(0,1);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289v(i);'+
+'vec3 p=perm(perm(i.y+vec3(0,i1.y,1.))+i.x+vec3(0,i1.x,1.));'+
+'vec3 mm=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);mm=mm*mm*mm*mm;'+
+'vec3 xx=2.*fract(p*C.www)-1.,h=abs(xx)-.5,ox=floor(xx+.5),a0=xx-ox;mm*=1.79-.85*(a0*a0+h*h);'+
+'vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(mm,g);}'+
+'float fbm(vec2 p,float T){float f=0.,a=.5;for(int i=0;i<4;i++){f+=a*snoise(p+T*.03);p*=2.;a*=.5;}return f;}'+
+'void main(){vec2 uv=gl_FragCoord.xy/r;float T=t*.15;'+
+'vec2 p=uv;p.x+=sin(p.y*2.+T*3.)*.03;p.y+=cos(p.x*1.8+T*2.5)*.025;'+
+'float n1=snoise(p*.8+T)*.5+.5;float n2=snoise(p*1.6-T*.7)*.5+.5;float n3=snoise(p*2.8+T*.5)*.5+.5;'+
+'float blend=n1*.5+n2*.35+n3*.15;blend=smoothstep(.2,.8,blend);'+
+'vec3 col=mix(c3,c0,blend);col=mix(col,c1,smoothstep(.3,.7,blend));'+
+'float spark=smoothstep(.75,.95,blend)*n3;col=mix(col,c2,spark*.4);'+
+'col=col*col*(3.-2.*col);col=max(col,vec3(.01));'+
+'col*=1.-pow(length((uv-.5)*1.15),2.)*.18;'+
+'col+=vec3(fract(sin(dot(uv+T,vec2(12.9,78.2)))*43758.)*.015-.0075);'+
+'gl_FragColor=vec4(col,1.);}';
+
+var PAL={c0:[.102,.227,.361],c1:[.051,.157,.278],c2:[.302,.784,.886],c3:[.039,.086,.157],accent:'#0ea5e9',success:'#22c55e'};
+
+function hexGL(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];}
+
+var ICONS={
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>',
+users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+arrowUp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
+dollar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+};
+function icon(n,s,c){return '<div style="width:'+(s||24)+'px;height:'+(s||24)+'px;color:'+(c||PAL.accent)+'">'+ICONS[n]+'</div>';}
+
+var SLIDES=[
+{type:'title',html:'<div class="cnt" style="justify-content:center;align-items:center;text-align:center">'+
+'<div class="lbl accent" style="margin-bottom:20px">SERIES A • $12M ROUND</div>'+
+'<div class="disp">Quantum<span class="accent">Pay</span></div>'+
+'<div class="body sub" style="margin-top:20px;max-width:450px">Cross-border payments at the speed of light</div></div>'},
+
+{type:'problem',html:'<div class="cnt" style="justify-content:center">'+
+'<div class="lbl muted" style="margin-bottom:14px">THE PROBLEM</div>'+
+'<div class="hero" style="max-width:70%">Cross-border payments take <span class="accent">3-5 days</span> and cost up to <span class="accent">7%</span> in fees</div>'+
+'<div class="body sub" style="margin-top:28px;max-width:55%">$156 trillion moves across borders annually. Businesses lose $23B in delays and fees.</div>'+
+'<div style="position:absolute;bottom:70px;right:72px;text-align:right">'+
+'<div class="mono" style="font-size:64px;font-weight:800">$23<span style="font-size:28px" class="muted">B</span></div>'+
+'<div class="lbl muted" style="font-size:10px">Lost annually</div></div></div>'},
+
+{type:'solution',html:function(){
+var items=[{i:'bolt',t:'Instant Settlement',d:'Real-time in under 10 seconds'},{i:'shield',t:'Bank-Grade Security',d:'End-to-end encryption'},{i:'globe',t:'150+ Countries',d:'One API for global coverage'}];
+var list=items.map(function(x){return '<div style="display:flex;gap:16px;margin-bottom:24px">'+
+'<div style="width:44px;height:44px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2);border-radius:10px;display:flex;align-items:center;justify-content:center">'+icon(x.i,22)+'</div>'+
+'<div><div class="h2" style="font-size:18px;margin-bottom:2px">'+x.t+'</div><div class="body sub" style="font-size:14px">'+x.d+'</div></div></div>';}).join('');
+return '<div class="cnt" style="justify-content:center">'+
+'<div class="lbl accent" style="margin-bottom:14px">OUR SOLUTION</div>'+
+'<div class="h1" style="max-width:60%;margin-bottom:36px">Payments infrastructure that moves money as fast as data</div>'+
+'<div style="max-width:420px">'+list+'</div></div>';}()},
+
+{type:'product',html:'<div class="cnt" style="justify-content:center;align-items:center">'+
+'<div class="lbl muted" style="margin-bottom:14px">HOW IT WORKS</div>'+
+'<div class="h1" style="text-align:center;margin-bottom:48px">Three steps to global payments</div>'+
+'<div style="display:flex;gap:48px">'+
+['Connect via API','Convert instantly','Deliver globally'].map(function(s,i){
+return '<div style="text-align:center;width:180px">'+
+'<div style="width:56px;height:56px;margin:0 auto 14px;background:linear-gradient(135deg,rgba(14,165,233,.15),rgba(56,189,248,.08));border:1px solid rgba(14,165,233,.25);border-radius:14px;display:flex;align-items:center;justify-content:center">'+
+'<span class="mono accent" style="font-size:24px;font-weight:700">'+(i+1)+'</span></div>'+
+'<div class="h2" style="font-size:16px">'+s+'</div></div>';}).join('')+
+'</div></div>'},
+
+{type:'market',html:'<div class="cnt" style="justify-content:center;align-items:center;text-align:center">'+
+'<div class="lbl accent" style="margin-bottom:18px">MARKET OPPORTUNITY</div>'+
+'<div class="disp" style="font-size:140px"><span class="accent">$</span>156<span style="font-size:56px" class="sub">T</span></div>'+
+'<div class="body sub" style="margin-top:14px">Total cross-border payment volume annually</div>'+
+'<div style="margin-top:48px;display:flex;gap:1px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden">'+
+'<div style="padding:22px 40px;background:#0a1628"><div class="mono" style="font-size:28px;font-weight:700">$9.8T</div><div class="lbl muted" style="margin-top:6px;font-size:9px">TAM</div></div>'+
+'<div style="padding:22px 40px;background:#0a1628"><div class="mono" style="font-size:28px;font-weight:700">$2.1T</div><div class="lbl muted" style="margin-top:6px;font-size:9px">SAM</div></div>'+
+'<div style="padding:22px 40px;background:#0a1628"><div class="mono" style="font-size:28px;font-weight:700">$180B</div><div class="lbl muted" style="margin-top:6px;font-size:9px">SOM</div></div>'+
+'</div></div>'},
+
+{type:'traction',html:function(){
+var svg='<svg width="420" height="180" style="display:block"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9" stop-opacity=".3"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/></linearGradient></defs>'+
+'<path d="M30 150 Q80 145,120 130 T200 100 T280 60 T360 25 L360 150 L30 150Z" fill="url(#ag)"/>'+
+'<path d="M30 150 Q80 145,120 130 T200 100 T280 60 T360 25" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round"/>'+
+'<circle cx="360" cy="25" r="5" fill="#0ea5e9"/></svg>';
+return '<div class="cnt" style="justify-content:center">'+
+'<div class="lbl accent" style="margin-bottom:14px">TRACTION</div>'+
+'<div style="display:flex;gap:64px;align-items:center">'+
+'<div><div class="mono" style="font-size:96px;font-weight:800;line-height:.9">$12.8<span style="font-size:40px" class="sub">M</span></div>'+
+'<div class="lbl muted" style="margin-top:10px">Annual Recurring Revenue</div>'+
+'<div style="margin-top:16px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);border-radius:6px">'+
+icon('arrowUp',14,'#22c55e')+'<span class="mono" style="font-size:16px;color:#22c55e;font-weight:700">+340%</span><span class="sub" style="font-size:12px">YoY</span></div></div>'+
+'<div>'+svg+'</div></div>'+
+'<div style="margin-top:40px;display:flex;gap:1px;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden">'+
+'<div style="padding:18px 36px;background:#0a1628;text-align:center"><div class="mono" style="font-size:24px;font-weight:700">2,400+</div><div class="lbl muted" style="margin-top:4px;font-size:9px">Businesses</div></div>'+
+'<div style="padding:18px 36px;background:#0a1628;text-align:center"><div class="mono" style="font-size:24px;font-weight:700">$4.2B</div><div class="lbl muted" style="margin-top:4px;font-size:9px">Processed</div></div>'+
+'<div style="padding:18px 36px;background:#0a1628;text-align:center"><div class="mono" style="font-size:24px;font-weight:700">98.7%</div><div class="lbl muted" style="margin-top:4px;font-size:9px">Uptime</div></div>'+
+'</div></div>';}()},
+
+{type:'model',html:function(){
+var items=[{t:'Transaction Fee',d:'0.5% per transfer',p:'65%'},{t:'FX Spread',d:'15-30 bps',p:'25%'},{t:'Enterprise SaaS',d:'Platform licensing',p:'10%'}];
+var list=items.map(function(x){return '<div style="display:flex;align-items:center;gap:20px;padding:20px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;margin-bottom:12px">'+
+'<div class="mono accent" style="font-size:28px;font-weight:700;width:60px">'+x.p+'</div>'+
+'<div><div class="h2" style="font-size:17px">'+x.t+'</div><div class="body sub" style="font-size:13px">'+x.d+'</div></div></div>';}).join('');
+return '<div class="cnt" style="justify-content:center">'+
+'<div class="lbl muted" style="margin-bottom:14px">BUSINESS MODEL</div>'+
+'<div class="h1" style="margin-bottom:40px">Revenue-per-transaction with strong unit economics</div>'+
+'<div style="display:flex;gap:36px">'+
+'<div style="flex:1">'+list+'</div>'+
+'<div style="width:280px;padding:28px;background:rgba(14,165,233,.06);border:1px solid rgba(14,165,233,.15);border-radius:14px">'+
+'<div class="lbl accent" style="margin-bottom:20px">UNIT ECONOMICS</div>'+
+'<div style="margin-bottom:18px"><div class="mono" style="font-size:42px;font-weight:700">8.2x</div><div class="lbl muted" style="margin-top:4px;font-size:9px">LTV:CAC</div></div>'+
+'<div style="margin-bottom:18px"><div class="mono" style="font-size:32px;font-weight:700">72%</div><div class="lbl muted" style="margin-top:4px;font-size:9px">Gross Margin</div></div>'+
+'<div><div class="mono" style="font-size:32px;font-weight:700;color:#22c55e">4 mo</div><div class="lbl muted" style="margin-top:4px;font-size:9px">CAC Payback</div></div>'+
+'</div></div></div>';}()},
+
+{type:'whyus',html:function(){
+var items=[{i:'bolt',t:'10x faster settlement than legacy rails'},{i:'dollar',t:'70% lower fees than traditional banks'},{i:'layers',t:'Single API for 150+ countries'},{i:'shield',t:'Built-in compliance for 40+ jurisdictions'}];
+var list=items.map(function(x){return '<div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)">'+
+'<div style="width:36px;height:36px;background:rgba(14,165,233,.08);border-radius:8px;display:flex;align-items:center;justify-content:center">'+icon(x.i,18)+'</div>'+
+'<div class="body sub" style="font-size:15px">'+x.t+'</div></div>';}).join('');
+return '<div class="cnt" style="justify-content:center">'+
+'<div class="lbl accent" style="margin-bottom:14px">WHY US</div>'+
+'<div class="hero" style="max-width:65%;margin-bottom:40px">We built the <span class="accent">infrastructure</span> others rent</div>'+
+'<div style="max-width:520px">'+list+'</div></div>';}()},
+
+{type:'team',html:function(){
+var team=[{n:'Sarah Chen',r:'CEO',c:'Ex-Stripe, Stanford MBA'},{n:'Marcus Webb',r:'CTO',c:'Ex-Google, Built Gpay'},{n:'David Park',r:'CFO',c:'Ex-Goldman VP'},{n:'Elena Ruiz',r:'VP Eng',c:'Ex-Plaid, PayPal'}];
+var cards=team.map(function(t){return '<div style="padding:20px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px">'+
+'<div class="h2" style="font-size:17px;margin-bottom:3px">'+t.n+'</div>'+
+'<div class="body accent" style="font-size:13px;margin-bottom:6px">'+t.r+'</div>'+
+'<div class="body muted" style="font-size:12px">'+t.c+'</div></div>';}).join('');
+return '<div class="cnt" style="justify-content:center">'+
+'<div class="lbl muted" style="margin-bottom:14px">THE TEAM</div>'+
+'<div class="h1" style="margin-bottom:12px">Built by operators who\'ve scaled global payments</div>'+
+'<div class="body sub" style="margin-bottom:32px;max-width:480px">Combined 40+ years at Stripe, Google, Goldman, PayPal.</div>'+
+'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%">'+cards+'</div></div>';}()},
+
+{type:'roadmap',html:function(){
+var ms=[{q:'Q1 2025',t:'LATAM Expansion',done:true},{q:'Q3 2025',t:'$50M ARR',done:false},{q:'Q1 2026',t:'APAC Launch',done:false},{q:'Q4 2026',t:'Series B',done:false}];
+var cards=ms.map(function(m){var bg=m.done?'rgba(34,197,94,.1)':'rgba(255,255,255,.02)';var brd=m.done?'rgba(34,197,94,.2)':'rgba(255,255,255,.06)';var col=m.done?'#22c55e':'#0ea5e9';
+return '<div style="flex:1;padding:24px;background:'+bg+';border:1px solid '+brd+';border-radius:10px;text-align:center">'+
+'<div class="lbl" style="color:'+col+';margin-bottom:10px">'+m.q+'</div>'+
+'<div class="h2" style="font-size:15px">'+m.t+'</div>'+
+(m.done?'<div style="margin-top:10px;width:18px;height:18px;margin:10px auto 0;color:#22c55e">'+ICONS.check+'</div>':'')+
+'</div>';}).join('');
+return '<div class="cnt" style="justify-content:center;align-items:center">'+
+'<div class="lbl muted" style="margin-bottom:14px">ROADMAP</div>'+
+'<div class="h1" style="text-align:center;margin-bottom:40px">Path to $100M ARR</div>'+
+'<div style="display:flex;gap:16px;width:85%">'+cards+'</div></div>';}()},
+
+{type:'ask',html:'<div class="cnt" style="justify-content:center;align-items:center;text-align:center">'+
+'<div class="lbl accent" style="margin-bottom:20px">THE ASK</div>'+
+'<div class="disp" style="font-size:160px"><span class="accent">$</span>12M</div>'+
+'<div class="body sub" style="margin-top:16px;font-size:22px">Series A Round</div>'+
+'<div style="margin-top:48px;display:flex;gap:1px;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden">'+
+'<div style="padding:16px 32px;background:#0a1628"><div class="mono accent" style="font-size:16px;font-weight:600">40%</div><div class="lbl muted" style="margin-top:4px;font-size:9px">Engineering</div></div>'+
+'<div style="padding:16px 32px;background:#0a1628"><div class="mono accent" style="font-size:16px;font-weight:600">35%</div><div class="lbl muted" style="margin-top:4px;font-size:9px">Go-to-Market</div></div>'+
+'<div style="padding:16px 32px;background:#0a1628"><div class="mono accent" style="font-size:16px;font-weight:600">25%</div><div class="lbl muted" style="margin-top:4px;font-size:9px">Compliance</div></div>'+
+'</div></div>'},
+
+{type:'closing',html:'<div class="cnt" style="justify-content:center;align-items:center;text-align:center">'+
+'<div class="disp">Quantum<span class="accent">Pay</span></div>'+
+'<div class="body sub" style="margin-top:20px">Let\'s move money at the speed of light</div>'+
+'<div style="margin-top:48px;padding:16px 32px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px">'+
+'<div class="body sub" style="font-size:15px">sarah@quantumpay.io</div></div></div>'}
+];
+
+var shaders=[];
+function initGL(canvas){
+  var gl=canvas.getContext('webgl',{alpha:false});
+  if(!gl)return null;
+  function cs(t,s){var sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(sh));}return sh;}
+  var prog=gl.createProgram();
+  gl.attachShader(prog,cs(gl.VERTEX_SHADER,VS));
+  gl.attachShader(prog,cs(gl.FRAGMENT_SHADER,FS));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));return null;}
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var aPos=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+  gl.uniform3fv(gl.getUniformLocation(prog,'c0'),PAL.c0);
+  gl.uniform3fv(gl.getUniformLocation(prog,'c1'),PAL.c1);
+  gl.uniform3fv(gl.getUniformLocation(prog,'c2'),PAL.c2);
+  gl.uniform3fv(gl.getUniformLocation(prog,'c3'),PAL.c3);
+  return {gl:gl,ut:gl.getUniformLocation(prog,'t'),ur:gl.getUniformLocation(prog,'r'),canvas:canvas};
+}
+
+function build(){
+  var deck=document.getElementById('deck');
+  SLIDES.forEach(function(s,i){
+    var wrap=document.createElement('div');wrap.className='swrap';
+    var h=typeof s.html==='function'?s.html():s.html;
+    wrap.innerHTML='<div class="slbl"><span>SLIDE '+(i+1)+' — '+s.type.toUpperCase()+'</span></div><div class="slide"><canvas id="c'+i+'"></canvas>'+h+'</div>';
+    deck.appendChild(wrap);
+    var cv=document.getElementById('c'+i);
+    var sh=initGL(cv);
+    if(sh)shaders.push(sh);
+  });
+  resize();
+}
+
+function resize(){
+  shaders.forEach(function(s){
+    var r=s.canvas.parentElement.getBoundingClientRect();
+    var d=Math.min(devicePixelRatio,2);
+    s.canvas.width=r.width*d;s.canvas.height=r.height*d;
+    s.gl.viewport(0,0,s.canvas.width,s.canvas.height);
+    s.gl.uniform2f(s.ur,s.canvas.width,s.canvas.height);
+  });
+}
+
+function animate(t){
+  var T=t*.001;
+  shaders.forEach(function(s){s.gl.uniform1f(s.ut,T);s.gl.drawArrays(s.gl.TRIANGLE_STRIP,0,4);});
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize',resize);
+build();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Synth AI Deck</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#000; padding:40px 0; display:flex; flex-direction:column; align-items:center; gap:32px; font-family:system-ui; }
+.label { color:#555; font-size:11px; font-family:monospace; }
+iframe { border:none; border-radius:6px; box-shadow: 0 16px 64px rgba(0,0,0,0.8); }
+</style></head><body>
+<p class="label">Slide 1 — CinematicHero — title</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide-error { color: var(--color-danger); padding: 24px; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;CinematicHero&quot; id=&quot;slide-000&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;title&quot; data-motion-style-preset=&quot;founder-cover-reveal&quot; data-motion-duration-ms=&quot;900&quot; data-poster-frame-ms=&quot;828&quot; data-layer-count=&quot;1&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;slide-error&quot; role=&quot;alert&quot; data-kit=&quot;CinematicHero&quot;>Unknown kit component: CinematicHero</div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 900, &quot;entries&quot;: [], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.92, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 828}, &quot;preset&quot;: &quot;title&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.46, &quot;time_ms&quot;: 414}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.92, &quot;time_ms&quot;: 828}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 900}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 1}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;9b031faec8da&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;0ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;275ms&quot;}, &quot;entry_duration_ms&quot;: 0, &quot;fingerprint&quot;: &quot;1a015cc04bad&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 1, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 275, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;founder-cover-reveal&quot;}, &quot;poster_ms&quot;: 828};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 2 — TitleHero — problem</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide[data-variant=&quot;gradient&quot;] {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-background);
+}
+.slide[data-variant=&quot;image&quot;] { background: var(--color-background); }
+.slide-bleed-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.slide-bleed-scrim {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 100%);
+}
+.slide-logo {
+  position: absolute; top: var(--space-margin); left: var(--space-margin);
+  height: 36px; width: auto; z-index: 1;
+}
+.slide-titlehero-stack {
+  position: relative; z-index: 1; max-width: 24ch;
+  display: flex; flex-direction: column; gap: calc(var(--space-gap) * 1.4);
+}
+.slide-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-weight: var(--weight-heading, 700);
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-display { color: #fff; }
+.slide-sub {
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  color: var(--color-text-secondary);
+  font-weight: 400; line-height: 1.35; max-width: 80ch; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-sub { color: rgba(255,255,255,.82); }
+.slide-eyebrow { display: block; }
+.slide-footer {
+  position: absolute; bottom: var(--space-margin);
+  left: var(--space-margin); right: var(--space-margin);
+  display: flex; justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption); letter-spacing: 0.04em;
+  z-index: 1;
+}
+.slide[data-variant=&quot;image&quot;] .slide-footer { color: rgba(255,255,255,.7); }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.520s ease-out 0.080s 1 both; }
+.ir-anim-entry-subheadline { animation: ir-fade-up 0.480s ease-out 0.240s 1 both; }
+.ir-anim-entry-eyebrow { animation: ir-fade 0.360s linear 0.040s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;TitleHero&quot; data-variant=&quot;gradient&quot; id=&quot;slide-001&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;title&quot; data-motion-style-preset=&quot;founder-cover-reveal&quot; data-motion-duration-ms=&quot;1440&quot; data-poster-frame-ms=&quot;1325&quot; data-layer-count=&quot;2&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;slide-titlehero-stack&quot;><h1 class=&quot;slide-headline ir-anim-entry-headline slide-display&quot;>Relationship Discovery Is Still Manual</h1><p class=&quot;slide-subheadline ir-anim-entry-subheadline slide-sub&quot;>Static lists go stale. One-sided fit wastes effort. Evidence is rarely attached.</p></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 1440, &quot;entries&quot;: [{&quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;id&quot;: &quot;entry-headline&quot;, &quot;target&quot;: &quot;headline&quot;}, {&quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;target&quot;: &quot;subheadline&quot;}, {&quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;target&quot;: &quot;eyebrow&quot;}], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.9201, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 1325}, &quot;preset&quot;: &quot;title&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.4597, &quot;time_ms&quot;: 662}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.9201, &quot;time_ms&quot;: 1325}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 1440}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 4}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;25af3cbdefae&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;720ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;720ms&quot;}, &quot;entry_duration_ms&quot;: 720, &quot;fingerprint&quot;: &quot;1ff09f9ee9e4&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 4, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}, {&quot;aliases&quot;: [&quot;eyebrow&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;40ms&quot;, &quot;--barise-layer-duration&quot;: &quot;360ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;easing&quot;: &quot;linear&quot;, &quot;element_id&quot;: &quot;eyebrow&quot;, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.04, &quot;duration&quot;: 0.36, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 360, &quot;target&quot;: &quot;eyebrow&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;headline&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;80ms&quot;, &quot;--barise-layer-duration&quot;: &quot;520ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;headline&quot;, &quot;id&quot;: &quot;entry-headline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.08, &quot;duration&quot;: 0.52, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 520, &quot;target&quot;: &quot;headline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;subheadline&quot;, &quot;copy&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;240ms&quot;, &quot;--barise-layer-duration&quot;: &quot;480ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;subheadline&quot;, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.24, &quot;duration&quot;: 0.48, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 480, &quot;target&quot;: &quot;subheadline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 720, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;founder-cover-reveal&quot;}, &quot;poster_ms&quot;: 1325};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 3 — BentoGrid — solution</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;BentoGrid&quot; id=&quot;slide-002&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;solution&quot; data-motion-style-preset=&quot;solution-build&quot; data-motion-duration-ms=&quot;900&quot; data-poster-frame-ms=&quot;810&quot; data-layer-count=&quot;11&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;fg-head&quot;><h2 class=&quot;slide-h2&quot;>Barise Matches Both Sides</h2><p class=&quot;slide-sub&quot;>Static lists become a live stream of reciprocal intent.</p></div><div class=&quot;fg-grid&quot; style=&quot;grid-template-columns: repeat(3, minmax(0, 1fr));&quot;></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 900, &quot;entries&quot;: [], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.9, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 810}, &quot;preset&quot;: &quot;solution&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.45, &quot;time_ms&quot;: 405}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.9, &quot;time_ms&quot;: 810}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 900}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 1}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;ce3d8c21e890&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;0ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;275ms&quot;}, &quot;entry_duration_ms&quot;: 0, &quot;fingerprint&quot;: &quot;0fefb91fa1b8&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 1, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 275, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;solution-build&quot;}, &quot;poster_ms&quot;: 810};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 4 — TitleHero — how_it_works</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide[data-variant=&quot;gradient&quot;] {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-background);
+}
+.slide[data-variant=&quot;image&quot;] { background: var(--color-background); }
+.slide-bleed-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.slide-bleed-scrim {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 100%);
+}
+.slide-logo {
+  position: absolute; top: var(--space-margin); left: var(--space-margin);
+  height: 36px; width: auto; z-index: 1;
+}
+.slide-titlehero-stack {
+  position: relative; z-index: 1; max-width: 24ch;
+  display: flex; flex-direction: column; gap: calc(var(--space-gap) * 1.4);
+}
+.slide-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-weight: var(--weight-heading, 700);
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-display { color: #fff; }
+.slide-sub {
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  color: var(--color-text-secondary);
+  font-weight: 400; line-height: 1.35; max-width: 80ch; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-sub { color: rgba(255,255,255,.82); }
+.slide-eyebrow { display: block; }
+.slide-footer {
+  position: absolute; bottom: var(--space-margin);
+  left: var(--space-margin); right: var(--space-margin);
+  display: flex; justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption); letter-spacing: 0.04em;
+  z-index: 1;
+}
+.slide[data-variant=&quot;image&quot;] .slide-footer { color: rgba(255,255,255,.7); }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.520s ease-out 0.080s 1 both; }
+.ir-anim-entry-subheadline { animation: ir-fade-up 0.480s ease-out 0.240s 1 both; }
+.ir-anim-entry-eyebrow { animation: ir-fade 0.360s linear 0.040s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;TitleHero&quot; data-variant=&quot;gradient&quot; id=&quot;slide-003&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;title&quot; data-motion-style-preset=&quot;founder-cover-reveal&quot; data-motion-duration-ms=&quot;1440&quot; data-poster-frame-ms=&quot;1325&quot; data-layer-count=&quot;2&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;slide-titlehero-stack&quot;><h1 class=&quot;slide-headline ir-anim-entry-headline slide-display&quot;>Data Required</h1><p class=&quot;slide-subheadline ir-anim-entry-subheadline slide-sub&quot;>Provide 1 missing data point(s).</p></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 1440, &quot;entries&quot;: [{&quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;id&quot;: &quot;entry-headline&quot;, &quot;target&quot;: &quot;headline&quot;}, {&quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;target&quot;: &quot;subheadline&quot;}, {&quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;target&quot;: &quot;eyebrow&quot;}], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.9201, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 1325}, &quot;preset&quot;: &quot;title&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.4597, &quot;time_ms&quot;: 662}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.9201, &quot;time_ms&quot;: 1325}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 1440}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 4}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;33b78731410f&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;720ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;720ms&quot;}, &quot;entry_duration_ms&quot;: 720, &quot;fingerprint&quot;: &quot;f9d65718b553&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 4, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}, {&quot;aliases&quot;: [&quot;eyebrow&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;40ms&quot;, &quot;--barise-layer-duration&quot;: &quot;360ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;easing&quot;: &quot;linear&quot;, &quot;element_id&quot;: &quot;eyebrow&quot;, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.04, &quot;duration&quot;: 0.36, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 360, &quot;target&quot;: &quot;eyebrow&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;headline&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;80ms&quot;, &quot;--barise-layer-duration&quot;: &quot;520ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;headline&quot;, &quot;id&quot;: &quot;entry-headline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.08, &quot;duration&quot;: 0.52, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 520, &quot;target&quot;: &quot;headline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;subheadline&quot;, &quot;copy&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;240ms&quot;, &quot;--barise-layer-duration&quot;: &quot;480ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;subheadline&quot;, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.24, &quot;duration&quot;: 0.48, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 480, &quot;target&quot;: &quot;subheadline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 720, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;founder-cover-reveal&quot;}, &quot;poster_ms&quot;: 1325};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 5 — TitleHero — market</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide[data-variant=&quot;gradient&quot;] {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-background);
+}
+.slide[data-variant=&quot;image&quot;] { background: var(--color-background); }
+.slide-bleed-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.slide-bleed-scrim {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 100%);
+}
+.slide-logo {
+  position: absolute; top: var(--space-margin); left: var(--space-margin);
+  height: 36px; width: auto; z-index: 1;
+}
+.slide-titlehero-stack {
+  position: relative; z-index: 1; max-width: 24ch;
+  display: flex; flex-direction: column; gap: calc(var(--space-gap) * 1.4);
+}
+.slide-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-weight: var(--weight-heading, 700);
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-display { color: #fff; }
+.slide-sub {
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  color: var(--color-text-secondary);
+  font-weight: 400; line-height: 1.35; max-width: 80ch; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-sub { color: rgba(255,255,255,.82); }
+.slide-eyebrow { display: block; }
+.slide-footer {
+  position: absolute; bottom: var(--space-margin);
+  left: var(--space-margin); right: var(--space-margin);
+  display: flex; justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption); letter-spacing: 0.04em;
+  z-index: 1;
+}
+.slide[data-variant=&quot;image&quot;] .slide-footer { color: rgba(255,255,255,.7); }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.520s ease-out 0.080s 1 both; }
+.ir-anim-entry-subheadline { animation: ir-fade-up 0.480s ease-out 0.240s 1 both; }
+.ir-anim-entry-eyebrow { animation: ir-fade 0.360s linear 0.040s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;TitleHero&quot; data-variant=&quot;gradient&quot; id=&quot;slide-004&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;title&quot; data-motion-style-preset=&quot;founder-cover-reveal&quot; data-motion-duration-ms=&quot;1440&quot; data-poster-frame-ms=&quot;1325&quot; data-layer-count=&quot;1&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;slide-titlehero-stack&quot;><h1 class=&quot;slide-headline ir-anim-entry-headline slide-display&quot;>Data Required</h1></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 1440, &quot;entries&quot;: [{&quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;id&quot;: &quot;entry-headline&quot;, &quot;target&quot;: &quot;headline&quot;}, {&quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;target&quot;: &quot;subheadline&quot;}, {&quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;target&quot;: &quot;eyebrow&quot;}], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.9201, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 1325}, &quot;preset&quot;: &quot;title&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.4597, &quot;time_ms&quot;: 662}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.9201, &quot;time_ms&quot;: 1325}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 1440}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 4}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;25af3cbdefae&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;720ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;720ms&quot;}, &quot;entry_duration_ms&quot;: 720, &quot;fingerprint&quot;: &quot;1ff09f9ee9e4&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 4, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}, {&quot;aliases&quot;: [&quot;eyebrow&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;40ms&quot;, &quot;--barise-layer-duration&quot;: &quot;360ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;easing&quot;: &quot;linear&quot;, &quot;element_id&quot;: &quot;eyebrow&quot;, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.04, &quot;duration&quot;: 0.36, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 360, &quot;target&quot;: &quot;eyebrow&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;headline&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;80ms&quot;, &quot;--barise-layer-duration&quot;: &quot;520ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;headline&quot;, &quot;id&quot;: &quot;entry-headline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.08, &quot;duration&quot;: 0.52, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 520, &quot;target&quot;: &quot;headline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;subheadline&quot;, &quot;copy&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;240ms&quot;, &quot;--barise-layer-duration&quot;: &quot;480ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;subheadline&quot;, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.24, &quot;duration&quot;: 0.48, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 480, &quot;target&quot;: &quot;subheadline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 720, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;founder-cover-reveal&quot;}, &quot;poster_ms&quot;: 1325};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 6 — BentoGrid — business_model</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;BentoGrid&quot; id=&quot;slide-005&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;default&quot; data-motion-style-preset=&quot;content-stagger&quot; data-motion-duration-ms=&quot;900&quot; data-poster-frame-ms=&quot;792&quot; data-layer-count=&quot;11&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;fg-head&quot;><h2 class=&quot;slide-h2&quot;>Data Required</h2><p class=&quot;slide-sub&quot;>Provide 3 missing data point(s).</p></div><div class=&quot;fg-grid&quot; style=&quot;grid-template-columns: repeat(3, minmax(0, 1fr));&quot;></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 900, &quot;entries&quot;: [], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.88, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 792}, &quot;preset&quot;: &quot;default&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.44, &quot;time_ms&quot;: 396}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.88, &quot;time_ms&quot;: 792}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 900}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 1}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;ce3d8c21e890&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;0ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;275ms&quot;}, &quot;entry_duration_ms&quot;: 0, &quot;fingerprint&quot;: &quot;0fefb91fa1b8&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 1, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 275, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;content-stagger&quot;}, &quot;poster_ms&quot;: 792};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 7 — TitleHero — competition</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.slide[data-variant=&quot;gradient&quot;] {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-background);
+}
+.slide[data-variant=&quot;image&quot;] { background: var(--color-background); }
+.slide-bleed-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.slide-bleed-scrim {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 100%);
+}
+.slide-logo {
+  position: absolute; top: var(--space-margin); left: var(--space-margin);
+  height: 36px; width: auto; z-index: 1;
+}
+.slide-titlehero-stack {
+  position: relative; z-index: 1; max-width: 24ch;
+  display: flex; flex-direction: column; gap: calc(var(--space-gap) * 1.4);
+}
+.slide-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-weight: var(--weight-heading, 700);
+  line-height: 1.05; letter-spacing: -0.02em; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-display { color: #fff; }
+.slide-sub {
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  color: var(--color-text-secondary);
+  font-weight: 400; line-height: 1.35; max-width: 80ch; margin: 0;
+}
+.slide[data-variant=&quot;image&quot;] .slide-sub { color: rgba(255,255,255,.82); }
+.slide-eyebrow { display: block; }
+.slide-footer {
+  position: absolute; bottom: var(--space-margin);
+  left: var(--space-margin); right: var(--space-margin);
+  display: flex; justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption); letter-spacing: 0.04em;
+  z-index: 1;
+}
+.slide[data-variant=&quot;image&quot;] .slide-footer { color: rgba(255,255,255,.7); }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.520s ease-out 0.080s 1 both; }
+.ir-anim-entry-subheadline { animation: ir-fade-up 0.480s ease-out 0.240s 1 both; }
+.ir-anim-entry-eyebrow { animation: ir-fade 0.360s linear 0.040s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;TitleHero&quot; data-variant=&quot;gradient&quot; id=&quot;slide-006&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;title&quot; data-motion-style-preset=&quot;founder-cover-reveal&quot; data-motion-duration-ms=&quot;1440&quot; data-poster-frame-ms=&quot;1325&quot; data-layer-count=&quot;1&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;slide-titlehero-stack&quot;><h1 class=&quot;slide-headline ir-anim-entry-headline slide-display&quot;>Built For Match Quality, Not Just Contact Storage</h1></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 1440, &quot;entries&quot;: [{&quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;id&quot;: &quot;entry-headline&quot;, &quot;target&quot;: &quot;headline&quot;}, {&quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;target&quot;: &quot;subheadline&quot;}, {&quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;target&quot;: &quot;eyebrow&quot;}], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.9201, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 1325}, &quot;preset&quot;: &quot;title&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.4597, &quot;time_ms&quot;: 662}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.9201, &quot;time_ms&quot;: 1325}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 1440}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 4}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;25af3cbdefae&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;720ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;720ms&quot;}, &quot;entry_duration_ms&quot;: 720, &quot;fingerprint&quot;: &quot;1ff09f9ee9e4&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 4, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}, {&quot;aliases&quot;: [&quot;eyebrow&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;40ms&quot;, &quot;--barise-layer-duration&quot;: &quot;360ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 40, &quot;duration_ms&quot;: 360, &quot;easing&quot;: &quot;linear&quot;, &quot;element_id&quot;: &quot;eyebrow&quot;, &quot;id&quot;: &quot;entry-eyebrow&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.04, &quot;duration&quot;: 0.36, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 360, &quot;target&quot;: &quot;eyebrow&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;headline&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;80ms&quot;, &quot;--barise-layer-duration&quot;: &quot;520ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 80, &quot;duration_ms&quot;: 520, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;headline&quot;, &quot;id&quot;: &quot;entry-headline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.08, &quot;duration&quot;: 0.52, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 520, &quot;target&quot;: &quot;headline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;subheadline&quot;, &quot;copy&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;240ms&quot;, &quot;--barise-layer-duration&quot;: &quot;480ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 240, &quot;duration_ms&quot;: 480, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;subheadline&quot;, &quot;id&quot;: &quot;entry-subheadline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.24, &quot;duration&quot;: 0.48, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 480, &quot;target&quot;: &quot;subheadline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 720, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;founder-cover-reveal&quot;}, &quot;poster_ms&quot;: 1325};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 8 — BentoGrid — go_to_market</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;BentoGrid&quot; id=&quot;slide-007&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;market&quot; data-motion-style-preset=&quot;market-proof-reveal&quot; data-motion-duration-ms=&quot;900&quot; data-poster-frame-ms=&quot;810&quot; data-layer-count=&quot;11&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;fg-head&quot;><h2 class=&quot;slide-h2&quot;>Data Required</h2><p class=&quot;slide-sub&quot;>Provide 3 missing data point(s).</p></div><div class=&quot;fg-grid&quot; style=&quot;grid-template-columns: repeat(3, minmax(0, 1fr));&quot;></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 900, &quot;entries&quot;: [], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.9, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 810}, &quot;preset&quot;: &quot;market&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.45, &quot;time_ms&quot;: 405}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.9, &quot;time_ms&quot;: 810}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 900}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 1}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;ce3d8c21e890&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;0ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;275ms&quot;}, &quot;entry_duration_ms&quot;: 0, &quot;fingerprint&quot;: &quot;0fefb91fa1b8&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 1, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 0, &quot;delay_gap_multiplier&quot;: 0, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 275, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;market-proof-reveal&quot;}, &quot;poster_ms&quot;: 810};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 9 — FeatureGrid — ask</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-lift { from { transform: translate3d(0, 0, 0); box-shadow: var(--lift-shadow-from, 0 0 0 rgba(0,0,0,0)); } to { transform: translate3d(0, -3px, 0); box-shadow: var(--lift-shadow-to, 0 8px 18px rgba(0,0,0,0.18)); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.380s ease-out 0.060s 1 both; }
+.ir-anim-entry-features { animation: ir-fade-up 0.420s ease-out 0.200s 1 both; }
+.ir-anim-hover-card { animation: ir-lift 0.180s ease-out 0.000s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;FeatureGrid&quot; id=&quot;slide-008&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;ask&quot; data-motion-style-preset=&quot;ask-milestone-focus&quot; data-motion-duration-ms=&quot;1180&quot; data-poster-frame-ms=&quot;1015&quot; data-layer-count=&quot;11&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;fg-head ir-anim-entry-headline&quot;><h2 class=&quot;slide-h2&quot;>Data Required</h2><p class=&quot;slide-sub&quot;>Provide 3 missing data point(s).</p></div><div class=&quot;fg-grid&quot; style=&quot;grid-template-columns: repeat(3, minmax(0, 1fr));&quot;><div class=&quot;fg-card ir-anim-entry-features&quot;><div class=&quot;fg-icon&quot;><svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><path d=&quot;M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0&quot;/></svg></div><div class=&quot;fg-title&quot;>Founder Name(S) And Titl</div><div class=&quot;fg-desc&quot;>Awaiting input</div></div><div class=&quot;fg-card ir-anim-entry-features&quot;><div class=&quot;fg-icon&quot;><svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><path d=&quot;M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0&quot;/></svg></div><div class=&quot;fg-title&quot;>Founder Background Relev</div><div class=&quot;fg-desc&quot;>Awaiting input</div></div><div class=&quot;fg-card ir-anim-entry-features&quot;><div class=&quot;fg-icon&quot;><svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><path d=&quot;M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0&quot;/></svg></div><div class=&quot;fg-title&quot;>Specific Achievements Or</div><div class=&quot;fg-desc&quot;>Awaiting input</div></div></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 1180, &quot;entries&quot;: [{&quot;delay_ms&quot;: 60, &quot;duration_ms&quot;: 380, &quot;id&quot;: &quot;entry-headline&quot;, &quot;target&quot;: &quot;headline&quot;}, {&quot;delay_ms&quot;: 200, &quot;duration_ms&quot;: 420, &quot;id&quot;: &quot;entry-features&quot;, &quot;target&quot;: &quot;features&quot;}], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.8602, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 1015}, &quot;preset&quot;: &quot;ask&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.4297, &quot;time_ms&quot;: 507}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.8602, &quot;time_ms&quot;: 1015}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 1180}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 6}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;6396f99ed23d&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;780ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;780ms&quot;}, &quot;entry_duration_ms&quot;: 780, &quot;fingerprint&quot;: &quot;17dd07fe6122&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 6, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}, {&quot;aliases&quot;: [&quot;card&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;22.88&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;315ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.16, 1, 0.32, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;0.9&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;178.6&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;3px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 315, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;card&quot;, &quot;id&quot;: &quot;hover-card&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;y&quot;: -3}, &quot;initial&quot;: {&quot;y&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 22.88, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.315, &quot;mass&quot;: 0.9, &quot;stiffness&quot;: 178.6, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;hover&quot;, &quot;physics&quot;: {&quot;damping&quot;: 22.88, &quot;mass&quot;: 0.9, &quot;stiffness&quot;: 178.6}, &quot;settle_duration_ms&quot;: 315, &quot;source_duration_ms&quot;: 180, &quot;target&quot;: &quot;card&quot;, &quot;transition_type&quot;: &quot;lift&quot;, &quot;trigger&quot;: &quot;on_hover&quot;}, {&quot;aliases&quot;: [&quot;headline&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;60ms&quot;, &quot;--barise-layer-duration&quot;: &quot;380ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 60, &quot;duration_ms&quot;: 380, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;headline&quot;, &quot;id&quot;: &quot;entry-headline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.06, &quot;duration&quot;: 0.38, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 380, &quot;target&quot;: &quot;headline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;features.0&quot;, &quot;bullets.0&quot;, &quot;bullet.0&quot;, &quot;items.0&quot;, &quot;item.0&quot;, &quot;cards.0&quot;, &quot;card.0&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;200ms&quot;, &quot;--barise-layer-duration&quot;: &quot;420ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 200, &quot;duration_ms&quot;: 420, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;features.0&quot;, &quot;id&quot;: &quot;entry-features-0&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.2, &quot;duration&quot;: 0.42, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 420, &quot;stagger_index&quot;: 0, &quot;stagger_ms&quot;: 80, &quot;target&quot;: &quot;features.0&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;features.1&quot;, &quot;bullets.1&quot;, &quot;bullet.1&quot;, &quot;items.1&quot;, &quot;item.1&quot;, &quot;cards.1&quot;, &quot;card.1&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;280ms&quot;, &quot;--barise-layer-duration&quot;: &quot;420ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 280, &quot;duration_ms&quot;: 420, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;features.1&quot;, &quot;id&quot;: &quot;entry-features-1&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.28, &quot;duration&quot;: 0.42, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 420, &quot;stagger_index&quot;: 1, &quot;stagger_ms&quot;: 80, &quot;target&quot;: &quot;features.1&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;features.2&quot;, &quot;bullets.2&quot;, &quot;bullet.2&quot;, &quot;items.2&quot;, &quot;item.2&quot;, &quot;cards.2&quot;, &quot;card.2&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;360ms&quot;, &quot;--barise-layer-duration&quot;: &quot;420ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 360, &quot;duration_ms&quot;: 420, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;features.2&quot;, &quot;id&quot;: &quot;entry-features-2&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.36, &quot;duration&quot;: 0.42, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 420, &quot;stagger_index&quot;: 2, &quot;stagger_ms&quot;: 80, &quot;target&quot;: &quot;features.2&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 80, &quot;delay_gap_multiplier&quot;: 80, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 780, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;ask-milestone-focus&quot;}, &quot;poster_ms&quot;: 1015};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+<p class="label">Slide 10 — FeatureGrid — thank_you</p>
+<iframe srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=960&quot;><style>*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--color-background); }
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-margin);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-height, 1.4);
+  letter-spacing: var(--letter-spacing, 0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.slide.is-presenting { aspect-ratio: auto; height: 100vh; }
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: var(--type-caption); font-weight: 600;
+}
+.chip-subtle {
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+}
+.chip-primary { background: var(--color-primary); color: var(--color-background); }
+.chip-accent  { background: var(--color-accent);  color: var(--color-background); }
+.fg-head { margin-bottom: calc(var(--space-section-gap) * 0.7); max-width: 60ch; }
+.fg-grid { display: grid; gap: calc(var(--space-gap) * 2); flex: 1; align-content: flex-start; }
+.fg-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: calc(var(--space-gap) * 1.3);
+  background: color-mix(in oklch, var(--color-surface) 70%, var(--color-background));
+  border: 1px solid color-mix(in oklch, var(--color-text-muted) 20%, transparent);
+  border-radius: 16px;
+}
+.fg-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+.fg-title {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: var(--type-h3); color: var(--color-text-primary); line-height: 1.2;
+}
+.fg-desc { font-size: var(--type-body); color: var(--color-text-secondary); line-height: 1.45; }
+@keyframes ir-fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ir-lift { from { transform: translate3d(0, 0, 0); box-shadow: var(--lift-shadow-from, 0 0 0 rgba(0,0,0,0)); } to { transform: translate3d(0, -3px, 0); box-shadow: var(--lift-shadow-to, 0 8px 18px rgba(0,0,0,0.18)); } }
+@keyframes ir-fade { from { opacity: 0; } to { opacity: 1; } }
+.ir-anim-entry-headline { animation: ir-fade-up 0.380s ease-out 0.060s 1 both; }
+.ir-anim-entry-features { animation: ir-fade-up 0.420s ease-out 0.200s 1 both; }
+.ir-anim-hover-card { animation: ir-lift 0.180s ease-out 0.000s 1 both; }
+.ir-anim-exit-all { animation: ir-fade 0.220s ease-in 0.000s 1 both; }
+@media (prefers-reduced-motion: reduce) { [class*='ir-anim-'] { animation-duration: 0.001s !important; animation-delay: 0s !important; } }</style></head><body><section class=&quot;slide&quot; data-kit=&quot;FeatureGrid&quot; id=&quot;slide-009&quot; data-motion-protocol=&quot;barise.motion.v1&quot; data-motion-preset=&quot;title&quot; data-motion-style-preset=&quot;founder-cover-reveal&quot; data-motion-duration-ms=&quot;1340&quot; data-poster-frame-ms=&quot;1233&quot; data-layer-count=&quot;11&quot; data-seek-protocol=&quot;barise.motion.v1&quot;><div class=&quot;fg-head ir-anim-entry-headline&quot;><h2 class=&quot;slide-h2&quot;>We&amp;#x27;re Ready To Build With You</h2><p class=&quot;slide-sub&quot;>Our data is reciprocal, source-linked, and ready for partner review.</p></div><div class=&quot;fg-grid&quot; style=&quot;grid-template-columns: repeat(3, minmax(0, 1fr));&quot;><div class=&quot;fg-card ir-anim-entry-features&quot;><div class=&quot;fg-icon&quot;><svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 22 22&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><circle cx=&quot;11.0&quot; cy=&quot;11.0&quot; r=&quot;5&quot; fill=&quot;currentColor&quot;/></svg></div><div class=&quot;fg-title&quot;>Reciprocal Data</div><div class=&quot;fg-desc&quot;>Matches are verified by both parties, not inferred.</div></div><div class=&quot;fg-card ir-anim-entry-features&quot;><div class=&quot;fg-icon&quot;><svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><path d=&quot;M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0&quot;/></svg></div><div class=&quot;fg-title&quot;>Source-Linked Evidence</div><div class=&quot;fg-desc&quot;>Every claim is backed by a traceable source.</div></div><div class=&quot;fg-card ir-anim-entry-features&quot;><div class=&quot;fg-icon&quot;><svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><path d=&quot;M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0&quot;/></svg></div><div class=&quot;fg-title&quot;>Ready for Review</div><div class=&quot;fg-desc&quot;>Full diligence package prepared for your team.</div></div></div></section><script>(function() {
+  var spec = {&quot;duration_ms&quot;: 1340, &quot;entries&quot;: [{&quot;delay_ms&quot;: 60, &quot;duration_ms&quot;: 380, &quot;id&quot;: &quot;entry-headline&quot;, &quot;target&quot;: &quot;headline&quot;}, {&quot;delay_ms&quot;: 200, &quot;duration_ms&quot;: 420, &quot;id&quot;: &quot;entry-features&quot;, &quot;target&quot;: &quot;features&quot;}], &quot;motion_spec&quot;: {&quot;poster_frame&quot;: {&quot;progress&quot;: 0.9201, &quot;purpose&quot;: &quot;pdf_export_and_static_preview&quot;, &quot;reason&quot;: &quot;pdf_poster_frame_auto&quot;, &quot;time_ms&quot;: 1233}, &quot;preset&quot;: &quot;title&quot;, &quot;protocol&quot;: &quot;barise.motion.v1&quot;, &quot;snapshot_plan&quot;: [{&quot;label&quot;: &quot;initial&quot;, &quot;progress&quot;: 0.0, &quot;time_ms&quot;: 0}, {&quot;label&quot;: &quot;mid_motion&quot;, &quot;progress&quot;: 0.4597, &quot;time_ms&quot;: 616}, {&quot;label&quot;: &quot;poster&quot;, &quot;progress&quot;: 0.9201, &quot;time_ms&quot;: 1233}, {&quot;label&quot;: &quot;final&quot;, &quot;progress&quot;: 1.0, &quot;time_ms&quot;: 1340}], &quot;spring_runtime&quot;: {&quot;adapter&quot;: &quot;css-variable-spring&quot;, &quot;deterministic&quot;: true, &quot;frontend_contract&quot;: &quot;motion-layer data targets consume normalized spring nodes&quot;, &quot;node_count&quot;: 6}, &quot;spring_timeline&quot;: {&quot;animation_ir_fingerprint&quot;: &quot;6396f99ed23d&quot;, &quot;coordinate_space&quot;: &quot;normalized_16_9&quot;, &quot;css_variables&quot;: {&quot;--barise-spring-active&quot;: &quot;1&quot;, &quot;--barise-spring-default-damping&quot;: &quot;26&quot;, &quot;--barise-spring-default-mass&quot;: &quot;1&quot;, &quot;--barise-spring-default-stiffness&quot;: &quot;170&quot;, &quot;--barise-spring-entry-duration&quot;: &quot;780ms&quot;, &quot;--barise-spring-total-duration&quot;: &quot;780ms&quot;}, &quot;entry_duration_ms&quot;: 780, &quot;fingerprint&quot;: &quot;17dd07fe6122&quot;, &quot;kind&quot;: &quot;barise.v4.spring_timeline&quot;, &quot;node_count&quot;: 6, &quot;nodes&quot;: [{&quot;aliases&quot;: [&quot;all&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;29.12&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;275ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;141&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;0px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 275, &quot;easing&quot;: &quot;ease-in&quot;, &quot;element_id&quot;: &quot;all&quot;, &quot;id&quot;: &quot;exit-all&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1}, &quot;initial&quot;: {&quot;opacity&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 29.12, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.275, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;exit&quot;, &quot;physics&quot;: {&quot;damping&quot;: 29.12, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 141.0}, &quot;settle_duration_ms&quot;: 275, &quot;source_duration_ms&quot;: 220, &quot;target&quot;: &quot;all&quot;, &quot;transition_type&quot;: &quot;fade&quot;, &quot;trigger&quot;: &quot;on_step&quot;}, {&quot;aliases&quot;: [&quot;card&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;22.88&quot;, &quot;--barise-layer-delay&quot;: &quot;0ms&quot;, &quot;--barise-layer-duration&quot;: &quot;315ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.16, 1, 0.32, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;0.9&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;178.6&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;3px&quot;}, &quot;delay_ms&quot;: 0, &quot;duration_ms&quot;: 315, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;card&quot;, &quot;id&quot;: &quot;hover-card&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;y&quot;: -3}, &quot;initial&quot;: {&quot;y&quot;: 0}, &quot;transition&quot;: {&quot;damping&quot;: 22.88, &quot;delay&quot;: 0.0, &quot;duration&quot;: 0.315, &quot;mass&quot;: 0.9, &quot;stiffness&quot;: 178.6, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;hover&quot;, &quot;physics&quot;: {&quot;damping&quot;: 22.88, &quot;mass&quot;: 0.9, &quot;stiffness&quot;: 178.6}, &quot;settle_duration_ms&quot;: 315, &quot;source_duration_ms&quot;: 180, &quot;target&quot;: &quot;card&quot;, &quot;transition_type&quot;: &quot;lift&quot;, &quot;trigger&quot;: &quot;on_hover&quot;}, {&quot;aliases&quot;: [&quot;headline&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;60ms&quot;, &quot;--barise-layer-duration&quot;: &quot;380ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 60, &quot;duration_ms&quot;: 380, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;headline&quot;, &quot;id&quot;: &quot;entry-headline&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.06, &quot;duration&quot;: 0.38, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 380, &quot;target&quot;: &quot;headline&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;features.0&quot;, &quot;bullets.0&quot;, &quot;bullet.0&quot;, &quot;items.0&quot;, &quot;item.0&quot;, &quot;cards.0&quot;, &quot;card.0&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;200ms&quot;, &quot;--barise-layer-duration&quot;: &quot;420ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 200, &quot;duration_ms&quot;: 420, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;features.0&quot;, &quot;id&quot;: &quot;entry-features-0&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.2, &quot;duration&quot;: 0.42, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 420, &quot;stagger_index&quot;: 0, &quot;stagger_ms&quot;: 80, &quot;target&quot;: &quot;features.0&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;features.1&quot;, &quot;bullets.1&quot;, &quot;bullet.1&quot;, &quot;items.1&quot;, &quot;item.1&quot;, &quot;cards.1&quot;, &quot;card.1&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;280ms&quot;, &quot;--barise-layer-duration&quot;: &quot;420ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 280, &quot;duration_ms&quot;: 420, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;features.1&quot;, &quot;id&quot;: &quot;entry-features-1&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.28, &quot;duration&quot;: 0.42, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 420, &quot;stagger_index&quot;: 1, &quot;stagger_ms&quot;: 80, &quot;target&quot;: &quot;features.1&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}, {&quot;aliases&quot;: [&quot;features.2&quot;, &quot;bullets.2&quot;, &quot;bullet.2&quot;, &quot;items.2&quot;, &quot;item.2&quot;, &quot;cards.2&quot;, &quot;card.2&quot;], &quot;css_variables&quot;: {&quot;--barise-layer-damping&quot;: &quot;24.96&quot;, &quot;--barise-layer-delay&quot;: &quot;360ms&quot;, &quot;--barise-layer-duration&quot;: &quot;420ms&quot;, &quot;--barise-layer-easing&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--barise-layer-mass&quot;: &quot;1&quot;, &quot;--barise-layer-opacity-from&quot;: &quot;0&quot;, &quot;--barise-layer-scale-from&quot;: &quot;1&quot;, &quot;--barise-layer-scale-overshoot&quot;: &quot;1.012&quot;, &quot;--barise-layer-stiffness&quot;: &quot;159.8&quot;, &quot;--barise-layer-x&quot;: &quot;0px&quot;, &quot;--barise-layer-y&quot;: &quot;16px&quot;}, &quot;delay_ms&quot;: 360, &quot;duration_ms&quot;: 420, &quot;easing&quot;: &quot;ease-out&quot;, &quot;element_id&quot;: &quot;features.2&quot;, &quot;id&quot;: &quot;entry-features-2&quot;, &quot;motion_props&quot;: {&quot;animate&quot;: {&quot;opacity&quot;: 1, &quot;y&quot;: 0}, &quot;initial&quot;: {&quot;opacity&quot;: 0, &quot;y&quot;: 16}, &quot;transition&quot;: {&quot;damping&quot;: 24.96, &quot;delay&quot;: 0.36, &quot;duration&quot;: 0.42, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8, &quot;type&quot;: &quot;spring&quot;}}, &quot;phase&quot;: &quot;entry&quot;, &quot;physics&quot;: {&quot;damping&quot;: 24.96, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 159.8}, &quot;settle_duration_ms&quot;: 321, &quot;source_duration_ms&quot;: 420, &quot;stagger_index&quot;: 2, &quot;stagger_ms&quot;: 80, &quot;target&quot;: &quot;features.2&quot;, &quot;transition_type&quot;: &quot;fade-up&quot;, &quot;trigger&quot;: &quot;on_mount&quot;}], &quot;protocol&quot;: &quot;barise.motion.spring.v1&quot;, &quot;qa&quot;: {&quot;checks&quot;: [&quot;spring_physics_present&quot;, &quot;sequential_stagger_delays&quot;, &quot;css_variables_sanitized&quot;, &quot;motion_props_spring_transition&quot;], &quot;required&quot;: true, &quot;sequential_stagger_delays&quot;: true, &quot;stagger_delay_formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;schema_version&quot;: 1, &quot;source&quot;: &quot;animation_ir&quot;, &quot;spring_defaults&quot;: {&quot;damping&quot;: 26.0, &quot;mass&quot;: 1.0, &quot;stiffness&quot;: 170.0}, &quot;stagger_policy&quot;: {&quot;delay_gap_ms&quot;: 80, &quot;delay_gap_multiplier&quot;: 80, &quot;expanded_known_children&quot;: true, &quot;formula&quot;: &quot;delay_ms = base_delay_ms + index * delay_gap_multiplier&quot;}, &quot;total_duration_ms&quot;: 780, &quot;version&quot;: 1}, &quot;style_preset&quot;: &quot;founder-cover-reveal&quot;}, &quot;poster_ms&quot;: 1233};
+  function clampTime(ms) {
+    var value = Number(ms);
+    if (!Number.isFinite(value)) value = 0;
+    return Math.max(0, Math.min(spec.duration_ms, value));
+  }
+  function seek(ms) {
+    var time = clampTime(ms);
+    document.documentElement.style.setProperty('--barise-seek-ms', time + 'ms');
+    document.body.setAttribute('data-barise-seek', 'true');
+    (spec.entries || []).forEach(function(entry) {
+      if (!entry || !entry.id) return;
+      var nodes = document.querySelectorAll('.ir-anim-' + entry.id);
+      nodes.forEach(function(node) {
+        node.style.animationPlayState = 'paused';
+        node.style.animationFillMode = 'both';
+        node.style.animationDelay = (Number(entry.delay_ms || 0) - time) + 'ms';
+      });
+    });
+    return time / 1000;
+  }
+  window.__bariseSlide = {
+    duration: spec.duration_ms / 1000,
+    posterFrame: spec.poster_ms / 1000,
+    motionSpec: spec.motion_spec || {},
+    seek: function(seconds) { return seek(Number(seconds || 0) * 1000); },
+    seekMs: seek
+  };
+  if (document.documentElement.getAttribute('data-barise-poster') === 'true') {
+    seek(spec.poster_ms);
+  }
+})();</script></body></html>" width="960" height="540" sandbox="allow-same-origin"></iframe>
+</body></html>

@@ -1,0 +1,363 @@
+{
+  "project_id": "667b3f1a2c4e5d001f8a9b2c",
+  "title": "NovaPay — Series A Pitch",
+  "mode": "standard",
+  "slide_count": 10,
+  "overall_score": 9.4,
+  "duration_ms": 28400,
+  "design_tokens": {
+    "palette": {
+      "primary": "#ffffff",
+      "secondary": "#38bdf8",
+      "accent": "#38bdf8",
+      "background": "#07090e",
+      "surface": "#111827",
+      "surface_alt": "#192033",
+      "text_primary": "#f8fafc",
+      "text_secondary": "#cbd5e1",
+      "text_muted": "#64748b",
+      "border": "#263244",
+      "chart": ["#38bdf8", "#7c3aed", "#10b981", "#f59e0b", "#ef4444", "#ec4899", "#06b6d4"]
+    },
+    "fonts": { "heading": "Space Grotesk", "body": "Inter", "display": "Space Grotesk" },
+    "scale": { "display": 57, "h1": 43, "h2": 32, "h3": 24, "body": 18, "caption": 13 },
+    "density": "comfortable",
+    "visual_direction": "bold_contrast",
+    "style_family": "bold_startup"
+  },
+  "compiled_slides": [
+    {
+      "slide_index": 0,
+      "kit_id": "TitleHero",
+      "layout_variant": "cover-gradient",
+      "intent": "title",
+      "headline": "NovaPay",
+      "subheadline": "Merchants save $170K/year. 3 of Stripe's top 100 switched last quarter.",
+      "props": {
+        "headline": "NovaPay",
+        "subheadline": "Merchants save $170K/year. 3 of Stripe's top 100 switched last quarter.",
+        "intent": "title",
+        "layoutParams": {
+          "style_family_id": "bold_startup",
+          "headline_alignment": "center",
+          "headline_max_width_pct": 72,
+          "variant": "gradient",
+          "background_style": "brand-hero",
+          "background_layers": [
+            {"type": "radial-mesh", "color": "#38bdf8", "x": 0.5, "y": 0.45, "opacity": 0.34},
+            {"type": "radial-mesh", "color": "#7c3aed", "x": 0.5, "y": 0.80, "opacity": 0.22},
+            {"type": "linear-gradient", "angle": 143, "from": "#07090e", "to": "#111827", "opacity": 1.0}
+          ],
+          "background_motion_css": "@keyframes bg-drift-0{0%,100%{background-position:0% 0%}25%{background-position:1% -0.5%}50%{background-position:2% 1%}75%{background-position:0.5% 1.5%}}.bg-motion-0{animation:bg-drift-0 12s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bg-motion-0{animation:none!important}}",
+          "background_motion_class": "bg-motion-0",
+          "entry_animation": "fade-up"
+        },
+        "atmosphericElement": {
+          "placement": "full-canvas",
+          "opacity": 0.08,
+          "z_index": -2,
+          "blend_mode": "screen",
+          "element_type": "topology_mesh"
+        },
+        "industryTexture": {
+          "name": "ledger-lines",
+          "css_pattern": "repeating-linear-gradient(0deg, transparent, transparent 31px, #38bdf8 31px, #38bdf8 32px)",
+          "opacity": 0.035,
+          "size": "100% 32px"
+        }
+      }
+    },
+    {
+      "slide_index": 1,
+      "kit_id": "StatHero",
+      "layout_variant": "centered-stat",
+      "intent": "problem",
+      "headline": "12 Days to Close Books. Not 2.",
+      "subheadline": "So the problem is clear — every month, $170K bleeds from interchange fees that nobody questions.",
+      "props": {
+        "headline": "12 Days to Close Books. Not 2.",
+        "subheadline": "So the problem is clear — every month, $170K bleeds from interchange fees that nobody questions.",
+        "intent": "problem",
+        "stats": [
+          {"value": "$170K", "label": "Lost per merchant per year to excess interchange"},
+          {"value": "2.9%", "label": "Standard rate merchants accept without negotiating"},
+          {"value": "12 days", "label": "Average close cycle for mid-market merchants"}
+        ],
+        "layoutParams": {
+          "headline_alignment": "left",
+          "variant": "solid",
+          "background_style": "editorial-clean",
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 166, "from": "#07090e", "to": "#111827", "opacity": 1.0},
+            {"type": "grid", "color": "#38bdf8", "opacity": 0.04, "size": 48}
+          ],
+          "background_motion_class": "bg-motion-1"
+        },
+        "atmosphericElement": {
+          "placement": "full-canvas",
+          "opacity": 0.12,
+          "blend_mode": "normal",
+          "element_type": "tension_lines"
+        },
+        "industryTexture": {
+          "name": "ledger-lines",
+          "opacity": 0.035,
+          "size": "100% 32px"
+        }
+      }
+    },
+    {
+      "slide_index": 2,
+      "kit_id": "FeatureGrid",
+      "layout_variant": "feature-cards-3",
+      "intent": "solution",
+      "headline": "1.2% Flat. No Negotiation. No Middlemen.",
+      "subheadline": "That's why we built NovaPay — because the problem slide made the gap obvious.",
+      "props": {
+        "headline": "1.2% Flat. No Negotiation. No Middlemen.",
+        "subheadline": "That's why we built NovaPay — because the problem slide made the gap obvious.",
+        "intent": "solution",
+        "features": [
+          {"icon": "Zap", "label": "Instant Settlement", "detail": "Funds land same-day, not T+2. Merchant cash flow improves 40%."},
+          {"icon": "Shield", "label": "Zero Interchange Markup", "detail": "We pass through cost-plus pricing. No hidden spreads."},
+          {"icon": "TrendingUp", "label": "Merchant Portal", "detail": "Real-time reconciliation dashboard. Close books in hours not days."}
+        ],
+        "layoutParams": {
+          "headline_alignment": "left",
+          "variant": "glass",
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 189, "from": "#07090e", "to": "#111827", "opacity": 1.0},
+            {"type": "radial-mesh", "color": "#38bdf8", "x": 0.78, "y": 0.22, "opacity": 0.18}
+          ],
+          "background_motion_class": "bg-motion-2"
+        },
+        "atmosphericElement": {
+          "placement": "full-canvas",
+          "opacity": 0.10,
+          "blend_mode": "screen",
+          "element_type": "expansion_burst"
+        }
+      }
+    },
+    {
+      "slide_index": 3,
+      "kit_id": "ChartBlock",
+      "layout_variant": "chart-focus",
+      "intent": "market",
+      "headline": "$842B Processed Annually. We Need 0.2%.",
+      "subheadline": "The traction proved we can capture it — now here's how big the pond is.",
+      "props": {
+        "headline": "$842B Processed Annually. We Need 0.2%.",
+        "subheadline": "The market justifies the raise — $842B flows through mid-market interchange annually.",
+        "intent": "market",
+        "type": "bar",
+        "data": [
+          {"label": "TAM", "value": 842},
+          {"label": "SAM", "value": 124},
+          {"label": "SOM (Y3)", "value": 1.8}
+        ],
+        "xKey": "label",
+        "yKeys": ["value"],
+        "source": "Nilson Report 2025, internal modeling",
+        "highlightIndex": 2,
+        "trendDirection": "up",
+        "growthAnnotation": "SOM = $1.8B at 0.2% capture",
+        "chartLayout": {
+          "dataPointCount": 3,
+          "maxLabelChars": 12,
+          "skipLabels": false,
+          "rotateLabels": false
+        },
+        "svgVisualization": "<svg viewBox='0 0 560 280' width='100%' xmlns='http://www.w3.org/2000/svg'><circle cx='280' cy='140' r='0' fill='#38bdf8' opacity='0.15'><animate attributeName='r' from='0' to='120' dur='0.8s' begin='0s' fill='freeze'/></circle><circle cx='280' cy='140' r='0' fill='#38bdf8' opacity='0.30'><animate attributeName='r' from='0' to='52' dur='0.8s' begin='0.2s' fill='freeze'/></circle><circle cx='280' cy='140' r='0' fill='#38bdf8' opacity='0.60'><animate attributeName='r' from='0' to='8' dur='0.8s' begin='0.4s' fill='freeze'/></circle><text x='280' y='140' fill='#f8fafc' font-size='20' font-weight='800' text-anchor='middle' dominant-baseline='middle' opacity='0'><animate attributeName='opacity' to='1' dur='0.3s' begin='0.5s' fill='freeze'/>$1.8B</text><text x='280' y='160' fill='rgba(255,255,255,.4)' font-size='9' font-weight='600' text-anchor='middle' letter-spacing='.1em' opacity='0'><animate attributeName='opacity' to='1' dur='0.3s' begin='0.5s' fill='freeze'/>SOM</text><text x='280' y='46' fill='rgba(255,255,255,.4)' font-size='10' text-anchor='middle' opacity='0'><animate attributeName='opacity' to='1' dur='0.3s' begin='0.5s' fill='freeze'/>TAM · $842B</text><text x='280' y='86' fill='rgba(255,255,255,.4)' font-size='10' text-anchor='middle' opacity='0'><animate attributeName='opacity' to='1' dur='0.3s' begin='0.5s' fill='freeze'/>SAM · $124B</text></svg>",
+        "layoutParams": {
+          "headline_alignment": "left",
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 212, "from": "#07090e", "to": "#111827", "opacity": 1.0},
+            {"type": "grid", "color": "#38bdf8", "opacity": 0.038, "size": 44}
+          ]
+        },
+        "atmosphericElement": {
+          "placement": "chart-underlay",
+          "opacity": 0.15,
+          "element_type": "precision_grid"
+        }
+      }
+    },
+    {
+      "slide_index": 4,
+      "kit_id": "StatHero",
+      "layout_variant": "kpi-strip",
+      "intent": "traction",
+      "headline": "$4.1M ARR — In 11 Months, Zero Outbound.",
+      "subheadline": "The market slide showed the size. Here's proof we're capturing it.",
+      "props": {
+        "headline": "$4.1M ARR — In 11 Months, Zero Outbound.",
+        "subheadline": "Average fintech takes 24 months to hit $1M ARR. We hit $4.1M in 11.",
+        "intent": "traction",
+        "stats": [
+          {"value": "$4.1M", "label": "ARR (current)"},
+          {"value": "18%", "label": "MoM growth sustained 6 months"},
+          {"value": "131%", "label": "Net revenue retention"},
+          {"value": "0", "label": "Outbound sales hires"}
+        ],
+        "svgVisualization": "<svg viewBox='0 0 560 280' width='100%' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='area-grad' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#38bdf8' stop-opacity='0.15'/><stop offset='100%' stop-color='#38bdf8' stop-opacity='0.01'/></linearGradient></defs><path d='M 48 240 C 96 230 144 210 192 185 C 240 160 288 130 336 100 C 384 70 432 45 480 28' fill='none' stroke='#38bdf8' stroke-width='2.5' stroke-linecap='round'/><path d='M 48 240 C 96 230 144 210 192 185 C 240 160 288 130 336 100 C 384 70 432 45 480 28 L 480 260 L 48 260 Z' fill='url(#area-grad)'/><circle cx='480' cy='28' r='4' fill='#fff' stroke='#38bdf8' stroke-width='2'/><text x='490' y='24' fill='#f8fafc' font-size='11' font-weight='700'>$4.1M</text><text x='490' y='38' fill='rgba(255,255,255,.4)' font-size='8'>+18% MoM</text></svg>",
+        "layoutParams": {
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 235, "from": "#07090e", "to": "#111827", "opacity": 1.0},
+            {"type": "radial-mesh", "color": "#38bdf8", "x": 0.5, "y": 0.35, "opacity": 0.18}
+          ]
+        },
+        "atmosphericElement": {
+          "placement": "center-back",
+          "opacity": 0.25,
+          "blend_mode": "screen",
+          "element_type": "stat_glow"
+        }
+      }
+    },
+    {
+      "slide_index": 5,
+      "kit_id": "FeatureGrid",
+      "layout_variant": "feature-cards-3",
+      "intent": "business_model",
+      "headline": "1.2% Flat Rate. $299/mo Platform Fee. 78% Gross Margin.",
+      "subheadline": "The traction compounds because the economics are built to scale.",
+      "props": {
+        "headline": "1.2% Flat Rate. $299/mo Platform Fee. 78% Gross Margin.",
+        "subheadline": "CFOs sign for interchange savings. Finance teams expand into the platform fee.",
+        "intent": "business_model",
+        "features": [
+          {"icon": "DollarSign", "label": "Interchange: 1.2% flat", "detail": "vs 2.9% + 30¢ industry standard. Saves $170K/yr per merchant."},
+          {"icon": "Layers", "label": "Platform: $299/mo", "detail": "Reconciliation dashboard + real-time reporting. 60% of net new revenue."},
+          {"icon": "TrendingUp", "label": "Expansion: module upsell", "detail": "Cross-border + AP automation add-ons. Drives NRR above 130%."}
+        ],
+        "layoutParams": {
+          "variant": "duotone",
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 258, "from": "#050914", "to": "#07090e", "opacity": 1.0},
+            {"type": "radial-mesh", "color": "#38bdf8", "x": 0.78, "y": 0.18, "opacity": 0.12}
+          ]
+        }
+      }
+    },
+    {
+      "slide_index": 6,
+      "kit_id": "ComparisonBlock",
+      "layout_variant": "compare-2col",
+      "intent": "competition",
+      "headline": "Stripe Charges 2.9%. We Charge 1.2%. The Math Is Obvious.",
+      "subheadline": "The business model proves we keep them. Here's why they switch in the first place.",
+      "props": {
+        "headline": "Stripe Charges 2.9%. We Charge 1.2%. The Math Is Obvious.",
+        "subheadline": "For a merchant processing $10M/year, that's $170K saved. 3 of Stripe's top 100 switched in Q4 alone.",
+        "intent": "competition",
+        "body": "Stripe charges 2.9% + 30¢ per transaction. We charge 1.2% flat — no hidden fees, no markup, no interchange padding. For a merchant doing $10M annually, that's $170K in savings. That's why 3 of Stripe's top 100 merchants switched to NovaPay last quarter without a single outbound sales call.",
+        "layoutParams": {
+          "variant": "solid",
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 281, "from": "#07090e", "to": "#111827", "opacity": 1.0}
+          ]
+        },
+        "atmosphericElement": {
+          "placement": "center-divider",
+          "opacity": 0.25,
+          "element_type": "divider_flourish"
+        }
+      }
+    },
+    {
+      "slide_index": 7,
+      "kit_id": "TeamGrid",
+      "layout_variant": "founder-row",
+      "intent": "team",
+      "headline": "Built Payments Infrastructure at Stripe and Square.",
+      "subheadline": "The competitive position holds because this team has shipped interchange systems before.",
+      "props": {
+        "headline": "Built Payments Infrastructure at Stripe and Square.",
+        "subheadline": "Three founders with a decade building the exact systems NovaPay replaces.",
+        "intent": "team",
+        "members": [
+          {"name": "Sarah Chen", "role": "CEO", "bio": "Led Stripe's interchange optimization — saved merchants $2.1B over 4 years."},
+          {"name": "Marcus Rivera", "role": "CTO", "bio": "Built Square's real-time settlement engine. One prior fintech exit ($48M)."},
+          {"name": "Aisha Patel", "role": "Head of Product", "bio": "Owned merchant onboarding at Adyen for 180+ enterprise accounts."}
+        ],
+        "layoutParams": {
+          "variant": "glass",
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 304, "from": "#07090e", "to": "#111827", "opacity": 1.0},
+            {"type": "radial-mesh", "color": "#38bdf8", "x": 0.15, "y": 0.25, "opacity": 0.10}
+          ]
+        },
+        "atmosphericElement": {
+          "placement": "top-right",
+          "opacity": 0.20,
+          "element_type": "corner_accent"
+        }
+      }
+    },
+    {
+      "slide_index": 8,
+      "kit_id": "ChartBlock",
+      "layout_variant": "financial-model",
+      "intent": "financials",
+      "headline": "Path to $40M ARR by Year 3. 78% Gross Margin Holds.",
+      "subheadline": "The team has done this before — here's the numbers that prove the path from $4M to $40M.",
+      "props": {
+        "headline": "Path to $40M ARR by Year 3. 78% Gross Margin Holds.",
+        "subheadline": "Projection compounds from $4.1M today at 18% MoM. Margin holds because interchange is pure software.",
+        "intent": "financials",
+        "type": "area",
+        "data": [
+          {"label": "Today", "value": 4.1},
+          {"label": "Y1 End", "value": 12},
+          {"label": "Y2 End", "value": 24},
+          {"label": "Y3 End", "value": 40}
+        ],
+        "source": "Internal model, 18% MoM base case",
+        "highlightIndex": 3,
+        "growthAnnotation": "10x in 3 years at current trajectory",
+        "layoutParams": {
+          "background_layers": [
+            {"type": "linear-gradient", "angle": 327, "from": "#07090e", "to": "#111827", "opacity": 1.0},
+            {"type": "grid", "color": "#38bdf8", "opacity": 0.038, "size": 44}
+          ]
+        }
+      }
+    },
+    {
+      "slide_index": 9,
+      "kit_id": "StatHero",
+      "layout_variant": "centered-stat",
+      "intent": "ask",
+      "headline": "Raising $12M. 24 Months to $20M ARR.",
+      "subheadline": "The financials prove the path. This capital buys the 24 months to execute it.",
+      "props": {
+        "headline": "Raising $12M. 24 Months to $20M ARR.",
+        "subheadline": "Series A capital funds go-to-market expansion + cross-border module. Break-even at month 18.",
+        "intent": "ask",
+        "stats": [
+          {"value": "$12M", "label": "Series A raise"},
+          {"value": "60%", "label": "Go-to-market (sales + partnerships)"},
+          {"value": "30%", "label": "Engineering (cross-border + AP)"},
+          {"value": "24mo", "label": "Runway to $20M ARR milestone"}
+        ],
+        "layoutParams": {
+          "variant": "gradient",
+          "headline_alignment": "center",
+          "background_style": "brand-hero",
+          "background_layers": [
+            {"type": "radial-mesh", "color": "#38bdf8", "x": 0.50, "y": 0.45, "opacity": 0.28},
+            {"type": "radial-mesh", "color": "#7c3aed", "x": 0.80, "y": 0.80, "opacity": 0.16},
+            {"type": "linear-gradient", "angle": 350, "from": "#07090e", "to": "#111827", "opacity": 1.0}
+          ]
+        },
+        "atmosphericElement": {
+          "placement": "center-back",
+          "opacity": 0.20,
+          "blend_mode": "screen",
+          "element_type": "radial_burst"
+        }
+      }
+    }
+  ]
+}

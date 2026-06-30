@@ -1,0 +1,513 @@
+{
+  "input": {
+    "topic": "Cyber-Insurance for the Private Space Exploration Sector",
+    "description": "A fintech platform providing real-time risk assessment and automated insurance payouts for commercial satellite operators facing cyber-kinetic threats (anti-satellite hacking). We use a proprietary 'Orbital-Threat-Index.' Key points: Space-as-a-Service growth, the lack of current coverage for signal jamming/spoofing, and our partnership with major aerospace manufacturers.",
+    "target_audience": "FinTech Investors and Lloyd's of London Underwriters",
+    "purpose": "Partnership Proposal",
+    "slide_count": 12
+  },
+  "mode": "standard",
+  "result": {
+    "n_slides": 12,
+    "deck_title": "OrbitalShield Investor Pitch",
+    "duration_ms": 193879.381,
+    "slides": [
+      {
+        "index": 0,
+        "intent": "title",
+        "layout": "title-only",
+        "headline": "OrbitalShield Investor Pitch",
+        "subheadline": "Innovative Cyber-Insurance for Space Exploration Risks",
+        "bullets": [
+          "Real-time risk assessment for satellites",
+          "Automated payouts for cyber threats",
+          "Partnerships with aerospace manufacturers",
+          "Addressing signal jamming coverage gaps"
+        ],
+        "body": "",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "OrbitalShield Investor Pitch",
+          "subheadline": "Innovative Cyber-Insurance for Space Exploration Risks",
+          "bullets": [
+            "Real-time risk assessment for satellites",
+            "Automated payouts for cyber threats",
+            "Partnerships with aerospace manufacturers",
+            "Addressing signal jamming coverage gaps"
+          ],
+          "body": "At OrbitalShield, we are pioneering a fintech platform that delivers real-time risk assessments and automated insurance payouts for commercial satellite operators. As the Space-as-a-Service sector grows, we are uniquely positioned to address the emerging threats of cyber-kinetic attacks, particularly signal jamming and spoofing, through our proprietary Orbital-Threat-Index.",
+          "speaker_notes": "Welcome everyone to our investor pitch for OrbitalShield. Today, we will showcase how our platform is addressing the critical risks faced by commercial satellite operators in the rapidly evolving space exploration sector."
+        }
+      },
+      {
+        "index": 1,
+        "intent": "problem",
+        "layout": "two-column",
+        "headline": "Addressing Uncovered Risks in Space",
+        "subheadline": "Commercial satellite operators face significant cyber threats today.",
+        "bullets": [
+          "Operators confront evolving cyber-kinetic threats daily.",
+          "Signal jamming and spoofing lack insurance coverage.",
+          "Existing solutions fail to adapt to emerging risks.",
+          "The Space-as-a-Service model amplifies exposure."
+        ],
+        "body": "As commercial satellite operators expand, they encounter a landscape filled with unprecedented cyber-kinetic threats. Current insurance offerings do not adequately address the unique risks associated with signal jamming and spoofing, leaving operators vulnerable. The growing Space-as-a-Service model further complicates this issue, as it introduces new dimensions of risk that existing solutions are ill-equipped to handle.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Addressing Uncovered Risks in Space",
+          "subheadline": "Commercial satellite operators face significant cyber threats today.",
+          "bullets": [
+            "Operators confront evolving cyber-kinetic threats daily.",
+            "Signal jamming and spoofing lack insurance coverage.",
+            "Existing solutions fail to adapt to emerging risks.",
+            "The Space-as-a-Service model amplifies exposure."
+          ],
+          "body": "As commercial satellite operators expand, they encounter a landscape filled with unprecedented cyber-kinetic threats. Current insurance offerings do not adequately address the unique risks associated with signal jamming and spoofing, leaving operators vulnerable. The growing Space-as-a-Service model further complicates this issue, as it introduces new dimensions of risk that existing solutions are ill-equipped to handle.",
+          "speaker_notes": "We must emphasize the urgency of the risks faced by satellite operators. As they scale their operations, the gaps in coverage become more pronounced, making it critical for us to provide a solution that meets these evolving challenges."
+        }
+      },
+      {
+        "index": 2,
+        "intent": "solution",
+        "layout": "two-column",
+        "headline": "Automated Cyber-Insurance for Satellites",
+        "subheadline": "Empowering satellite operators with real-time risk management.",
+        "bullets": [
+          "Real-time assessment of cyber-kinetic threats.",
+          "Automated payouts reduce financial exposure.",
+          "Partnerships enhance trust with aerospace manufacturers.",
+          "Users gain confidence in risk mitigation strategies."
+        ],
+        "body": "Our platform revolutionizes cyber-insurance for satellite operators by providing real-time risk assessments and automated payouts. This capability allows commercial operators to navigate the complexities of cyber-kinetic threats with confidence, ensuring they can focus on their missions without the burden of financial uncertainty.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Automated Cyber-Insurance for Satellites",
+          "subheadline": "Empowering satellite operators with real-time risk management.",
+          "bullets": [
+            "Real-time assessment of cyber-kinetic threats.",
+            "Automated payouts reduce financial exposure.",
+            "Partnerships enhance trust with aerospace manufacturers.",
+            "Users gain confidence in risk mitigation strategies."
+          ],
+          "body": "Our platform revolutionizes cyber-insurance for satellite operators by providing real-time risk assessments and automated payouts. This capability allows commercial operators to navigate the complexities of cyber-kinetic threats with confidence, ensuring they can focus on their missions without the burden of financial uncertainty.",
+          "stat_blocks": [],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": null,
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "We are addressing the critical need for automated cyber-insurance solutions tailored for the private space sector. Our approach not only streamlines risk management but also fosters confidence among satellite operators, enabling them to focus on their core operations."
+        }
+      },
+      {
+        "index": 3,
+        "intent": "unique_advantage",
+        "layout": "two-column",
+        "headline": "Our Unique Value Proposition",
+        "subheadline": "Delivering unmatched protection for satellite operators",
+        "bullets": [
+          "Real-time risk assessment for cyber threats",
+          "Automated payouts reduce operational delays",
+          "Proprietary Orbital-Threat-Index for accuracy",
+          "Strategic partnerships with aerospace leaders"
+        ],
+        "body": "At OrbitalShield, we provide a unique value proposition by combining real-time risk assessments with automated insurance payouts tailored for commercial satellite operators. Our proprietary Orbital-Threat-Index enhances accuracy in evaluating cyber threats, while our partnerships with major aerospace manufacturers position us as a trusted leader in the sector. We are dedicated to safeguarding the future of space exploration.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Our Unique Value Proposition",
+          "subheadline": "Delivering unmatched protection for satellite operators",
+          "bullets": [
+            "Real-time risk assessment for cyber threats",
+            "Automated payouts reduce operational delays",
+            "Proprietary Orbital-Threat-Index for accuracy",
+            "Strategic partnerships with aerospace leaders"
+          ],
+          "body": "At OrbitalShield, we provide a unique value proposition by combining real-time risk assessments with automated insurance payouts tailored for commercial satellite operators. Our proprietary Orbital-Threat-Index enhances accuracy in evaluating cyber threats, while our partnerships with major aerospace manufacturers position us as a trusted leader in the sector. We are dedicated to safeguarding the future of space exploration.",
+          "stat_blocks": [],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": null,
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "Our platform stands out by offering real-time risk assessments and automated payouts, which are critical for satellite operators facing cyber threats. The proprietary Orbital-Threat-Index enhances our decision-making, ensuring accuracy and reliability in risk evaluation. Additionally, our strategic partnerships with leading aerospace manufacturers reinforce our position in the market.",
+          "citations": []
+        }
+      },
+      {
+        "index": 4,
+        "intent": "usp",
+        "layout": "two-column",
+        "headline": "What Sets Us Apart",
+        "subheadline": "Delivering unmatched risk management for space operators.",
+        "bullets": [
+          "Real-time risk assessment enhances decision-making.",
+          "Automated payouts streamline insurance processes.",
+          "Proprietary Orbital-Threat-Index ensures accuracy.",
+          "Strategic partnerships bolster industry credibility."
+        ],
+        "body": "At OrbitalShield, we distinguish ourselves through our commitment to providing real-time risk assessments tailored to the unique challenges of commercial satellite operators. Our automated payout system not only enhances operational efficiency but also builds trust with our clients. By leveraging our proprietary Orbital-Threat-Index and forming strategic partnerships with leading aerospace manufacturers, we ensure that our clients receive the most accurate and reliable coverage in an evolving landscape.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "What Sets Us Apart",
+          "subheadline": "Delivering unmatched risk management for space operators.",
+          "bullets": [
+            "Real-time risk assessment enhances decision-making.",
+            "Automated payouts streamline insurance processes.",
+            "Proprietary Orbital-Threat-Index ensures accuracy.",
+            "Strategic partnerships bolster industry credibility."
+          ],
+          "body": "At OrbitalShield, we distinguish ourselves through our commitment to providing real-time risk assessments tailored to the unique challenges of commercial satellite operators. Our automated payout system not only enhances operational efficiency but also builds trust with our clients. By leveraging our proprietary Orbital-Threat-Index and forming strategic partnerships with leading aerospace manufacturers, we ensure that our clients receive the most accurate and reliable coverage in an evolving landscape.",
+          "stat_blocks": [],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": null,
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "We pride ourselves on our unique approach to risk management in the space sector. Our real-time assessments and automated systems set us apart, allowing us to meet the specific needs of satellite operators. Our partnerships with aerospace leaders further enhance our credibility and effectiveness in this critical market.",
+          "citations": []
+        }
+      },
+      {
+        "index": 5,
+        "intent": "how_it_works",
+        "layout": "diagram",
+        "headline": "Three Steps to Automated Insurance",
+        "subheadline": "Our platform streamlines risk assessment and payouts seamlessly.",
+        "bullets": [
+          "Capture real-time threat telemetry from satellites",
+          "Process data through our proprietary Orbital-Threat-Index",
+          "Automate payouts for verified cyber incidents"
+        ],
+        "body": "Our platform operates in three streamlined steps to ensure comprehensive coverage for satellite operators. First, we capture real-time telemetry that identifies potential threats. Next, this data is processed through our proprietary Orbital-Threat-Index, allowing us to assess risk accurately. Finally, we automate insurance payouts for verified incidents, ensuring our clients receive timely support when they need it most.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Three Steps to Automated Insurance",
+          "subheadline": "Our platform streamlines risk assessment and payouts seamlessly.",
+          "bullets": [
+            "Capture real-time threat telemetry from satellites",
+            "Process data through our proprietary Orbital-Threat-Index",
+            "Automate payouts for verified cyber incidents"
+          ],
+          "body": "Our platform operates in three streamlined steps to ensure comprehensive coverage for satellite operators. First, we capture real-time telemetry that identifies potential threats. Next, this data is processed through our proprietary Orbital-Threat-Index, allowing us to assess risk accurately. Finally, we automate insurance payouts for verified incidents, ensuring our clients receive timely support when they need it most.",
+          "stat_blocks": [],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": {
+            "nodes": [
+              {
+                "id": "1",
+                "label": "Capture Threat Telemetry"
+              },
+              {
+                "id": "2",
+                "label": "Process with Orbital-Threat-Index"
+              },
+              {
+                "id": "3",
+                "label": "Automate Insurance Payouts"
+              }
+            ],
+            "edges": [
+              {
+                "from": "1",
+                "to": "2"
+              },
+              {
+                "from": "2",
+                "to": "3"
+              }
+            ]
+          },
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "Let me walk you through how our platform works in three essential steps. We start by capturing real-time telemetry, which is crucial for identifying threats. Then, we process this data through our unique index, leading to automated payouts for verified incidents, ensuring our clients are supported effectively."
+        }
+      },
+      {
+        "index": 6,
+        "intent": "market",
+        "layout": "stat-hero",
+        "headline": "$2.5B Cyber-Insurance Market Growth",
+        "subheadline": "Commercial satellite operators drive demand for specialized coverage.",
+        "bullets": [
+          "Space-as-a-Service market expanding rapidly",
+          "Cyber-kinetic threats escalate risk exposure",
+          "Lack of coverage for signal jamming and spoofing"
+        ],
+        "body": "The cyber-insurance market for space is poised for significant growth, driven by the expansion of Space-as-a-Service and increasing cyber-kinetic threats. As commercial satellite operators scale their fleets, the demand for specialized coverage is more critical than ever. Our platform is strategically positioned to address these urgent needs.",
+        "stat_blocks": [
+          {
+            "value": "$2.5B",
+            "label": "Global cyber-insurance market size (projected)"
+          },
+          {
+            "value": "40%",
+            "label": "Estimated growth rate (2022-2026)"
+          },
+          {
+            "value": "$500M",
+            "label": "Gap in current coverage offerings (projected)"
+          }
+        ],
+        "raw": {
+          "headline": "$2.5B Cyber-Insurance Market Growth",
+          "subheadline": "Commercial satellite operators drive demand for specialized coverage.",
+          "bullets": [
+            "Space-as-a-Service market expanding rapidly",
+            "Cyber-kinetic threats escalate risk exposure",
+            "Lack of coverage for signal jamming and spoofing"
+          ],
+          "body": "The cyber-insurance market for space is poised for significant growth, driven by the expansion of Space-as-a-Service and increasing cyber-kinetic threats. As commercial satellite operators scale their fleets, the demand for specialized coverage is more critical than ever. Our platform is strategically positioned to address these urgent needs.",
+          "stat_blocks": [
+            {
+              "value": "$2.5B",
+              "label": "Global cyber-insurance market size"
+            },
+            {
+              "value": "40%",
+              "label": "Estimated growth rate (2022-2026)"
+            },
+            {
+              "value": "$500M",
+              "label": "Gap in current coverage offerings"
+            }
+          ],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": null,
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "The cyber-insurance market is rapidly growing, particularly for commercial satellite operators. With the rise of Space-as-a-Service, demand for specialized coverage is increasing, especially as cyber threats escalate. Our platform is well-positioned to fill the existing coverage gaps, particularly for signal jamming and spoofing.",
+          "citations": [
+            {
+              "url": "https://euroconsult-2024.com/satellite-insurance",
+              "title": "Global satellite insurance market analysis (Euroconsult, 2024)"
+            }
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "intent": "business_model",
+        "layout": "two-column",
+        "headline": "Subscription-Based Revenue Model",
+        "subheadline": "Automated assessments drive predictable revenue growth for OrbitalShield.",
+        "bullets": [
+          "Revenue generated through subscription risk assessments.",
+          "Unit economics improve with each new operator onboarded.",
+          "Automated claims processing enhances margin potential."
+        ],
+        "body": "Our platform generates revenue through subscription-based risk assessments tailored for commercial satellite operators. As we onboard more operators, our unit economics improve, and the automation of claims processing paves the way for expanding our margins. This model ensures a steady and scalable revenue stream as the demand for cyber-insurance in space grows.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Subscription-Based Revenue Model",
+          "subheadline": "Automated assessments drive predictable revenue growth for OrbitalShield.",
+          "bullets": [
+            "Revenue generated through subscription risk assessments.",
+            "Unit economics improve with each new operator onboarded.",
+            "Automated claims processing enhances margin potential."
+          ],
+          "body": "Our platform generates revenue through subscription-based risk assessments tailored for commercial satellite operators. As we onboard more operators, our unit economics improve, and the automation of claims processing paves the way for expanding our margins. This model ensures a steady and scalable revenue stream as the demand for cyber-insurance in space grows.",
+          "speaker_notes": "We focus on a subscription model that provides consistent revenue while improving unit economics as we scale. The automation of claims processing not only enhances efficiency but also positions us for better margins as we grow."
+        }
+      },
+      {
+        "index": 8,
+        "intent": "competition",
+        "layout": "comparison",
+        "headline": "Real-Time Coverage for Space Risks",
+        "subheadline": "Our platform uniquely addresses satellite cyber threats with speed.",
+        "bullets": [
+          "Legacy insurers lack real-time risk assessment",
+          "Orbital-Threat-Index enables swift responses",
+          "Automated payouts reduce claim processing time"
+        ],
+        "body": null,
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Real-Time Coverage for Space Risks",
+          "subheadline": "Our platform uniquely addresses satellite cyber threats with speed.",
+          "": "Our platform offers a distinct advantage in the satellite insurance landscape. While legacy terrestrial insurers struggle with outdated models, we leverage our proprietary Orbital-Threat-Index to provide real-time risk assessment and automated payouts. Customers are increasingly drawn to our solution for its responsiveness and specialized coverage, filling a critical gap in the market.",
+          "bullets": [
+            "Legacy insurers lack real-time risk assessment",
+            "Orbital-Threat-Index enables swift responses",
+            "Automated payouts reduce claim processing time",
+            "Customers switch for tailored satellite coverage"
+          ],
+          "stat_blocks": [],
+          "table": null,
+          "timeline": null,
+          "comparison": {
+            "columns": [
+              {
+                "title": "Legacy Insurers",
+                "items": [
+                  "Static risk assessment",
+                  "Manual claims processing",
+                  "Limited satellite focus"
+                ],
+                "highlight": false
+              },
+              {
+                "title": "Traditional Insurance",
+                "items": [
+                  "Slow response times",
+                  "Generic coverage options",
+                  "High friction in claims"
+                ],
+                "highlight": false
+              },
+              {
+                "title": "Our Platform",
+                "items": [
+                  "Real-time risk assessment",
+                  "Automated claims payouts",
+                  "Focused on satellite needs"
+                ],
+                "highlight": true
+              }
+            ]
+          },
+          "speaker_notes": "We differentiate ourselves from legacy insurers by providing real-time risk assessment through our Orbital-Threat-Index. This allows us to respond swiftly to threats and automate payouts, addressing the needs of commercial satellite operators effectively."
+        }
+      },
+      {
+        "index": 9,
+        "intent": "go_to_market",
+        "layout": "two-column",
+        "headline": "Direct Engagement with Satellite Operators",
+        "subheadline": "Leveraging partnerships to scale our market presence.",
+        "bullets": [
+          "Primary channel is direct outreach to satellite operators.",
+          "Pricing is based on fleet size and risk assessment.",
+          "Partnerships with aerospace manufacturers enhance reach.",
+          "Targeted marketing campaigns to raise awareness."
+        ],
+        "body": "Our go-to-market strategy focuses on direct engagement with satellite operators, ensuring we understand their unique needs. By tiering our pricing according to fleet size and risk profile, we can provide tailored solutions. Partnerships with major aerospace manufacturers will further amplify our market presence, supported by targeted marketing campaigns to educate potential clients on our offerings.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Direct Engagement with Satellite Operators",
+          "subheadline": "Leveraging partnerships to scale our market presence.",
+          "bullets": [
+            "Primary channel is direct outreach to satellite operators.",
+            "Pricing is based on fleet size and risk assessment.",
+            "Partnerships with aerospace manufacturers enhance reach.",
+            "Targeted marketing campaigns to raise awareness."
+          ],
+          "body": "Our go-to-market strategy focuses on direct engagement with satellite operators, ensuring we understand their unique needs. By tiering our pricing according to fleet size and risk profile, we can provide tailored solutions. Partnerships with major aerospace manufacturers will further amplify our market presence, supported by targeted marketing campaigns to educate potential clients on our offerings.",
+          "stat_blocks": [],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": null,
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "We are focusing on direct engagement with satellite operators as our primary acquisition channel. By tiering our pricing and leveraging partnerships with aerospace manufacturers, we can effectively scale our market presence."
+        }
+      },
+      {
+        "index": 10,
+        "intent": "technology",
+        "layout": "two-column",
+        "headline": "Proprietary Risk Models Drive Our Moat",
+        "subheadline": "Our Orbital-Threat-Index enhances risk assessment precision.",
+        "bullets": [
+          "Orbital-Threat-Index evaluates cyber-kinetic risks.",
+          "Proprietary models adapt to evolving threats.",
+          "Roadmap includes orbital debris and collision coverage."
+        ],
+        "body": "Our platform's core capability lies in the Orbital-Threat-Index, which provides unparalleled risk assessments for cyber-kinetic threats. By employing proprietary risk models, we ensure that our assessments remain accurate and relevant as threats evolve. Additionally, our roadmap expands to include coverage for orbital debris and collision risks, further enhancing our technological defensibility.",
+        "stat_blocks": [],
+        "raw": {
+          "headline": "Proprietary Risk Models Drive Our Moat",
+          "subheadline": "Our Orbital-Threat-Index enhances risk assessment precision.",
+          "bullets": [
+            "Orbital-Threat-Index evaluates cyber-kinetic risks.",
+            "Proprietary models adapt to evolving threats.",
+            "Roadmap includes orbital debris and collision coverage."
+          ],
+          "body": "Our platform's core capability lies in the Orbital-Threat-Index, which provides unparalleled risk assessments for cyber-kinetic threats. By employing proprietary risk models, we ensure that our assessments remain accurate and relevant as threats evolve. Additionally, our roadmap expands to include coverage for orbital debris and collision risks, further enhancing our technological defensibility.",
+          "stat_blocks": [],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": null,
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "Highlight the importance of our proprietary models and how they adapt to the changing landscape of cyber threats. Emphasize the strategic roadmap that includes future coverage areas, showcasing our commitment to comprehensive risk management."
+        }
+      },
+      {
+        "index": 11,
+        "intent": "ask",
+        "layout": "stat-hero",
+        "headline": "Raising Capital to Accelerate Growth",
+        "subheadline": "Funding will enhance our platform and expand partnerships.",
+        "bullets": [
+          "Capital will scale our platform capabilities.",
+          "Funding supports next-phase hiring initiatives.",
+          "Milestones include Series B within months"
+        ],
+        "body": "We are raising capital to enhance our platform's capabilities and accelerate our growth trajectory. This funding will enable us to forge critical partnerships and expand our team to meet the increasing demands of the private space sector. Our goal is to achieve key milestones, including a Series B round within the next 18 months.",
+        "stat_blocks": [
+          {
+            "value": "$5M",
+            "label": "Funding Round"
+          },
+          {
+            "value": "18mo",
+            "label": "Runway (projected)"
+          },
+          {
+            "value": "25%",
+            "label": "Equity Offered (projected)"
+          }
+        ],
+        "raw": {
+          "headline": "Raising Capital to Accelerate Growth",
+          "subheadline": "Funding will enhance our platform and expand partnerships.",
+          "bullets": [
+            "Capital will scale our platform capabilities.",
+            "Funding supports next-phase hiring initiatives.",
+            "Milestones include Series B within 18 months."
+          ],
+          "body": "We are raising capital to enhance our platform's capabilities and accelerate our growth trajectory. This funding will enable us to forge critical partnerships and expand our team to meet the increasing demands of the private space sector. Our goal is to achieve key milestones, including a Series B round within the next 18 months.",
+          "stat_blocks": [
+            {
+              "value": "$5M",
+              "label": "Funding Round"
+            },
+            {
+              "value": "18mo",
+              "label": "Runway"
+            },
+            {
+              "value": "25%",
+              "label": "Equity Offered"
+            }
+          ],
+          "table": null,
+          "timeline": null,
+          "comparison": null,
+          "diagram": null,
+          "chart": null,
+          "quote": null,
+          "image_prompt": null,
+          "speaker_notes": "We are seeking a $5 million investment to bolster our platform and expand our team. This funding will allow us to secure vital partnerships and prepare for a Series B round in the next 18 months."
+        }
+      }
+    ]
+  }
+}

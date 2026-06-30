@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Typography & Visual Style Lab — Premium Psychological Design System</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY LAB — VISUAL PSYCHOLOGY FOR PREMIUM PITCH DECKS
+   Research: Typography Psychology, Visual Hierarchy, Color-Emotion Mapping,
+             Gestalt Principles, Preattentive Processing, Investor Attention Patterns
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #030303;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAVIGATION & CONTROLS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.hdr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(5,5,5,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 16px 24px;
+}
+
+.hdr h1 {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em;
+}
+
+.nav {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.nbtn {
+  padding: 7px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  color: rgba(255,255,255,0.45);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nbtn:hover {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.7);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.nbtn.act {
+  background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.1) 100%);
+  border-color: rgba(99,102,241,0.4);
+  color: #a5b4fc;
+  box-shadow: 0 0 20px rgba(99,102,241,0.15);
+}
+
+.tier {
+  padding: 8px 0 4px;
+  color: rgba(255,255,255,0.25);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.vcnt {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  background: rgba(34,197,94,0.15);
+  border-radius: 4px;
+  color: #4ade80;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.ctrls {
+  margin-top: 12px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cgrp {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cgrp label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  font-weight: 500;
+}
+
+.tbtn {
+  padding: 5px 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  color: rgba(255,255,255,0.4);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tbtn:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); }
+.tbtn.act { background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.4); color: #a5b4fc; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MAIN VIEWPORT
+   ═══════════════════════════════════════════════════════════════════════════ */
+.main {
+  margin-top: 180px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info {
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-l {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+}
+
+.info-r {
+  font-size: 11px;
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.frame {
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16/9;
+  background: #0a0a0a;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 25px 80px rgba(0,0,0,0.7),
+    0 0 100px rgba(99,102,241,0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SVG NOISE TEXTURE — Tactile Premium Feel
+   Research: Grainy textures add organic, authentic feel (2024-2026 trend)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   DECORATIVE ELEMENTS — Gradient Blobs & Abstract Shapes
+   Inspired by: Linear, Stripe, Vercel, Raycast
+   ═══════════════════════════════════════════════════════════════════════════ */
+.gradient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.abstract-shape {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MICRO-ANIMATIONS — Subconscious Quality Signals
+   Research: Micro-interactions boost task success by 20%
+   ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(99,102,241,0.3)); }
+  50% { filter: drop-shadow(0 0 40px rgba(99,102,241,0.5)); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY CLASSES — Psychology-Based Hierarchy
+   Research: 
+   - Sans-serif improves reading speed by 8.7% on screens
+   - Proper hierarchy reduces bounce by 15%
+   - Letter spacing affects perceived brand quality
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Display — For massive impact moments */
+.typ-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+/* Hero — Large headlines */
+.typ-hero {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+
+/* H1 — Primary headlines */
+.typ-h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* H2 — Section headlines */
+.typ-h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* H3 — Subheadlines */
+.typ-h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Body Large */
+.typ-body-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* Body */
+.typ-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* Caption */
+.typ-caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* Label — Uppercase labels */
+.typ-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Mono Numbers — Tabular figures for metrics */
+.typ-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Space Grotesk — Tech/Developer aesthetic */
+.typ-tech {
+  font-family: 'Space Grotesk', sans-serif;
+}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <h1>Typography & Visual Style Lab — Premium Psychological Design System</h1>
+  <div class="nav" id="nav"></div>
+  <div class="ctrls">
+    <div class="cgrp">
+      <label>Theme:</label>
+      <button class="tbtn act" id="bDark" onclick="setTheme('dark')">Dark</button>
+      <button class="tbtn" id="bLight" onclick="setTheme('light')">Light</button>
+    </div>
+    <div class="cgrp">
+      <label>Animate:</label>
+      <button class="tbtn act" id="bAnimOn" onclick="setAnim(true)">On</button>
+      <button class="tbtn" id="bAnimOff" onclick="setAnim(false)">Off</button>
+    </div>
+    <div class="cgrp">
+      <label>Grain:</label>
+      <button class="tbtn act" id="bGrainOn" onclick="setGrain(true)">On</button>
+      <button class="tbtn" id="bGrainOff" onclick="setGrain(false)">Off</button>
+    </div>
+    <div class="cgrp">
+      <label>Blobs:</label>
+      <button class="tbtn act" id="bBlobOn" onclick="setBlobs(true)">On</button>
+      <button class="tbtn" id="bBlobOff" onclick="setBlobs(false)">Off</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="info">
+    <div class="info-l" id="infoL"></div>
+    <div class="info-r" id="infoR"></div>
+  </div>
+  <div class="frame" id="frame"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONFIGURATION & STATE
+   ═══════════════════════════════════════════════════════════════════════════ */
+var CONFIG = {
+  theme: 'dark',
+  anim: true,
+  grain: true,
+  blobs: true,
+  accent: '#6366F1'
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COLOR PALETTES — Psychology-Informed
+   Research: 
+   - Blue = Trust (54% globally most trusted)
+   - Green = Growth, Wealth
+   - Purple = Innovation, Premium
+   ═══════════════════════════════════════════════════════════════════════════ */
+var COLORS = {
+  dark: {
+    bg: '#0a0a0a',
+    bgAlt: '#111111',
+    fg: '#ffffff',
+    fgSub: 'rgba(255,255,255,0.85)',
+    fgBody: 'rgba(255,255,255,0.65)',
+    fgMuted: 'rgba(255,255,255,0.4)',
+    fgDim: 'rgba(255,255,255,0.2)',
+    border: 'rgba(255,255,255,0.08)',
+    surface: 'rgba(255,255,255,0.03)',
+    surfaceHover: 'rgba(255,255,255,0.06)'
+  },
+  light: {
+    bg: '#ffffff',
+    bgAlt: '#fafafa',
+    fg: '#0a0a0a',
+    fgSub: 'rgba(0,0,0,0.8)',
+    fgBody: 'rgba(0,0,0,0.6)',
+    fgMuted: 'rgba(0,0,0,0.4)',
+    fgDim: 'rgba(0,0,0,0.15)',
+    border: 'rgba(0,0,0,0.08)',
+    surface: 'rgba(0,0,0,0.03)',
+    surfaceHover: 'rgba(0,0,0,0.06)'
+  }
+};
+
+function col() { return COLORS[CONFIG.theme]; }
+function a() { return CONFIG.accent; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONTROLS
+   ═══════════════════════════════════════════════════════════════════════════ */
+function setTheme(t) {
+  CONFIG.theme = t;
+  document.getElementById('bDark').classList.toggle('act', t === 'dark');
+  document.getElementById('bLight').classList.toggle('act', t === 'light');
+  render();
+}
+
+function setAnim(v) {
+  CONFIG.anim = v;
+  document.getElementById('bAnimOn').classList.toggle('act', v);
+  document.getElementById('bAnimOff').classList.toggle('act', !v);
+  render();
+}
+
+function setGrain(v) {
+  CONFIG.grain = v;
+  document.getElementById('bGrainOn').classList.toggle('act', v);
+  document.getElementById('bGrainOff').classList.toggle('act', !v);
+  render();
+}
+
+function setBlobs(v) {
+  CONFIG.blobs = v;
+  document.getElementById('bBlobOn').classList.toggle('act', v);
+  document.getElementById('bBlobOff').classList.toggle('act', !v);
+  render();
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NOISE/GRAIN TEXTURE — SVG feTurbulence
+   Creates organic, tactile premium feel
+   ═══════════════════════════════════════════════════════════════════════════ */
+function createNoiseSVG() {
+  return '<svg class="noise-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="4" stitchTiles="stitch"/>' +
+    '<feColorMatrix type="saturate" values="0"/></filter></defs>' +
+    '<rect width="100%" height="100%" filter="url(#noiseFilter)"/></svg>';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GRADIENT BLOBS — Soft Abstract Decorations
+   Inspired by Linear, Stripe, Vercel aesthetic
+   ═══════════════════════════════════════════════════════════════════════════ */
+function createBlobs(positions) {
+  if (!CONFIG.blobs) return '';
+  var html = '';
+  positions.forEach(function(p, i) {
+    var anim = CONFIG.anim ? 'animation: pulse-soft '+(4 + i*0.5)+'s ease-in-out infinite '+(i*0.3)+'s, float '+(6 + i)+'s ease-in-out infinite '+(i*0.5)+'s;' : '';
+    html += '<div style="position:absolute;left:'+p.x+'%;top:'+p.y+'%;width:'+p.size+'px;height:'+p.size+'px;' +
+      'background:radial-gradient(circle, '+p.color+' 0%, transparent 70%);' +
+      'border-radius:50%;filter:blur('+(p.blur||80)+'px);opacity:'+(p.opacity||0.4)+';pointer-events:none;'+anim+'"></div>';
+  });
+  return html;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ABSTRACT DECORATIVE SHAPES — Geometric Accents
+   Subtle lines, circles, and geometric patterns
+   ═══════════════════════════════════════════════════════════════════════════ */
+function createDecorativeShapes(type) {
+  if (!CONFIG.blobs) return '';
+  var c = col();
+  var ac = a();
+  
+  if (type === 'corners') {
+    var anim = CONFIG.anim ? 'animation: draw-line 2s ease forwards;' : '';
+    return '<svg style="position:absolute;top:40px;left:40px;width:80px;height:80px;opacity:0.15" viewBox="0 0 80 80">' +
+      '<path d="M0 30 L0 0 L30 0" fill="none" stroke="'+c.fg+'" stroke-width="1" style="stroke-dasharray:1000;'+anim+'"/></svg>' +
+      '<svg style="position:absolute;bottom:40px;right:40px;width:80px;height:80px;opacity:0.15" viewBox="0 0 80 80">' +
+      '<path d="M50 80 L80 80 L80 50" fill="none" stroke="'+c.fg+'" stroke-width="1" style="stroke-dasharray:1000;'+anim+'"/></svg>';
+  }
+  
+  if (type === 'dots') {
+    var dots = '';
+    for (var i = 0; i < 5; i++) {
+      for (var j = 0; j < 3; j++) {
+        dots += '<circle cx="'+(i*12)+'" cy="'+(j*12)+'" r="1.5" fill="'+c.fgDim+'"/>';
+      }
+    }
+    return '<svg style="position:absolute;bottom:50px;left:50px;opacity:0.5" viewBox="0 0 60 36">'+dots+'</svg>';
+  }
+  
+  if (type === 'glow-circle') {
+    var anim = CONFIG.anim ? 'animation: glow-pulse 4s ease-in-out infinite;' : '';
+    return '<svg style="position:absolute;right:-100px;top:50%;transform:translateY(-50%);opacity:0.3;'+anim+'" width="400" height="400" viewBox="0 0 400 400">' +
+      '<defs><radialGradient id="glowGrad"><stop offset="0%" stop-color="'+ac+'" stop-opacity="0.5"/>' +
+      '<stop offset="100%" stop-color="'+ac+'" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="200" cy="200" r="150" fill="url(#glowGrad)"/></svg>';
+  }
+  
+  if (type === 'grid-subtle') {
+    var lines = '';
+    for (var i = 0; i <= 10; i++) {
+      lines += '<line x1="0" y1="'+(i*10)+'%" x2="100%" y2="'+(i*10)+'%" stroke="'+c.border+'" stroke-width="0.5"/>';
+      lines += '<line x1="'+(i*10)+'%" y1="0" x2="'+(i*10)+'%" y2="100%" stroke="'+c.border+'" stroke-width="0.5"/>';
+    }
+    return '<svg style="position:absolute;inset:0;opacity:0.3;pointer-events:none">'+lines+'</svg>';
+  }
+  
+  return '';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PREMIUM TYPOGRAPHY COMBINATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+var SECTIONS = {
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1. FONT PAIRINGS — Premium SaaS Typography
+   Research: Inter dominates SaaS (Notion, Linear, Shopify)
+   ═══════════════════════════════════════════════════════════════════════════ */
+fontPairings: {
+  name: 'Font Pairings',
+  tier: 'Typography',
+  vars: ['interJakarta', 'interMono', 'spaceGrotesk', 'editorial'],
+  cur: 'interJakarta',
+  render: function() {
+    var v = this.cur, c = col(), ac = a();
+    var noise = CONFIG.grain ? createNoiseSVG() : '';
+    
+    if (v === 'interJakarta') {
+      // Premium Enterprise SaaS look
+      var blobs = createBlobs([
+        {x: -10, y: 20, size: 400, color: ac, opacity: 0.25, blur: 120},
+        {x: 70, y: 60, size: 300, color: '#8b5cf6', opacity: 0.2, blur: 100}
+      ]);
+      var shapes = createDecorativeShapes('corners');
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        blobs + shapes + noise +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:24px">INTER + PLUS JAKARTA SANS</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:72px;font-weight:800;color:'+c.fg+';letter-spacing:-0.03em;line-height:0.95;max-width:70%">The premium<br>enterprise look</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:32px;font-family:Inter;font-size:22px;font-weight:400;color:'+c.fgBody+';line-height:1.6;max-width:55%">Used by Notion, Shopify, and top-tier SaaS companies. Clean geometry with subtle warmth creates approachable authority.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px;display:flex;gap:40px">' +
+        '<div style="text-align:left"><div style="font-family:JetBrains Mono;font-size:42px;font-weight:700;color:'+c.fg+'">$8.2M</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">Annual Revenue</div></div>' +
+        '<div style="text-align:left"><div style="font-family:JetBrains Mono;font-size:42px;font-weight:700;color:'+c.fg+'">340%</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">YoY Growth</div></div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'interMono') {
+      // Developer Tools / Technical aesthetic
+      var blobs = createBlobs([
+        {x: 80, y: 10, size: 350, color: '#22c55e', opacity: 0.2, blur: 100},
+        {x: -5, y: 70, size: 250, color: '#06b6d4', opacity: 0.15, blur: 80}
+      ]);
+      var shapes = createDecorativeShapes('dots');
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        blobs + shapes + noise +
+        '<div class="fi" style="font-family:JetBrains Mono;font-size:11px;font-weight:500;color:#22c55e;letter-spacing:0.08em;margin-bottom:24px">// INTER + JETBRAINS MONO</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Inter;font-size:64px;font-weight:700;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0">Developer-first.<br><span style="color:'+c.fgMuted+'">Developer-loved.</span></div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:32px;font-family:Inter;font-size:20px;font-weight:400;color:'+c.fgBody+';line-height:1.65;max-width:50%">The technical aesthetic that signals engineering excellence. Perfect for dev tools, infrastructure, and API products.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px;padding:24px 32px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:12px;display:inline-block">' +
+        '<div style="font-family:JetBrains Mono;font-size:15px;color:'+c.fgMuted+'"><span style="color:#22c55e">const</span> <span style="color:'+c.fg+'">revenue</span> = <span style="color:#f59e0b">8_200_000</span>; <span style="color:'+c.fgDim+'">// USD</span></div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'spaceGrotesk') {
+      // Futuristic / Cutting-edge tech
+      var blobs = createBlobs([
+        {x: 50, y: -10, size: 500, color: '#ec4899', opacity: 0.2, blur: 150},
+        {x: 20, y: 80, size: 300, color: '#8b5cf6', opacity: 0.2, blur: 100}
+      ]);
+      var shapes = createDecorativeShapes('glow-circle');
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-scale 0.9s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}@keyframes type-in{from{width:0}to{width:100%}}.typer{overflow:hidden;white-space:nowrap;animation:type-in 1.5s steps(20) 0.5s forwards;width:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px">' +
+        blobs + shapes + noise +
+        '<div class="fi" style="font-family:Space Grotesk;font-size:11px;font-weight:500;color:#ec4899;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:24px">SPACE GROTESK</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Space Grotesk;font-size:80px;font-weight:700;color:'+c.fg+';letter-spacing:-0.03em;line-height:0.95">THE FUTURE<br>IS NOW</div>' +
+        '<div class="fi typer" style="animation-delay:0.2s;margin-top:40px;font-family:JetBrains Mono;font-size:18px;color:'+c.fgBody+'">Futuristic. Bold. Unmistakably innovative.</div>' +
+        '</div>';
+    }
+    
+    if (v === 'editorial') {
+      // High-end editorial / Luxury tech
+      var blobs = createBlobs([
+        {x: 75, y: 30, size: 400, color: '#f59e0b', opacity: 0.15, blur: 120}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 1s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;padding:80px 120px">' +
+        blobs + noise +
+        '<div class="fi" style="width:60px;height:1px;background:'+c.fgDim+';margin-bottom:32px"></div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:14px;font-weight:500;color:'+c.fgMuted+';letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px">Editorial Excellence</div>' +
+        '<div class="fi" style="animation-delay:0.2s;font-family:Plus Jakarta Sans;font-size:68px;font-weight:300;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.05;max-width:75%">Refined typography<br>for <em style="font-weight:700">premium</em> brands</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px;font-family:Inter;font-size:17px;font-weight:400;color:'+c.fgBody+';line-height:1.7;max-width:45%">Light weights and generous spacing create a sense of luxury and sophistication. Perfect for high-end consumer products.</div>' +
+        '</div>';
+    }
+    
+    return '';
+  }
+},
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2. VISUAL HIERARCHY — Z-Pattern & F-Pattern Layouts
+   Research: Eye tracking shows predictable scan patterns
+   ═══════════════════════════════════════════════════════════════════════════ */
+hierarchy: {
+  name: 'Visual Hierarchy',
+  tier: 'Typography',
+  vars: ['zPattern', 'fPattern', 'focal', 'asymmetric'],
+  cur: 'zPattern',
+  render: function() {
+    var v = this.cur, c = col(), ac = a();
+    var noise = CONFIG.grain ? createNoiseSVG() : '';
+    
+    if (v === 'zPattern') {
+      // Z-Pattern: Top-left → Top-right → Bottom-left → Bottom-right
+      var blobs = createBlobs([
+        {x: -5, y: -5, size: 300, color: ac, opacity: 0.25, blur: 100},
+        {x: 80, y: 70, size: 250, color: '#22c55e', opacity: 0.2, blur: 80}
+      ]);
+      var anim = CONFIG.anim ? '<style>.zi{animation:reveal-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      // Show the Z-pattern overlay
+      var zOverlay = CONFIG.anim ? '<svg style="position:absolute;inset:0;pointer-events:none;opacity:0.15" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+        '<path d="M10 20 L90 20 L10 80 L90 80" fill="none" stroke="'+ac+'" stroke-width="0.3" stroke-dasharray="2,2" style="stroke-dasharray:200;animation:draw-line 3s ease forwards"/></svg>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';padding:64px 80px;display:grid;grid-template-rows:auto 1fr auto">' +
+        blobs + zOverlay + noise +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
+        '<div class="zi"><div style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.12em;text-transform:uppercase">Z-PATTERN SCAN</div>' +
+        '<div style="margin-top:16px;font-family:Plus Jakarta Sans;font-size:48px;font-weight:800;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.0">Start Here<br><span style="color:'+c.fgMuted+'">First glance</span></div></div>' +
+        '<div class="zi" style="animation-delay:0.15s;text-align:right"><div style="font-family:JetBrains Mono;font-size:64px;font-weight:800;color:'+c.fg+'">$8.2M</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">Key metric catches eye</div></div>' +
+        '</div>' +
+        '<div></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-end">' +
+        '<div class="zi" style="animation-delay:0.3s"><div style="font-family:Inter;font-size:18px;color:'+c.fgBody+';line-height:1.6;max-width:400px">Supporting context provides understanding before the final action.</div></div>' +
+        '<div class="zi" style="animation-delay:0.45s"><div style="padding:16px 32px;background:'+ac+';border-radius:10px;font-family:Inter;font-size:15px;font-weight:600;color:#fff;cursor:pointer">Call to Action →</div></div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'fPattern') {
+      // F-Pattern: Horizontal scans with strong left alignment
+      var blobs = createBlobs([
+        {x: -10, y: 30, size: 350, color: ac, opacity: 0.2, blur: 100}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';padding:64px 80px">' +
+        blobs + noise +
+        '<div class="fi"><div style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px">F-PATTERN LAYOUT</div>' +
+        '<div style="font-family:Plus Jakarta Sans;font-size:56px;font-weight:800;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0;max-width:70%">First scan line catches the headline</div></div>' +
+        '<div class="fi" style="animation-delay:0.15s;margin-top:32px;font-family:Inter;font-size:20px;color:'+c.fgBody+';line-height:1.6;max-width:60%">Second horizontal scan picks up the supporting message. Keep it concise.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px;display:flex;flex-direction:column;gap:20px;max-width:50%">' +
+        '<div style="display:flex;align-items:flex-start;gap:16px"><div style="width:8px;height:8px;background:'+ac+';border-radius:2px;margin-top:8px;flex-shrink:0"></div><div><div style="font-family:Inter;font-size:16px;font-weight:600;color:'+c.fg+'">Vertical scanning dominates</div><div style="font-family:Inter;font-size:14px;color:'+c.fgMuted+';margin-top:4px">Left edge gets 69% of viewing time</div></div></div>' +
+        '<div style="display:flex;align-items:flex-start;gap:16px"><div style="width:8px;height:8px;background:'+ac+';border-radius:2px;margin-top:8px;flex-shrink:0"></div><div><div style="font-family:Inter;font-size:16px;font-weight:600;color:'+c.fg+'">Bullets work perfectly</div><div style="font-family:Inter;font-size:14px;color:'+c.fgMuted+';margin-top:4px">Scannable format for investor decks</div></div></div>' +
+        '<div style="display:flex;align-items:flex-start;gap:16px"><div style="width:8px;height:8px;background:'+ac+';border-radius:2px;margin-top:8px;flex-shrink:0"></div><div><div style="font-family:Inter;font-size:16px;font-weight:600;color:'+c.fg+'">Keep copy left-aligned</div><div style="font-family:Inter;font-size:14px;color:'+c.fgMuted+';margin-top:4px">Creates predictable start points</div></div></div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'focal') {
+      // Single focal point - Maximum impact
+      var blobs = createBlobs([
+        {x: 35, y: 25, size: 500, color: ac, opacity: 0.3, blur: 150}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-scale 1s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}@keyframes glow{0%,100%{text-shadow:0 0 60px rgba(99,102,241,0.4)}50%{text-shadow:0 0 120px rgba(99,102,241,0.6)}}.glw{animation:glow 4s ease-in-out infinite}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">' +
+        blobs + noise +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:24px">SINGLE FOCAL POINT</div>' +
+        '<div class="fi glw" style="animation-delay:0.2s;font-family:JetBrains Mono;font-size:180px;font-weight:800;color:'+c.fg+';letter-spacing:-0.04em;line-height:0.85"><span style="color:'+ac+'">$</span>8.2<span style="font-size:80px;color:'+c.fgSub+'">M</span></div>' +
+        '<div class="fi" style="animation-delay:0.4s;margin-top:28px;font-family:Inter;font-size:16px;color:'+c.fgMuted+';letter-spacing:0.08em;text-transform:uppercase">Annual Recurring Revenue</div>' +
+        '</div>';
+    }
+    
+    if (v === 'asymmetric') {
+      // Asymmetric tension - Creates visual interest
+      var blobs = createBlobs([
+        {x: 60, y: 20, size: 400, color: '#f59e0b', opacity: 0.2, blur: 120},
+        {x: 10, y: 70, size: 200, color: ac, opacity: 0.15, blur: 60}
+      ]);
+      var shapes = createDecorativeShapes('corners');
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:grid;grid-template-columns:1fr 1.2fr;gap:60px;padding:80px">' +
+        blobs + shapes + noise +
+        '<div style="display:flex;flex-direction:column;justify-content:center">' +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px">ASYMMETRIC TENSION</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:52px;font-weight:800;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.0">Visual weight<br>creates <span style="color:'+ac+'">drama</span></div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:17px;color:'+c.fgBody+';line-height:1.65">Unequal distribution of visual elements creates tension and keeps the eye engaged longer.</div>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right">' +
+        '<div class="fi" style="animation-delay:0.25s;font-family:JetBrains Mono;font-size:96px;font-weight:800;color:'+c.fg+';letter-spacing:-0.03em">340<span style="font-size:48px;color:'+ac+'">%</span></div>' +
+        '<div class="fi" style="animation-delay:0.35s;margin-top:16px;font-family:Inter;font-size:14px;color:'+c.fgMuted+'">Year-over-year growth</div>' +
+        '</div></div>';
+    }
+    
+    return '';
+  }
+},
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3. DECORATIVE ELEMENTS — Premium Visual Accents
+   Gradient blobs, subtle shapes, grain textures
+   ═══════════════════════════════════════════════════════════════════════════ */
+decorative: {
+  name: 'Decorative Elements',
+  tier: 'Visual',
+  vars: ['gradientBlobs', 'geometricAccents', 'glowEffects', 'minimalLines'],
+  cur: 'gradientBlobs',
+  render: function() {
+    var v = this.cur, c = col(), ac = a();
+    var noise = CONFIG.grain ? createNoiseSVG() : '';
+    
+    if (v === 'gradientBlobs') {
+      // Multiple soft gradient blobs - Linear/Stripe style
+      var blobs = createBlobs([
+        {x: -15, y: -10, size: 450, color: ac, opacity: 0.35, blur: 120},
+        {x: 70, y: 20, size: 350, color: '#ec4899', opacity: 0.25, blur: 100},
+        {x: 40, y: 70, size: 400, color: '#8b5cf6', opacity: 0.2, blur: 140},
+        {x: 90, y: 80, size: 250, color: '#06b6d4', opacity: 0.15, blur: 80}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';overflow:hidden">' +
+        blobs + noise +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px">' +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:24px">GRADIENT BLOBS</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:64px;font-weight:800;color:'+c.fg+';letter-spacing:-0.03em;line-height:1.0">Soft depth without<br>competing with content</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:32px;font-family:Inter;font-size:18px;color:'+c.fgBody+';max-width:500px;line-height:1.65">Blurred radial gradients add visual interest and premium feel. The key: high blur, low opacity, positioned at edges.</div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'geometricAccents') {
+      // Subtle geometric shapes - corner brackets, dots, lines
+      var shapes = createDecorativeShapes('corners');
+      var dots = createDecorativeShapes('dots');
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      // Additional decorative elements
+      var extra = '<svg style="position:absolute;top:50%;right:60px;transform:translateY(-50%);opacity:0.1" width="150" height="200" viewBox="0 0 150 200">' +
+        '<circle cx="75" cy="100" r="60" fill="none" stroke="'+c.fg+'" stroke-width="1"/>' +
+        '<circle cx="75" cy="100" r="40" fill="none" stroke="'+c.fg+'" stroke-width="0.5"/>' +
+        '<line x1="75" y1="20" x2="75" y2="180" stroke="'+c.fg+'" stroke-width="0.5"/>' +
+        '<line x1="0" y1="100" x2="150" y2="100" stroke="'+c.fg+'" stroke-width="0.5"/></svg>';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        shapes + dots + extra + noise +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:24px">GEOMETRIC ACCENTS</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:56px;font-weight:700;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.05;max-width:60%">Subtle geometry adds<br>structure and refinement</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:17px;color:'+c.fgBody+';max-width:45%;line-height:1.65">Corner brackets, dot patterns, and thin lines create visual anchors without drawing attention away from the message.</div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'glowEffects') {
+      // Glow effects - text glow, element glow
+      var blobs = createBlobs([
+        {x: 35, y: 30, size: 600, color: ac, opacity: 0.25, blur: 180}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-scale 1s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}@keyframes metric-glow{0%,100%{filter:drop-shadow(0 0 30px '+ac+'40);text-shadow:0 0 60px '+ac+'60}50%{filter:drop-shadow(0 0 60px '+ac+'60);text-shadow:0 0 100px '+ac+'80}}.mg{animation:metric-glow 3s ease-in-out infinite}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden">' +
+        blobs + noise +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:32px">GLOW EFFECTS</div>' +
+        '<div class="fi mg" style="animation-delay:0.15s;font-family:JetBrains Mono;font-size:140px;font-weight:800;color:'+c.fg+';letter-spacing:-0.04em;line-height:0.85"><span style="color:'+ac+'">$</span>8.2<span style="font-size:70px;color:'+c.fgSub+'">M</span></div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:24px;font-family:Inter;font-size:14px;color:'+c.fgMuted+';letter-spacing:0.1em;text-transform:uppercase">Annual Recurring Revenue</div>' +
+        '<div class="fi" style="animation-delay:0.45s;margin-top:56px;padding:14px 28px;background:linear-gradient(135deg,'+ac+' 0%,#8b5cf6 100%);border-radius:10px;font-family:Inter;font-size:14px;font-weight:600;color:#fff;box-shadow:0 0 40px '+ac+'50">View Growth Story</div>' +
+        '</div>';
+    }
+    
+    if (v === 'minimalLines') {
+      // Ultra-minimal line accents
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}.ln{animation:draw-line 1.5s ease forwards;stroke-dasharray:1000;stroke-dashoffset:1000}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        noise +
+        '<svg style="position:absolute;inset:0;pointer-events:none">' +
+        '<line class="ln" x1="80" y1="0" x2="80" y2="100%" stroke="'+c.border+'" stroke-width="1"/>' +
+        '<line class="ln" style="animation-delay:0.2s" x1="0" y1="85%" x2="50%" y2="85%" stroke="'+c.border+'" stroke-width="1"/></svg>' +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 120px">' +
+        '<div class="fi" style="width:40px;height:2px;background:'+ac+';margin-bottom:28px"></div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:60px;font-weight:300;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.05">Minimal lines<br><span style="font-weight:700">maximum</span> impact</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:32px;font-family:Inter;font-size:17px;color:'+c.fgBody+';max-width:40%;line-height:1.65">Single-pixel lines create structure and visual rhythm. They guide the eye without competing for attention.</div>' +
+        '</div></div>';
+    }
+    
+    return '';
+  }
+},
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4. COLOR PSYCHOLOGY — Emotion-Mapped Palettes
+   Research: Color influences brand perception and investor decisions
+   ═══════════════════════════════════════════════════════════════════════════ */
+colorPsych: {
+  name: 'Color Psychology',
+  tier: 'Visual',
+  vars: ['trustBlue', 'growthGreen', 'innovationPurple', 'premiumGold'],
+  cur: 'trustBlue',
+  render: function() {
+    var v = this.cur, c = col();
+    var noise = CONFIG.grain ? createNoiseSVG() : '';
+    
+    if (v === 'trustBlue') {
+      // Blue = Trust, Stability, Security (54% globally most trusted)
+      var blueAccent = '#3b82f6';
+      var blobs = createBlobs([
+        {x: -10, y: 20, size: 400, color: blueAccent, opacity: 0.3, blur: 120},
+        {x: 70, y: 60, size: 300, color: '#0ea5e9', opacity: 0.2, blur: 100}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        blobs + noise +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        '<div class="fi" style="font-family:Inter;font-size:10px;font-weight:700;color:'+blueAccent+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px">COLOR PSYCHOLOGY: TRUST</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:60px;font-weight:800;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0">Blue signals <span style="color:'+blueAccent+'">reliability</span><br>and stability</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:18px;color:'+c.fgBody+';max-width:50%;line-height:1.6">54% of people globally consider blue the most trustworthy color. Financial services, enterprise software, and security companies favor blue.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px;display:flex;gap:16px">' +
+        '<div style="padding:12px 24px;background:'+blueAccent+';border-radius:8px;font-family:Inter;font-size:14px;font-weight:600;color:#fff">Enterprise Ready</div>' +
+        '<div style="padding:12px 24px;background:transparent;border:1px solid '+blueAccent+';border-radius:8px;font-family:Inter;font-size:14px;font-weight:500;color:'+blueAccent+'">SOC 2 Certified</div>' +
+        '</div>' +
+        '<div class="fi" style="animation-delay:0.4s;margin-top:48px;font-family:Inter;font-size:12px;color:'+c.fgMuted+'">Used by: IBM, Facebook, LinkedIn, PayPal, Samsung</div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'growthGreen') {
+      // Green = Growth, Wealth, Prosperity
+      var greenAccent = '#22c55e';
+      var blobs = createBlobs([
+        {x: 70, y: 10, size: 400, color: greenAccent, opacity: 0.25, blur: 120},
+        {x: 10, y: 70, size: 300, color: '#10b981', opacity: 0.2, blur: 100}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        blobs + noise +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        '<div class="fi" style="font-family:Inter;font-size:10px;font-weight:700;color:'+greenAccent+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px">COLOR PSYCHOLOGY: GROWTH</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:60px;font-weight:800;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0">Green means <span style="color:'+greenAccent+'">money</span><br>and momentum</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:18px;color:'+c.fgBody+';max-width:50%;line-height:1.6">Associated with growth, wealth, and positive change. Perfect for traction slides, financial metrics, and success indicators.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px;display:flex;gap:40px">' +
+        '<div><div style="display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 4L17 13H3L10 4Z" fill="'+greenAccent+'"/></svg><span style="font-family:JetBrains Mono;font-size:32px;font-weight:700;color:'+greenAccent+'">340%</span></div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:4px">YoY Revenue Growth</div></div>' +
+        '<div><div style="display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 4L17 13H3L10 4Z" fill="'+greenAccent+'"/></svg><span style="font-family:JetBrains Mono;font-size:32px;font-weight:700;color:'+greenAccent+'">142%</span></div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:4px">Net Revenue Retention</div></div>' +
+        '</div>' +
+        '<div class="fi" style="animation-delay:0.4s;margin-top:48px;font-family:Inter;font-size:12px;color:'+c.fgMuted+'">Used by: Spotify, Robinhood, WhatsApp, Shopify, Evernote</div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'innovationPurple') {
+      // Purple = Innovation, Creativity, Premium
+      var purpleAccent = '#8b5cf6';
+      var blobs = createBlobs([
+        {x: 20, y: 10, size: 450, color: purpleAccent, opacity: 0.25, blur: 130},
+        {x: 80, y: 60, size: 350, color: '#a855f7', opacity: 0.2, blur: 100}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        blobs + noise +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        '<div class="fi" style="font-family:Inter;font-size:10px;font-weight:700;color:'+purpleAccent+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px">COLOR PSYCHOLOGY: INNOVATION</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:60px;font-weight:800;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0">Purple whispers<br><span style="color:'+purpleAccent+'">premium</span> and creativity</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:18px;color:'+c.fgBody+';max-width:50%;line-height:1.6">Historically associated with royalty and now with innovation. Tech companies use purple to signal cutting-edge thinking.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px;padding:20px 28px;background:linear-gradient(135deg,'+purpleAccent+' 0%,#a855f7 100%);border-radius:12px;display:inline-flex;align-items:center;gap:12px;box-shadow:0 0 40px rgba(139,92,246,0.3)">' +
+        '<div style="width:10px;height:10px;background:#fff;border-radius:50%"></div>' +
+        '<span style="font-family:Inter;font-size:15px;font-weight:600;color:#fff">AI-Powered Innovation</span></div>' +
+        '<div class="fi" style="animation-delay:0.4s;margin-top:48px;font-family:Inter;font-size:12px;color:'+c.fgMuted+'">Used by: Twitch, Slack, Stripe, Figma, Discord</div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'premiumGold') {
+      // Gold/Amber = Premium, Success, Achievement
+      var goldAccent = '#f59e0b';
+      var blobs = createBlobs([
+        {x: 60, y: 20, size: 400, color: goldAccent, opacity: 0.2, blur: 120},
+        {x: 10, y: 70, size: 250, color: '#fbbf24', opacity: 0.15, blur: 80}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}.shm{background:linear-gradient(90deg,'+goldAccent+' 0%,#fde68a 50%,'+goldAccent+' 100%);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        blobs + noise +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        '<div class="fi" style="font-family:Inter;font-size:10px;font-weight:700;color:'+goldAccent+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px">COLOR PSYCHOLOGY: PREMIUM</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:60px;font-weight:800;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0">Gold signals <span class="shm">success</span><br>and achievement</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:18px;color:'+c.fgBody+';max-width:50%;line-height:1.6">Associated with luxury, achievement, and high value. Use sparingly for key metrics and premium positioning.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:48px"><div style="font-family:JetBrains Mono;font-size:72px;font-weight:800;color:'+goldAccent+';text-shadow:0 0 40px rgba(245,158,11,0.4)">$50M</div><div style="font-family:Inter;font-size:14px;color:'+c.fgMuted+';margin-top:8px;letter-spacing:0.05em">VALUATION</div></div>' +
+        '<div class="fi" style="animation-delay:0.4s;margin-top:48px;font-family:Inter;font-size:12px;color:'+c.fgMuted+'">Used by: Amazon, McDonald\'s, Snapchat, CAT, Lamborghini</div>' +
+        '</div></div>';
+    }
+    
+    return '';
+  }
+},
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5. SLIDE COMPOSITIONS — Complete Premium Layouts
+   Combining all elements into investor-ready slides
+   ═══════════════════════════════════════════════════════════════════════════ */
+compositions: {
+  name: 'Slide Compositions',
+  tier: 'Slides',
+  vars: ['titleSlide', 'tractionSlide', 'problemSlide', 'askSlide'],
+  cur: 'titleSlide',
+  render: function() {
+    var v = this.cur, c = col(), ac = a();
+    var noise = CONFIG.grain ? createNoiseSVG() : '';
+    
+    if (v === 'titleSlide') {
+      // Premium title slide - Company introduction
+      var blobs = createBlobs([
+        {x: -10, y: 30, size: 500, color: ac, opacity: 0.3, blur: 150},
+        {x: 80, y: 60, size: 350, color: '#8b5cf6', opacity: 0.2, blur: 120}
+      ]);
+      var shapes = createDecorativeShapes('corners');
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 1s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}@keyframes logo-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}.lp{animation:logo-pulse 4s ease-in-out infinite}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">' +
+        blobs + shapes + noise +
+        '<div class="fi lp" style="width:80px;height:80px;background:linear-gradient(135deg,'+ac+' 0%,#8b5cf6 100%);border-radius:20px;display:flex;justify-content:center;align-items:center;box-shadow:0 0 60px rgba(99,102,241,0.3)">' +
+        '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>' +
+        '<div class="fi" style="animation-delay:0.15s;margin-top:40px;font-family:Plus Jakarta Sans;font-size:80px;font-weight:800;color:'+c.fg+';letter-spacing:-0.03em;line-height:0.9">Vertex<span style="color:'+ac+'">AI</span></div>' +
+        '<div class="fi" style="animation-delay:0.25s;margin-top:24px;font-family:Inter;font-size:22px;font-weight:400;color:'+c.fgBody+';max-width:500px">The AI infrastructure that scales<br>from startup to enterprise</div>' +
+        '<div class="fi" style="animation-delay:0.4s;margin-top:48px;padding:12px 24px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:8px;font-family:Inter;font-size:13px;color:'+c.fgMuted+'">YC S24 · $8.2M ARR · 340% YoY Growth</div>' +
+        '</div>';
+    }
+    
+    if (v === 'tractionSlide') {
+      // Traction slide with hero metric and supporting data
+      var blobs = createBlobs([
+        {x: 30, y: 20, size: 500, color: '#22c55e', opacity: 0.2, blur: 150},
+        {x: 80, y: 70, size: 300, color: ac, opacity: 0.15, blur: 100}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}@keyframes count{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.cnt{animation:count 0.6s cubic-bezier(0.16,1,0.3,1) forwards}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';padding:64px 80px">' +
+        blobs + noise +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:#22c55e;letter-spacing:0.12em;text-transform:uppercase">TRACTION</div>' +
+        '<div style="display:flex;gap:80px;margin-top:40px">' +
+        '<div style="flex:1">' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:JetBrains Mono;font-size:120px;font-weight:800;color:'+c.fg+';letter-spacing:-0.04em;line-height:0.85"><span style="color:#22c55e">$</span>8.2<span style="font-size:60px;color:'+c.fgSub+'">M</span></div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:16px;font-family:Inter;font-size:16px;color:'+c.fgMuted+';letter-spacing:0.05em">ANNUAL RECURRING REVENUE</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:24px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:8px">' +
+        '<svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 4L17 13H3L10 4Z" fill="#22c55e"/></svg>' +
+        '<span style="font-family:JetBrains Mono;font-size:18px;font-weight:700;color:#22c55e">+340%</span>' +
+        '<span style="font-family:Inter;font-size:13px;color:'+c.fgMuted+'">YoY</span></div></div>' +
+        '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px">' +
+        '<div class="fi cnt" style="animation-delay:0.35s"><div style="font-family:JetBrains Mono;font-size:48px;font-weight:700;color:'+c.fg+'">142</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:6px">Enterprise Customers</div></div>' +
+        '<div class="fi cnt" style="animation-delay:0.45s"><div style="font-family:JetBrains Mono;font-size:48px;font-weight:700;color:'+c.fg+'">$58K</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:6px">Average Contract Value</div></div>' +
+        '<div class="fi cnt" style="animation-delay:0.55s"><div style="font-family:JetBrains Mono;font-size:48px;font-weight:700;color:'+c.fg+'">142%</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:6px">Net Revenue Retention</div></div>' +
+        '</div></div></div>';
+    }
+    
+    if (v === 'problemSlide') {
+      // Problem slide - Creating tension
+      var blobs = createBlobs([
+        {x: -5, y: 30, size: 400, color: '#ef4444', opacity: 0.15, blur: 120},
+        {x: 70, y: 70, size: 250, color: '#f97316', opacity: 0.1, blur: 80}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';padding:80px 100px">' +
+        blobs + noise +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:#ef4444;letter-spacing:0.12em;text-transform:uppercase">THE PROBLEM</div>' +
+        '<div class="fi" style="animation-delay:0.1s;margin-top:32px;font-family:Plus Jakarta Sans;font-size:52px;font-weight:800;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.05;max-width:70%">Enterprises waste <span style="color:#ef4444">$3.2 trillion</span> annually on failed AI projects</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:32px;font-family:Inter;font-size:20px;color:'+c.fgBody+';line-height:1.6;max-width:55%">87% of AI models never make it to production. The infrastructure gap between prototyping and deployment is killing innovation.</div>' +
+        '<div class="fi" style="animation-delay:0.3s;margin-top:56px;display:flex;gap:48px">' +
+        '<div style="padding:24px 32px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:12px"><div style="font-family:JetBrains Mono;font-size:36px;font-weight:700;color:#ef4444">87%</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">Models fail to deploy</div></div>' +
+        '<div style="padding:24px 32px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:12px"><div style="font-family:JetBrains Mono;font-size:36px;font-weight:700;color:#f97316">9 mo</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">Average time to production</div></div>' +
+        '<div style="padding:24px 32px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:12px"><div style="font-family:JetBrains Mono;font-size:36px;font-weight:700;color:#fbbf24">$2.3M</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">Avg wasted per project</div></div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'askSlide') {
+      // The Ask - Investment request
+      var blobs = createBlobs([
+        {x: 35, y: 25, size: 600, color: ac, opacity: 0.3, blur: 180}
+      ]);
+      var shapes = createDecorativeShapes('corners');
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-scale 1s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}@keyframes glow-ask{0%,100%{text-shadow:0 0 80px rgba(99,102,241,0.4)}50%{text-shadow:0 0 150px rgba(99,102,241,0.6)}}.ga{animation:glow-ask 4s ease-in-out infinite}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">' +
+        blobs + shapes + noise +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase">THE ASK</div>' +
+        '<div class="fi ga" style="animation-delay:0.15s;margin-top:32px;font-family:JetBrains Mono;font-size:180px;font-weight:800;color:'+c.fg+';letter-spacing:-0.04em;line-height:0.85"><span style="color:'+ac+'">$</span>15M</div>' +
+        '<div class="fi" style="animation-delay:0.25s;margin-top:20px;font-family:Inter;font-size:20px;color:'+c.fgSub+';font-weight:500">Series A</div>' +
+        '<div class="fi" style="animation-delay:0.4s;margin-top:56px;display:flex;gap:24px;font-family:Inter;font-size:14px;color:'+c.fgMuted+'">' +
+        '<span>40% Engineering</span><span style="color:'+c.fgDim+'">|</span>' +
+        '<span>35% Go-to-Market</span><span style="color:'+c.fgDim+'">|</span>' +
+        '<span>25% Operations</span></div>' +
+        '</div>';
+    }
+    
+    return '';
+  }
+},
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   6. MICRO-INTERACTIONS — Subtle Animations that Signal Quality
+   Research: Micro-interactions boost task success by 20%
+   ═══════════════════════════════════════════════════════════════════════════ */
+microInteractions: {
+  name: 'Micro-Interactions',
+  tier: 'Animation',
+  vars: ['countUp', 'revealSequence', 'pulseGlow', 'typewriter'],
+  cur: 'countUp',
+  render: function() {
+    var v = this.cur, c = col(), ac = a();
+    var noise = CONFIG.grain ? createNoiseSVG() : '';
+    
+    if (v === 'countUp') {
+      // Animated counting numbers
+      var blobs = createBlobs([
+        {x: 40, y: 30, size: 400, color: '#22c55e', opacity: 0.25, blur: 130}
+      ]);
+      var id = 'cnt_' + Date.now();
+      var script = CONFIG.anim ? '<script>(function(){' +
+        'var els=[{id:"'+id+'_1",target:8200000,prefix:"$",suffix:""},{id:"'+id+'_2",target:340,prefix:"+",suffix:"%"},{id:"'+id+'_3",target:142,prefix:"",suffix:""}];' +
+        'els.forEach(function(e,i){var el=document.getElementById(e.id);if(!el)return;' +
+        'var dur=2000+i*300,start=performance.now();' +
+        'function tick(now){var p=Math.min((now-start)/dur,1);var eased=1-Math.pow(1-p,4);' +
+        'var val=Math.floor(eased*e.target);el.textContent=e.prefix+(e.target>=10000?val.toLocaleString():val)+e.suffix;' +
+        'if(p<1)requestAnimationFrame(tick);}' +
+        'setTimeout(function(){requestAnimationFrame(tick);},i*200);});})();<\/script>' : '';
+      
+      return '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px">' +
+        blobs + noise +
+        '<div style="font-family:Inter;font-size:11px;font-weight:600;color:#22c55e;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:48px">ANIMATED COUNT-UP</div>' +
+        '<div style="display:flex;gap:80px">' +
+        '<div><div id="'+id+'_1" style="font-family:JetBrains Mono;font-size:72px;font-weight:800;color:'+c.fg+'">'+(CONFIG.anim?'$0':'$8,200,000')+'</div><div style="font-family:Inter;font-size:14px;color:'+c.fgMuted+';margin-top:12px">Annual Revenue</div></div>' +
+        '<div><div id="'+id+'_2" style="font-family:JetBrains Mono;font-size:72px;font-weight:800;color:#22c55e">'+(CONFIG.anim?'+0%':'+340%')+'</div><div style="font-family:Inter;font-size:14px;color:'+c.fgMuted+';margin-top:12px">YoY Growth</div></div>' +
+        '<div><div id="'+id+'_3" style="font-family:JetBrains Mono;font-size:72px;font-weight:800;color:'+c.fg+'">'+(CONFIG.anim?'0':'142')+'</div><div style="font-family:Inter;font-size:14px;color:'+c.fgMuted+';margin-top:12px">Customers</div></div>' +
+        '</div>' +
+        '<div style="margin-top:48px;font-family:Inter;font-size:13px;color:'+c.fgDim+'">Numbers animate on slide entry, creating engagement and memorability</div>' +
+        '</div>' + script;
+    }
+    
+    if (v === 'revealSequence') {
+      // Staggered reveal animations
+      var blobs = createBlobs([
+        {x: -10, y: 20, size: 350, color: ac, opacity: 0.25, blur: 100}
+      ]);
+      var anim = CONFIG.anim ? '<style>@keyframes stagger{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}.stg{animation:stagger 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';padding:80px 100px">' +
+        blobs + noise +
+        '<div class="stg" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase">STAGGERED REVEAL</div>' +
+        '<div class="stg" style="animation-delay:0.1s;margin-top:32px;font-family:Plus Jakarta Sans;font-size:56px;font-weight:800;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0;max-width:60%">Each element enters<br>with purpose</div>' +
+        '<div class="stg" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:18px;color:'+c.fgBody+';max-width:45%;line-height:1.6">Staggered animations guide attention and create a natural reading flow.</div>' +
+        '<div style="margin-top:48px;display:flex;gap:24px">' +
+        '<div class="stg" style="animation-delay:0.35s;padding:24px 32px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:12px"><div style="font-family:JetBrains Mono;font-size:36px;font-weight:700;color:'+c.fg+'">01</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">First point</div></div>' +
+        '<div class="stg" style="animation-delay:0.45s;padding:24px 32px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:12px"><div style="font-family:JetBrains Mono;font-size:36px;font-weight:700;color:'+c.fg+'">02</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">Second point</div></div>' +
+        '<div class="stg" style="animation-delay:0.55s;padding:24px 32px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:12px"><div style="font-family:JetBrains Mono;font-size:36px;font-weight:700;color:'+c.fg+'">03</div><div style="font-family:Inter;font-size:13px;color:'+c.fgMuted+';margin-top:8px">Third point</div></div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'pulseGlow') {
+      // Pulsing glow effects
+      var blobs = createBlobs([
+        {x: 35, y: 30, size: 500, color: ac, opacity: 0.3, blur: 150}
+      ]);
+      var anim = CONFIG.anim ? '<style>@keyframes pg{0%,100%{box-shadow:0 0 40px '+ac+'40,0 0 80px '+ac+'20}50%{box-shadow:0 0 80px '+ac+'60,0 0 120px '+ac+'30}}@keyframes tg{0%,100%{text-shadow:0 0 40px '+ac+'40}50%{text-shadow:0 0 80px '+ac+'60}}.pg{animation:pg 3s ease-in-out infinite}.tg{animation:tg 3s ease-in-out infinite}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">' +
+        blobs + noise +
+        '<div style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:48px">PULSE & GLOW</div>' +
+        '<div class="pg" style="padding:60px 80px;background:'+c.surface+';border:1px solid '+c.border+';border-radius:24px">' +
+        '<div class="tg" style="font-family:JetBrains Mono;font-size:100px;font-weight:800;color:'+c.fg+';letter-spacing:-0.03em"><span style="color:'+ac+'">$</span>8.2M</div>' +
+        '<div style="font-family:Inter;font-size:16px;color:'+c.fgMuted+';margin-top:16px;letter-spacing:0.08em;text-transform:uppercase">Annual Recurring Revenue</div></div>' +
+        '<div style="margin-top:40px;font-family:Inter;font-size:13px;color:'+c.fgDim+'">Subtle pulsing draws attention to key metrics without being distracting</div>' +
+        '</div>';
+    }
+    
+    if (v === 'typewriter') {
+      // Typewriter text effect
+      var blobs = createBlobs([
+        {x: 50, y: 40, size: 400, color: '#22c55e', opacity: 0.2, blur: 120}
+      ]);
+      var id = 'tw_' + Date.now();
+      var text = 'We help enterprises deploy AI models 10x faster.';
+      var script = CONFIG.anim ? '<script>(function(){var el=document.getElementById("'+id+'");if(!el)return;var txt="'+text+'";var i=0;' +
+        'function type(){if(i<txt.length){el.textContent+=txt.charAt(i);i++;setTimeout(type,40);}else{el.style.borderRight="none";}}' +
+        'setTimeout(type,500);})();<\/script>' : '';
+      
+      return '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;flex-direction:column;justify-content:center;padding:80px 100px">' +
+        blobs + noise +
+        '<div style="font-family:Inter;font-size:11px;font-weight:600;color:#22c55e;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:32px">TYPEWRITER EFFECT</div>' +
+        '<div id="'+id+'" style="font-family:Plus Jakarta Sans;font-size:48px;font-weight:700;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.2;max-width:70%;border-right:'+(CONFIG.anim?'3px solid '+ac:'none')+'">'+(CONFIG.anim?'':text)+'</div>' +
+        '<div style="margin-top:48px;font-family:Inter;font-size:13px;color:'+c.fgDim+'">Typewriter animation creates focus and anticipation for key messages</div>' +
+        '</div>' + script;
+    }
+    
+    return '';
+  }
+},
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   7. BACKGROUND BLENDS — Typography + Background Harmony
+   Ensuring text remains readable over decorative backgrounds
+   ═══════════════════════════════════════════════════════════════════════════ */
+backgroundBlends: {
+  name: 'Background Blends',
+  tier: 'Visual',
+  vars: ['softOverlay', 'gradientFade', 'frostedCard', 'vignette'],
+  cur: 'softOverlay',
+  render: function() {
+    var v = this.cur, c = col(), ac = a();
+    var noise = CONFIG.grain ? createNoiseSVG() : '';
+    
+    if (v === 'softOverlay') {
+      // Strong background with soft text overlay area
+      var blobs = createBlobs([
+        {x: 60, y: 30, size: 500, color: '#ec4899', opacity: 0.4, blur: 130},
+        {x: 20, y: 60, size: 400, color: ac, opacity: 0.35, blur: 120},
+        {x: 80, y: 70, size: 300, color: '#06b6d4', opacity: 0.25, blur: 100}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        blobs + noise +
+        '<div style="position:absolute;left:60px;top:50%;transform:translateY(-50%);width:55%;padding:48px;background:linear-gradient(135deg,'+c.bg+'f5 0%,'+c.bg+'e0 100%);border-radius:24px;backdrop-filter:blur(20px);border:1px solid '+c.border+'">' +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px">SOFT OVERLAY</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:48px;font-weight:800;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.05">Text container with<br>frosted backdrop</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:24px;font-family:Inter;font-size:17px;color:'+c.fgBody+';line-height:1.6">A semi-transparent container with backdrop blur ensures text remains readable while the vibrant background shows through.</div>' +
+        '</div></div>';
+    }
+    
+    if (v === 'gradientFade') {
+      // Gradient fade from solid to transparent
+      var blobs = createBlobs([
+        {x: 80, y: 20, size: 500, color: ac, opacity: 0.5, blur: 150},
+        {x: 70, y: 70, size: 350, color: '#8b5cf6', opacity: 0.35, blur: 120}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        blobs + noise +
+        '<div style="position:absolute;inset:0;background:linear-gradient(90deg,'+c.bg+' 0%,'+c.bg+' 40%,transparent 70%)">' +
+        '<div style="position:absolute;left:80px;top:50%;transform:translateY(-50%);max-width:45%">' +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px">GRADIENT FADE</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:52px;font-weight:800;color:'+c.fg+';letter-spacing:-0.02em;line-height:1.05">Horizontal fade<br>reveals background</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:24px;font-family:Inter;font-size:17px;color:'+c.fgBody+';line-height:1.6">Linear gradient from solid to transparent creates a natural transition from text to decorative background elements.</div>' +
+        '</div></div></div>';
+    }
+    
+    if (v === 'frostedCard') {
+      // Centered frosted glass card
+      var blobs = createBlobs([
+        {x: 30, y: 20, size: 450, color: '#22c55e', opacity: 0.3, blur: 130},
+        {x: 70, y: 70, size: 350, color: ac, opacity: 0.25, blur: 110}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-scale 0.9s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+';display:flex;justify-content:center;align-items:center">' +
+        blobs + noise +
+        '<div class="fi" style="padding:56px 72px;background:'+c.bg+'cc;border-radius:28px;backdrop-filter:blur(30px);border:1px solid '+c.border+';text-align:center;box-shadow:0 25px 80px rgba(0,0,0,0.3)">' +
+        '<div style="font-family:Inter;font-size:11px;font-weight:600;color:#22c55e;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:24px">FROSTED CARD</div>' +
+        '<div style="font-family:JetBrains Mono;font-size:96px;font-weight:800;color:'+c.fg+';letter-spacing:-0.03em"><span style="color:#22c55e">$</span>8.2M</div>' +
+        '<div style="margin-top:16px;font-family:Inter;font-size:15px;color:'+c.fgMuted+';letter-spacing:0.06em;text-transform:uppercase">Annual Recurring Revenue</div>' +
+        '<div style="margin-top:28px;display:flex;gap:16px;justify-content:center">' +
+        '<div style="padding:8px 16px;background:rgba(34,197,94,0.15);border-radius:8px;font-family:JetBrains Mono;font-size:15px;font-weight:600;color:#22c55e">+340% YoY</div>' +
+        '<div style="padding:8px 16px;background:'+c.surface+';border-radius:8px;font-family:Inter;font-size:14px;color:'+c.fgBody+'">142 Customers</div>' +
+        '</div></div></div>';
+    }
+    
+    if (v === 'vignette') {
+      // Edge vignette darkening
+      var blobs = createBlobs([
+        {x: 50, y: 50, size: 600, color: ac, opacity: 0.3, blur: 180}
+      ]);
+      var anim = CONFIG.anim ? '<style>.fi{animation:reveal-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;opacity:0}</style>' : '';
+      
+      return anim + '<div style="position:absolute;inset:0;background:'+c.bg+'">' +
+        blobs + noise +
+        '<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,'+c.bg+' 80%)">' +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px">' +
+        '<div class="fi" style="font-family:Inter;font-size:11px;font-weight:600;color:'+ac+';letter-spacing:0.15em;text-transform:uppercase;margin-bottom:24px">VIGNETTE EFFECT</div>' +
+        '<div class="fi" style="animation-delay:0.1s;font-family:Plus Jakarta Sans;font-size:64px;font-weight:800;color:'+c.fg+';letter-spacing:-0.025em;line-height:1.0">Edges fade to solid,<br>center stays vibrant</div>' +
+        '<div class="fi" style="animation-delay:0.2s;margin-top:28px;font-family:Inter;font-size:18px;color:'+c.fgBody+';max-width:500px;line-height:1.6">Radial gradient creates a natural vignette that darkens edges while keeping the center content area clear.</div>' +
+        '</div></div></div>';
+    }
+    
+    return '';
+  }
+}
+
+}; // END SECTIONS
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAVIGATION BUILDER
+   ═══════════════════════════════════════════════════════════════════════════ */
+var curSection = 'fontPairings';
+
+function buildNav() {
+  var navEl = document.getElementById('nav');
+  var html = '';
+  var curTier = '';
+  var sectionKeys = Object.keys(SECTIONS);
+  
+  sectionKeys.forEach(function(key) {
+    var sec = SECTIONS[key];
+    if (sec.tier !== curTier) {
+      curTier = sec.tier;
+      html += '<div class="tier">' + curTier + '<span class="vcnt">' + sectionKeys.filter(function(k){return SECTIONS[k].tier===curTier;}).reduce(function(a,k){return a+SECTIONS[k].vars.length;},0) + ' vars</span></div>';
+    }
+    var isActive = key === curSection;
+    html += '<button class="nbtn' + (isActive ? ' act' : '') + '" onclick="selectSection(\'' + key + '\')">' + sec.name + '</button>';
+  });
+  
+  navEl.innerHTML = html;
+  buildVariations();
+}
+
+function buildVariations() {
+  // Build variation tabs based on current section
+  // (Could add sub-navigation here if needed)
+}
+
+function selectSection(key) {
+  curSection = key;
+  var sec = SECTIONS[key];
+  sec.cur = sec.vars[0]; // Reset to first variation
+  buildNav();
+  render();
+}
+
+function selectVariation(v) {
+  var sec = SECTIONS[curSection];
+  sec.cur = v;
+  render();
+}
+
+function render() {
+  var sec = SECTIONS[curSection];
+  var frame = document.getElementById('frame');
+  var infoL = document.getElementById('infoL');
+  var infoR = document.getElementById('infoR');
+  
+  frame.style.background = col().bg;
+  frame.innerHTML = sec.render();
+  
+  infoL.textContent = sec.name + ' → ' + sec.cur;
+  infoR.textContent = sec.vars.length + ' variations';
+  
+  // Build variation buttons
+  var btns = sec.vars.map(function(v) {
+    return '<button class="tbtn'+(v===sec.cur?' act':'')+'" onclick="selectVariation(\''+v+'\')">'+v+'</button>';
+  }).join(' ');
+  
+  // Add to controls area
+  var existingVarBtns = document.getElementById('varBtns');
+  if (!existingVarBtns) {
+    var ctrls = document.querySelector('.ctrls');
+    var varDiv = document.createElement('div');
+    varDiv.id = 'varBtns';
+    varDiv.className = 'cgrp';
+    varDiv.innerHTML = '<label>Variation:</label>' + btns;
+    ctrls.appendChild(varDiv);
+  } else {
+    existingVarBtns.innerHTML = '<label>Variation:</label>' + btns;
+  }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  buildNav();
+  render();
+});
+</script>
+</body>
+</html>

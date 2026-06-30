@@ -1,0 +1,54 @@
+env
+.env
+.env.local
+.env.docker
+
+# pyenv
+.python-version
+
+# pycache
+**/__pycache__/
+
+# ruff cache
+.ruff_cache
+
+# Celery related
+celerybeat-schedule.bak
+celerybeat-schedule.dat
+celerybeat-schedule.dir
+celerybeat-schedule*
+
+# Redis database
+dump.rdb
+
+# Log
+server.log
+
+# firebase_sdk
+firebase-adminsdk.json
+
+# Test Artifacts
+test_*.png
+verify_*.py
+*.png
+
+# Test Artifacts
+test_*.png
+verify_*.py
+*.png
+
+# Ignore everything inside uploads
+app/api/uploads/*
+uploads/*
+
+# But keep the .gitkeep file
+!app/api/uploads/.gitkeep
+
+# Ignore .json files
+barise-4bb84-firebase-adminsdk-fbsvc-466b3b4d03.json
+
+# Ignore TODO.md
+TODO.md
+
+# Ignore venv
+venv/

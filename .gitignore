@@ -1,0 +1,59 @@
+# ── Dependencies ──────────────────────────────────────────────
+node_modules/
+**/node_modules/
+
+# ── Python ────────────────────────────────────────────────────
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Build / output ────────────────────────────────────────────
+dist/
+**/dist/
+build/
+**/build/
+.tanstack/
+
+# ── Secrets / env (keep examples) ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Generated QA / e2e artifacts (not source) ─────────────────
+qa_outputs/
+_e2e_browser_out/
+_e2e_premium_out/
+*.log
+
+# ── Local scratch / disabled repos ────────────────────────────
+.git.disabled/
+**/.git.disabled/
+_gitchk.py
+_batch_gen.py
+
+# ── OS / editor ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+
+# ── Next.js build output ──────────────────────────────────────
+.next/
+**/.next/
+out/
+**/.turbo/
+_staged.txt
+_giblog.txt
+_commitmsg.txt 
+_secretscan.py
+_redact.py
+_scanout.txt
+_commitlog.txt
+_pushlog.txt

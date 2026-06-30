@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraScope - Series A</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'Inter',sans-serif;background:#08090e}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#dk{position:relative;width:100vw;height:100vh;overflow:hidden;z-index:1;perspective:1000px}
+.s{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(.97);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.s.on{opacity:1;pointer-events:all;transform:none}
+.s.out{opacity:0;transform:translateX(-4%) scale(.98);transition:all .4s ease-in}
+.si{position:absolute;inset:0;display:flex}
+.overlay{position:absolute;inset:0;background:#08090e;pointer-events:none}
+.content{position:relative;z-index:1;width:100%;height:100%;padding:clamp(32px,4vw,56px);overflow:hidden}
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#0ea5e9,#a855f7);z-index:999;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:999;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s}
+.nav:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6)}
+#pv{left:12px}#nx{right:12px}
+#dt{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:999}
+.dd{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.08);cursor:pointer;border:none;transition:all .3s}
+.dd.on{background:#0ea5e9;width:16px;border-radius:3px}
+.mono{font-family:'JetBrains Mono',monospace}
+.accent{color:#0ea5e9}
+.muted{color:rgba(255,255,255,.3)}
+.sub{color:rgba(255,255,255,.45)}
+</style>
+</head><body>
+<canvas id="bg"></canvas>
+<div id="progress"></div>
+<div id="dk">
+<section class="s"><div class="si"><div class="overlay" style="opacity:.55"></div>
+<div class="content" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:100%">
+  <div class="muted mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:28px;">The Operating System for</div>
+  <h1 class="accent" style="font-size:clamp(42px,7vw,88px); font-weight:800; line-height:.92; letter-spacing:-.04em; color:#0ea5e9; margin-bottom:12px;">TerraScope</h1>
+  <p class="sub" style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; max-width:800px;">corporate decarbonization.</p>
+</div>
+</div></section>
+<section class="s"><div class="si"><div class="overlay" style="opacity:.78"></div>
+<div class="content" style="display:grid; grid-template-columns:42fr 58fr; gap:28px; height:100%; align-items:center;">
+  <div>
+    <div class="muted mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;">The Problem</div>
+    <h2 style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:12px;">Carbon accounting is manual, slow, and wrong.</h2>
+    <p class="sub" style="font-size:clamp(18px,2vw,24px); font-weight:600; line-height:1.2; margin-bottom:28px;">Spreadsheets and consultants delay action for months.</p>
+    <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4); margin-bottom:28px;">Manual data collection across hundreds of suppliers takes weeks. Inconsistent methodologies and opaque black-box models create audit risk. The result: companies can't act on their own emissions data.</p>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="muted mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Pain Point #1</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Weeks to a baseline: Manual supplier outreach stalls every emissions project.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="muted mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Pain Point #2</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Black-box methodologies: Inconsistent models fail audit scrutiny and create risk.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="muted mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Pain Point #3</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">No path to action: Static annual reports don't drive quarterly reductions.</p>
+    </div>
+  </div>
+</div>
+</div></section>
+<section class="s"><div class="si"><div class="overlay" style="opacity:.78"></div>
+<div class="content" style="display:grid; grid-template-columns:42fr 58fr; gap:28px; height:100%; align-items:center;">
+  <div>
+    <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;">The Solution</div>
+    <h2 style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:12px;">Automated carbon intelligence.</h2>
+    <p class="sub" style="font-size:clamp(18px,2vw,24px); font-weight:600; line-height:1.2; margin-bottom:28px;">We replace manual baselines with live data and AI.</p>
+    <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4); margin-bottom:28px;">The platform ingests supplier invoices, utility feeds, and travel logs to model emissions in hours, not weeks, with audit-grade traceability.</p>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <div class="card" style="background:rgba(14,165,233,.06); border:1px solid rgba(14,165,233,.12); border-radius:12px; padding:22px; position:relative;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Automated Ingestion</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Supplier data ingestion: Automated API connections eliminate manual outreach.</p>
+      <svg viewBox="0 0 80 80" style="position:absolute;bottom:8px;right:8px;width:48px;opacity:.3"><path fill="#0ea5e9" d="M40 10 L70 40 L40 70 L10 40 Z" stroke="#0ea5e9" stroke-width="2" fill-opacity="0.1"/><circle cx="40" cy="40" r="15" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5,5"/></svg>
+    </div>
+    <div class="card" style="background:rgba(14,165,233,.06); border:1px solid rgba(14,165,233,.12); border-radius:12px; padding:22px; position:relative;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Audit Engine</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Audit-ready methodology engine: Applies correct emission factors per region and sector.</p>
+      <svg viewBox="0 0 80 80" style="position:absolute;bottom:8px;right:8px;width:48px;opacity:.3"><rect x="20" y="20" width="40" height="40" rx="5" fill="none" stroke="#0ea5e9" stroke-width="2"/><path d="M30 35 L40 45 L50 35" fill="none" stroke="#0ea5e9" stroke-width="2"/></svg>
+    </div>
+    <div class="card" style="background:rgba(14,165,233,.06); border:1px solid rgba(14,165,233,.12); border-radius:12px; padding:22px; position:relative;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Actionable Roadmap</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Actionable reduction roadmap: Prioritizes projects by cost-per-tonne abated.</p>
+      <svg viewBox="0 0 80 80" style="position:absolute;bottom:8px;right:8px;width:48px;opacity:.3"><path d="M15 60 L40 20 L65 60" fill="none" stroke="#0ea5e9" stroke-width="2"/><line x1="25" y1="45" x2="55" y2="45" stroke="#0ea5e9" stroke-width="2"/></svg>
+    </div>
+  </div>
+</div>
+</div></section>
+<section class="s"><div class="si"><div class="overlay" style="opacity:.78"></div>
+<div class="content" style="display:grid; grid-template-columns:42fr 58fr; gap:28px; height:100%; align-items:center;">
+  <div>
+    <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;">Unique Advantage</div>
+    <h2 style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:12px;">Audit-grade, not guesswork.</h2>
+    <p class="sub" style="font-size:clamp(18px,2vw,24px); font-weight:600; line-height:1.2; margin-bottom:28px;">Our AI models apply correct emission factors per region and sector.</p>
+    <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4); margin-bottom:28px;">Every competitor uses generic estimates. We ingest live supplier invoices and utility feeds, applying jurisdiction-specific models that pass external audit scrutiny on the first try.</p>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <div class="accent mono" style="font-size:28px; font-weight:600;">01</div>
+        <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;">Live Data</div>
+      </div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Live supplier data ingestion: Automated API connections eliminate manual outreach.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <div class="accent mono" style="font-size:28px; font-weight:600;">02</div>
+        <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;">Precision Modeling</div>
+      </div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Jurisdiction-specific modeling: Applies correct emission factors per region and sector.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <div class="accent mono" style="font-size:28px; font-weight:600;">03</div>
+        <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;">Audit Ready</div>
+      </div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">External audit-ready: Models pass Big 4 scrutiny on first attempt.</p>
+    </div>
+  </div>
+</div>
+</div></section>
+<section class="s"><div class="si"><div class="overlay" style="opacity:.78"></div>
+<div class="content" style="display:grid; grid-template-columns:42fr 58fr; gap:28px; height:100%; align-items:center;">
+  <div>
+    <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;">Implementation</div>
+    <h2 style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:12px;">Deploy in 3 steps.</h2>
+    <p class="sub" style="font-size:clamp(18px,2vw,24px); font-weight:600; line-height:1.2; margin-bottom:28px;">Audit-grade accuracy is worthless if setup takes months.</p>
+    <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4); margin-bottom:28px;">Connect data sources, watch AI model your baseline, then execute the prioritized reduction plan — no consultants required.</p>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:28px;">
+    <div style="display:flex; align-items:flex-start; gap:20px;">
+      <div class="accent mono" style="font-size:42px; font-weight:800; line-height:1; flex-shrink:0;">1</div>
+      <div>
+        <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Connect</div>
+        <p style="font-size:13px; line-height:1.6; color:#fff;">Connect data sources: Automated API integrations for suppliers, utilities, travel.</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:flex-start; gap:20px;">
+      <div class="accent mono" style="font-size:42px; font-weight:800; line-height:1; flex-shrink:0;">2</div>
+      <div>
+        <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Model</div>
+        <p style="font-size:13px; line-height:1.6; color:#fff;">AI models your baseline: Generates audit-ready Scope 1-3 footprint in hours.</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:flex-start; gap:20px;">
+      <div class="accent mono" style="font-size:42px; font-weight:800; line-height:1; flex-shrink:0;">3</div>
+      <div>
+        <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Execute</div>
+        <p style="font-size:13px; line-height:1.6; color:#fff;">Execute prioritized plan: Projects ranked by cost-per-tonne and feasibility.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div></section>
+<section class="s"><div class="si"><div class="overlay" style="opacity:.78"></div>
+<div class="content" style="display:grid; grid-template-columns:42fr 58fr; gap:28px; height:100%; align-items:center;">
+  <div>
+    <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;">Market Opportunity</div>
+    <h2 style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:12px;">Data Required</h2>
+    <p class="sub" style="font-size:clamp(18px,2vw,24px); font-weight:600; line-height:1.2; margin-bottom:28px;">Provide 4 missing data point(s).</p>
+    <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4);">This slide needs specific evidence before it can be completed accurately.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="muted mono" style="font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">Total Addressable Market</div>
+      <div class="mono" style="font-size:28px; font-weight:600; color:#f59e0b; margin-bottom:4px;">—</div>
+      <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4);">Awaiting input</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="muted mono" style="font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">Serviceable Addressable</div>
+      <div class="mono" style="font-size:28px; font-weight:600; color:#f59e0b; margin-bottom:4px;">—</div>
+      <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4);">Awaiting input</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="muted mono" style="font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">Market Growth Rate (Cagr)</div>
+      <div class="mono" style="font-size:28px; font-weight:600; color:#f59e0b; margin-bottom:4px;">—</div>
+      <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4);">Awaiting input</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="muted mono" style="font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">Quantified Regulatory Tailwind</div>
+      <div class="mono" style="font-size:28px; font-weight:600; color:#f59e0b; margin-bottom:4px;">—</div>
+      <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4);">Awaiting input</p>
+    </div>
+  </div>
+</div>
+</div></section>
+<section class="s"><div class="si"><div class="overlay" style="opacity:.78"></div>
+<div class="content" style="display:grid; grid-template-columns:42fr 58fr; gap:28px; height:100%; align-items:center;">
+  <div>
+    <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;">Business Model</div>
+    <h2 style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:12px;">SaaS pricing at consulting margins.</h2>
+    <p class="sub" style="font-size:clamp(18px,2vw,24px); font-weight:600; line-height:1.2; margin-bottom:28px;">We sell to the CFO, not the sustainability officer.</p>
+    <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4);">Our $50K+ annual contracts replace $250K+ consulting engagements, directly reducing compliance costs while delivering audit-grade results faster.</p>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Pricing Structure</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Enterprise SaaS model: Annual subscription priced per $1B of revenue.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Buyer Profile</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Buyer: CFO & Legal: Contracts signed for risk mitigation, not ESG.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Retention Logic</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Revenue logic: High retention from embedded workflows and regulatory lock-in.</p>
+    </div>
+    <div style="display:flex; align-items:baseline; gap:20px; margin-top:12px;">
+      <div>
+        <div class="mono" style="font-size:28px; font-weight:600; color:#0ea5e9;">$50K+</div>
+        <div class="muted mono" style="font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;">Our ARR</div>
+      </div>
+      <div class="muted" style="font-size:24px;">→</div>
+      <div>
+        <div class="mono" style="font-size:28px; font-weight:600; color:#ef4444;">$250K+</div>
+        <div class="muted mono" style="font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;">Consulting Cost</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></section>
+<section class="s"><div class="si"><div class="overlay" style="opacity:.55"></div>
+<div class="content" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:100%">
+  <h2 style="font-size:clamp(24px,3.5vw,40px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:12px;">Let’s build the compliance backbone.</h2>
+  <p class="sub" style="font-size:clamp(18px,2vw,24px); font-weight:600; line-height:1.2; margin-bottom:28px;">We’re ready to discuss terms and diligence.</p>
+  <p style="font-size:13px; line-height:1.6; color:rgba(255,255,255,.4); max-width:600px; margin-bottom:48px;">The market is moving, and we have the SaaS platform to capture it. Our team is prepared for your next call.</p>
+  <div style="display:flex; flex-direction:column; gap:12px; width:100%; max-width:400px;">
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px; text-align:left;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Diligence Requests</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">We have all financials and contracts ready.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px; text-align:left;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Customer Introductions</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">We can arrange calls with CFOs.</p>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.04); border-radius:12px; padding:22px; text-align:left;">
+      <div class="accent mono" style="font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Founder Availability</div>
+      <p style="font-size:13px; line-height:1.6; color:#fff;">Maya Hari is on standby for follow-ups.</p>
+    </div>
+  </div>
+</div>
+</div></section>
+</div>
+<button class="nav" id="pv" onclick="go(cur-1)">&#8592;</button>
+<button class="nav" id="nx" onclick="go(cur+1)">&#8594;</button>
+<div id="dt"></div>
+<script>
+
+const VERT=`attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0,1);}`;
+const NOISE=`precision highp float;uniform float u_time;uniform vec2 u_res;uniform vec3 u_c0,u_c1,u_c2,u_c3;
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec2 mod289v2(vec2 x){return x-floor(x*(1./289.))*289.;}
+vec3 permute(vec3 x){return mod289((x*34.+1.)*x);}
+float snoise(vec2 v){const vec4 C=vec4(.211324865,.366025404,-.577350269,.024390243);vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx);vec2 i1=x0.x>x0.y?vec2(1,0):vec2(0,1);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289v2(i);vec3 p=permute(permute(i.y+vec3(0,i1.y,1.))+i.x+vec3(0,i1.x,1.));vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m=m*m;vec3 x=2.*fract(p*C.www)-1.,h=abs(x)-.5,ox=floor(x+.5),a0=x-ox;m*=1.79284291400159-.85373472095314*(a0*a0+h*h);vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}`;
+const _S={
+nebula:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.06;float n1=snoise(uv*1.2+t*.4)*.5+.5;float n2=snoise(uv*2.5-t*.3+2.)*.5+.5;float n3=snoise(uv*4.+t*.2+5.)*.5+.5;float n4=snoise(uv*.8-t*.15+8.)*.5+.5;float cloud=n1*.4+n2*.3+n3*.15+n4*.15;cloud=smoothstep(.25,.75,cloud);vec3 col=u_c3;col=mix(col,u_c0,smoothstep(.3,.6,cloud)*n4);col=mix(col,u_c1,smoothstep(.4,.7,cloud)*(1.-uv.y*.5));col=mix(col,u_c2,smoothstep(.6,.9,cloud)*.4);col+=u_c2*smoothstep(.82,.95,n3*n2)*.15;col*=.8+.2*(1.-smoothstep(.3,.9,length((uv-.5)*1.4)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.02-.01);gl_FragColor=vec4(col,1.);}`,
+flowing:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.05;float n1=snoise(vec2(uv.x*.8+t*.5,uv.y*2.5+t*.1))*.5+.5;float n2=snoise(vec2(uv.x*1.2-t*.3,uv.y*3.5-t*.08)+3.)*.5+.5;float n3=snoise(vec2(uv.x*.5+t*.2,uv.y*1.8+t*.05)+7.)*.5+.5;float flow=n1*.5+n2*.3+n3*.2;flow=smoothstep(.2,.8,flow);float hBias=smoothstep(0.,1.,uv.x);vec3 col=u_c3;col=mix(col,u_c0,flow*(1.-hBias*.4));col=mix(col,u_c1,flow*hBias*.6);col=mix(col,u_c2,(1.-flow)*smoothstep(.5,.9,n3)*.2);col+=vec3(smoothstep(.45,.55,n1)*smoothstep(.4,.6,n2)*.08);col*=.85+.15*(1.-smoothstep(.4,.95,length((uv-.5)*vec2(1.5,1.2))));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.015-.0075);gl_FragColor=vec4(col,1.);}`,
+prismatic:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.07;float n1=snoise(uv*2.+vec2(t*.4,-t*.2))*.5+.5;float n2=snoise(uv*2.5+vec2(-t*.3,t*.5)+4.)*.5+.5;float n3=snoise(uv*1.8+vec2(t*.2,t*.3)+8.)*.5+.5;float z1=smoothstep(.4,.6,n1);float z2=smoothstep(.42,.62,n2);float z3=smoothstep(.48,.68,n3);vec3 col=u_c3*.8;col=mix(col,u_c0,z1*.5);col=mix(col,u_c1,z2*.4);col=mix(col,u_c2,z3*.35);col+=mix(u_c2,u_c3,.5)*z1*z2*z3*.2;col*=.82+.18*(1.-smoothstep(.3,.9,length((uv-.5)*1.3)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.02-.01);gl_FragColor=vec4(col,1.);}`,
+wash:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.03;float n1=snoise(uv*.6+t*.2)*.5+.5;float n2=snoise(uv*.4-t*.15+3.)*.5+.5;float n3=snoise(uv*.8+t*.1+6.)*.5+.5;n1=pow(n1,1.5);n2=pow(n2,1.3);vec3 col=u_c3;col=mix(col,u_c0,n1*.6);col=mix(col,u_c1,n2*.5);col=mix(col,u_c2,n3*.2);col=mix(col,u_c0,smoothstep(.2,.8,dot(uv,vec2(.6,.4)))*.15);col*=.9+.1*(1.-smoothstep(.5,1.,length((uv-.5)*1.1)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.012-.006);gl_FragColor=vec4(col,1.);}`,
+aurora:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.05;float n1=snoise(vec2(uv.x*3.+t*.4,uv.y*.5+t*.02))*.5+.5;float n2=snoise(vec2(uv.x*2.-t*.3,uv.y*.8-t*.015)+4.)*.5+.5;float n3=snoise(vec2(uv.x*4.+t*.2,uv.y*.3+t*.01)+8.)*.5+.5;float b1=smoothstep(.3,.7,n1)*smoothstep(.2,.6,sin(uv.y*3.14+n2*2.)*.5+.5);float b2=smoothstep(.35,.65,n2)*smoothstep(.3,.7,sin(uv.y*2.+n3)*.5+.5);vec3 col=u_c3;col=mix(col,u_c0,b1*.6);col=mix(col,u_c1,b2*.5);col=mix(col,u_c2,b1*b2*.3);col*=.7+.3*smoothstep(1.,.0,uv.y);col+=vec3(smoothstep(.6,.8,n1)*smoothstep(.55,.75,n2)*.1)*u_c2;col*=.85+.15*(1.-smoothstep(.4,.95,length((uv-.5)*1.3)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.015-.0075);gl_FragColor=vec4(col,1.);}`,
+};
+function _hexGL(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];}
+function _initGL(c){const st=c.dataset.shader||'nebula';const cols=c.dataset.colors.split(',').map(x=>_hexGL(x.trim()));const spd=parseFloat(c.dataset.speed)||.25;const gl=c.getContext('webgl',{alpha:false});if(!gl)return;function _c(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}const prog=gl.createProgram();gl.attachShader(prog,_c(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,_c(gl.FRAGMENT_SHADER,_S[st]||_S.nebula));gl.linkProgram(prog);gl.useProgram(prog);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(prog,'a_pos');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.uniform3fv(gl.getUniformLocation(prog,'u_c0'),cols[0]);gl.uniform3fv(gl.getUniformLocation(prog,'u_c1'),cols[1]);gl.uniform3fv(gl.getUniformLocation(prog,'u_c2'),cols[2]);gl.uniform3fv(gl.getUniformLocation(prog,'u_c3'),cols[3]);const uT=gl.getUniformLocation(prog,'u_time'),uR=gl.getUniformLocation(prog,'u_res');function rs(){const d=Math.min(devicePixelRatio,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height);gl.uniform2f(uR,c.width,c.height);}rs();window.addEventListener('resize',rs);let s=performance.now();(function r(){gl.uniform1f(uT,(performance.now()-s)/1000*spd);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(r);})();}
+document.querySelectorAll('canvas.bg').forEach(_initGL);
+
+let cur=0;const N=8,sl=[...document.querySelectorAll('.s')],dc=document.getElementById('dt'),bar=document.getElementById('progress');
+for(let i=0;i<N;i++){const b=document.createElement('button');b.className='dd';b.onclick=()=>go(i);dc.appendChild(b);}
+const dt=[...dc.querySelectorAll('.dd')];
+function go(n){if(n===cur||n<0||n>=N)return;sl[cur].classList.add('exit');sl[cur].classList.remove('on');dt[cur].classList.remove('on');setTimeout(()=>sl[cur-1>=0?cur-1:0].classList.remove('exit'),600);cur=n;sl[cur].classList.add('on');dt[cur].classList.add('on');bar.style.width=((cur+1)/N*100)+'%';}
+document.addEventListener('keydown',e=>{if(['ArrowRight',' '].includes(e.key)){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
+sl[0].classList.add('on');dt[0].classList.add('on');bar.style.width=(1/N*100)+'%';
+</script>
+</body></html>

@@ -1,0 +1,934 @@
+﻿{
+    "id":  "6a2d9fd24f0a7d7439e5913e",
+    "project_id":  "6a2d9f7f4f0a7d7439e5913b",
+    "index":  2,
+    "intent":  "solution",
+    "layout":  "two-column",
+    "headline":  "One API, Africa\u0027s entire financial stack.",
+    "subheadline":  "Velo automates payments, lending, and cross-border settlement.",
+    "bullets":  [
+                    "Instant payments in 22 currencies: Enables pay-ins and pay-outs across major African and global markets, eliminating multi-provider complexity.",
+                    "Cash-flow based embedded lending: Approves credit using real-time transaction data, not legacy credit scores, unlocking capital for SMEs.",
+                    "Automated invoicing with net-30 financing: Generates invoices and provides immediate working capital against receivables, streamlining cash cycles.",
+                    "Cross-border settlement in under 90 seconds: Executes international transfers faster than traditional correspondent banking, which takes days."
+                ],
+    "body":  "We replace fragmented banking integrations and manual processes with a single, programmable layer for B2B finance.",
+    "stat_blocks":  [
+                        {
+                            "primary_stat":  "22",
+                            "primary_label":  "currencies supported",
+                            "secondary_stat":  "\u003c90 sec",
+                            "secondary_label":  "cross-border settlement"
+                        }
+                    ],
+    "quote":  null,
+    "chart":  null,
+    "table":  null,
+    "timeline":  null,
+    "comparison":  null,
+    "diagram":  null,
+    "image_prompt":  "A stat_block is used to highlight the core technical capabilities (currency support, settlement speed) directly from the user input. No visual is grounded as the input lacks time-series or categorical data for a chart.",
+    "image_url":  "http://127.0.0.1:8003/api/v4/images/6a2d9f7f4f0a7d7439e5913b/slide-2.png",
+    "image_source":  "nvidia-sd3",
+    "image_position":  "background",
+    "image_intent":  "content_illustration",
+    "image_fit":  null,
+    "speaker_notes":  "",
+    "citations":  [
+                      {
+                          "claim":  "Velo is a single API that gives any business in Africa access to: instant pay-ins and pay-outs in 22 currencies, embedded lending based on real-time cash flow data (not credit scores), automated invoicing with net-30 financing, and cross-border settlement in under 90 seconds.",
+                          "source_index":  0,
+                          "url":  "user_input"
+                      }
+                  ],
+    "links":  [
+
+              ],
+    "render_decision":  {
+                            "modality":  "image",
+                            "reason":  "body slide â atmospheric background image",
+                            "code_block":  null,
+                            "renderer":  "phoenix",
+                            "suggested_renderer":  "phoenix"
+                        },
+    "team_members":  [
+
+                     ],
+    "requires_user_input":  false,
+    "user_input_kind":  null,
+    "user_input_reason":  null,
+    "company_icon_url":  null,
+    "company_icon_hidden":  false,
+    "company_icon_position":  null,
+    "company_icon_opacity":  null,
+    "rationale":  "Why is this better than stitching together Stripe, a local lender, and a forex provider?",
+    "purpose":  "series_a",
+    "source_model":  null,
+    "score":  null,
+    "version":  1,
+    "updated_at":  null,
+    "background_color":  null,
+    "background_gradient":  null,
+    "icons":  [
+
+              ],
+    "layout_params":  {
+                          "style_family_id":  "bold_startup",
+                          "style_family":  {
+                                               "id":  "bold_startup",
+                                               "use_case":  "fundraising",
+                                               "palette":  "high_contrast_black_white_accent",
+                                               "density":  "spacious",
+                                               "motion":  "dramatic",
+                                               "colors":  {
+                                                              "background":  "#07090e",
+                                                              "surface":  "#111827",
+                                                              "surface_alt":  "#192033",
+                                                              "primary":  "#ffffff",
+                                                              "accent":  "#38bdf8",
+                                                              "text_primary":  "#f8fafc",
+                                                              "text_secondary":  "#cbd5e1",
+                                                              "border":  "#263244"
+                                                          },
+                                               "default_grid_gap":  24,
+                                               "texture":  "subtle"
+                                           },
+                          "style_family_palette":  {
+                                                       "background":  "#07090e",
+                                                       "surface":  "#111827",
+                                                       "surface_alt":  "#192033",
+                                                       "primary":  "#ffffff",
+                                                       "accent":  "#38bdf8",
+                                                       "text_primary":  "#f8fafc",
+                                                       "text_secondary":  "#cbd5e1",
+                                                       "border":  "#263244"
+                                                   },
+                          "background_style":  "duotone",
+                          "background_layers":  [
+                                                    {
+                                                        "type":  "linear-gradient",
+                                                        "angle":  156,
+                                                        "from":  "#050914",
+                                                        "to":  "#07090e",
+                                                        "opacity":  1.0
+                                                    },
+                                                    {
+                                                        "type":  "radial-gradient",
+                                                        "at":  "78% 18%",
+                                                        "color":  "#ffffff",
+                                                        "opacity":  0.12
+                                                    }
+                                                ],
+                          "grid_gap_px":  24,
+                          "texture":  "subtle",
+                          "layout_ast_schema_version":  2,
+                          "constraint_solver":  "kiwisolver",
+                          "constraint_layout":  {
+                                                    "schema_version":  3,
+                                                    "kind":  "barise.v4.past_constraint_layout",
+                                                    "source":  "presentation_ast",
+                                                    "slide_index":  2,
+                                                    "layout":  "two-column",
+                                                    "layout_family":  "split",
+                                                    "solver":  {
+                                                                   "engine":  "kiwisolver",
+                                                                   "algorithm":  "cassowary",
+                                                                   "coordinate_space":  "normalized_16_9",
+                                                                   "hard_constraints":  [
+                                                                                            "all_frames_inside_safe_area",
+                                                                                            "positive_frame_dimensions",
+                                                                                            "no_semantic_group_overlap",
+                                                                                            "ordered_text_stack"
+                                                                                        ],
+                                                                   "soft_constraints":  [
+                                                                                            "golden_ratio_text_visual_balance",
+                                                                                            "preserve_negative_space",
+                                                                                            "center_visual_mass"
+                                                                                        ],
+                                                                   "golden_ratio":  1.618,
+                                                                   "region_count":  8,
+                                                                   "strategy":  "split_text_visual"
+                                                               },
+                                                    "safe_area":  {
+                                                                      "x":  0.06,
+                                                                      "y":  0.08,
+                                                                      "w":  0.88,
+                                                                      "h":  0.84
+                                                                  },
+                                                    "frames":  {
+                                                                   "headline":  {
+                                                                                    "x":  0.06,
+                                                                                    "y":  0.1,
+                                                                                    "w":  0.5099,
+                                                                                    "h":  0.1986
+                                                                                },
+                                                                   "subheadline":  {
+                                                                                       "x":  0.06,
+                                                                                       "y":  0.3236,
+                                                                                       "w":  0.5099,
+                                                                                       "h":  0.1173
+                                                                                   },
+                                                                   "body":  {
+                                                                                "x":  0.06,
+                                                                                "y":  0.4659,
+                                                                                "w":  0.5099,
+                                                                                "h":  0.3791
+                                                                            },
+                                                                   "content":  {
+                                                                                   "x":  0.06,
+                                                                                   "y":  0.08,
+                                                                                   "w":  0.5099,
+                                                                                   "h":  0.785
+                                                                               },
+                                                                   "text":  {
+                                                                                "x":  0.06,
+                                                                                "y":  0.08,
+                                                                                "w":  0.5099,
+                                                                                "h":  0.785
+                                                                            },
+                                                                   "visual":  {
+                                                                                  "x":  0.6249,
+                                                                                  "y":  0.12,
+                                                                                  "w":  0.3151,
+                                                                                  "h":  0.705
+                                                                              },
+                                                                   "stats":  {
+                                                                                 "x":  0.06,
+                                                                                 "y":  0.5039,
+                                                                                 "w":  0.5099,
+                                                                                 "h":  0.1413
+                                                                             },
+                                                                   "footer":  {
+                                                                                  "x":  0.06,
+                                                                                  "y":  0.87,
+                                                                                  "w":  0.88,
+                                                                                  "h":  0.05
+                                                                              },
+                                                                   "s002.headline":  {
+                                                                                         "x":  0.06,
+                                                                                         "y":  0.1,
+                                                                                         "w":  0.5099,
+                                                                                         "h":  0.1986
+                                                                                     },
+                                                                   "s002.subheadline":  {
+                                                                                            "x":  0.06,
+                                                                                            "y":  0.3236,
+                                                                                            "w":  0.5099,
+                                                                                            "h":  0.1173
+                                                                                        },
+                                                                   "s002.body":  {
+                                                                                     "x":  0.06,
+                                                                                     "y":  0.4659,
+                                                                                     "w":  0.5099,
+                                                                                     "h":  0.1835
+                                                                                 },
+                                                                   "s002.bullets":  {
+                                                                                        "x":  0.06,
+                                                                                        "y":  0.6614,
+                                                                                        "w":  0.5099,
+                                                                                        "h":  0.1835
+                                                                                    },
+                                                                   "s002.sources":  {
+                                                                                        "x":  0.06,
+                                                                                        "y":  0.87,
+                                                                                        "w":  0.88,
+                                                                                        "h":  0.05
+                                                                                    },
+                                                                   "s002.metric-0-0":  {
+                                                                                           "x":  0.06,
+                                                                                           "y":  0.5039,
+                                                                                           "w":  0.249,
+                                                                                           "h":  0.1413
+                                                                                       },
+                                                                   "s002.metric-0-1":  {
+                                                                                           "x":  0.321,
+                                                                                           "y":  0.5039,
+                                                                                           "w":  0.249,
+                                                                                           "h":  0.1413
+                                                                                       },
+                                                                   "s002.image":  {
+                                                                                      "x":  0.6249,
+                                                                                      "y":  0.12,
+                                                                                      "w":  0.3151,
+                                                                                      "h":  0.705
+                                                                                  }
+                                                               },
+                                                    "role_frames":  {
+                                                                        "headline":  {
+                                                                                         "x":  0.06,
+                                                                                         "y":  0.1,
+                                                                                         "w":  0.5099,
+                                                                                         "h":  0.1986
+                                                                                     },
+                                                                        "subheadline":  {
+                                                                                            "x":  0.06,
+                                                                                            "y":  0.3236,
+                                                                                            "w":  0.5099,
+                                                                                            "h":  0.1173
+                                                                                        },
+                                                                        "body":  {
+                                                                                     "x":  0.06,
+                                                                                     "y":  0.4659,
+                                                                                     "w":  0.5099,
+                                                                                     "h":  0.3791
+                                                                                 },
+                                                                        "content":  {
+                                                                                        "x":  0.06,
+                                                                                        "y":  0.08,
+                                                                                        "w":  0.5099,
+                                                                                        "h":  0.785
+                                                                                    },
+                                                                        "text":  {
+                                                                                     "x":  0.06,
+                                                                                     "y":  0.08,
+                                                                                     "w":  0.5099,
+                                                                                     "h":  0.785
+                                                                                 },
+                                                                        "visual":  {
+                                                                                       "x":  0.6249,
+                                                                                       "y":  0.12,
+                                                                                       "w":  0.3151,
+                                                                                       "h":  0.705
+                                                                                   },
+                                                                        "stats":  {
+                                                                                      "x":  0.06,
+                                                                                      "y":  0.5039,
+                                                                                      "w":  0.5099,
+                                                                                      "h":  0.1413
+                                                                                  },
+                                                                        "footer":  {
+                                                                                       "x":  0.06,
+                                                                                       "y":  0.87,
+                                                                                       "w":  0.88,
+                                                                                       "h":  0.05
+                                                                                   }
+                                                                    },
+                                                    "node_frames":  {
+                                                                        "s002.headline":  {
+                                                                                              "x":  0.06,
+                                                                                              "y":  0.1,
+                                                                                              "w":  0.5099,
+                                                                                              "h":  0.1986
+                                                                                          },
+                                                                        "s002.subheadline":  {
+                                                                                                 "x":  0.06,
+                                                                                                 "y":  0.3236,
+                                                                                                 "w":  0.5099,
+                                                                                                 "h":  0.1173
+                                                                                             },
+                                                                        "s002.body":  {
+                                                                                          "x":  0.06,
+                                                                                          "y":  0.4659,
+                                                                                          "w":  0.5099,
+                                                                                          "h":  0.1835
+                                                                                      },
+                                                                        "s002.bullets":  {
+                                                                                             "x":  0.06,
+                                                                                             "y":  0.6614,
+                                                                                             "w":  0.5099,
+                                                                                             "h":  0.1835
+                                                                                         },
+                                                                        "s002.sources":  {
+                                                                                             "x":  0.06,
+                                                                                             "y":  0.87,
+                                                                                             "w":  0.88,
+                                                                                             "h":  0.05
+                                                                                         },
+                                                                        "s002.metric-0-0":  {
+                                                                                                "x":  0.06,
+                                                                                                "y":  0.5039,
+                                                                                                "w":  0.249,
+                                                                                                "h":  0.1413
+                                                                                            },
+                                                                        "s002.metric-0-1":  {
+                                                                                                "x":  0.321,
+                                                                                                "y":  0.5039,
+                                                                                                "w":  0.249,
+                                                                                                "h":  0.1413
+                                                                                            },
+                                                                        "s002.image":  {
+                                                                                           "x":  0.6249,
+                                                                                           "y":  0.12,
+                                                                                           "w":  0.3151,
+                                                                                           "h":  0.705
+                                                                                       }
+                                                                    },
+                                                    "roles":  [
+                                                                  "headline",
+                                                                  "subheadline",
+                                                                  "body",
+                                                                  "content",
+                                                                  "text",
+                                                                  "visual",
+                                                                  "stats",
+                                                                  "footer"
+                                                              ],
+                                                    "node_order":  [
+                                                                       "s002.headline",
+                                                                       "s002.subheadline",
+                                                                       "s002.body",
+                                                                       "s002.bullets",
+                                                                       "s002.sources",
+                                                                       "s002.metric-0-0",
+                                                                       "s002.metric-0-1",
+                                                                       "s002.image"
+                                                                   ],
+                                                    "css_variables":  {
+                                                                          "--barise-frame-headline-x":  "0.0600",
+                                                                          "--barise-frame-headline-y":  "0.1000",
+                                                                          "--barise-frame-headline-w":  "0.5099",
+                                                                          "--barise-frame-headline-h":  "0.1986",
+                                                                          "--barise-frame-subheadline-x":  "0.0600",
+                                                                          "--barise-frame-subheadline-y":  "0.3236",
+                                                                          "--barise-frame-subheadline-w":  "0.5099",
+                                                                          "--barise-frame-subheadline-h":  "0.1173",
+                                                                          "--barise-frame-body-x":  "0.0600",
+                                                                          "--barise-frame-body-y":  "0.4659",
+                                                                          "--barise-frame-body-w":  "0.5099",
+                                                                          "--barise-frame-body-h":  "0.3791",
+                                                                          "--barise-frame-content-x":  "0.0600",
+                                                                          "--barise-frame-content-y":  "0.0800",
+                                                                          "--barise-frame-content-w":  "0.5099",
+                                                                          "--barise-frame-content-h":  "0.7850",
+                                                                          "--barise-frame-text-x":  "0.0600",
+                                                                          "--barise-frame-text-y":  "0.0800",
+                                                                          "--barise-frame-text-w":  "0.5099",
+                                                                          "--barise-frame-text-h":  "0.7850",
+                                                                          "--barise-frame-visual-x":  "0.6249",
+                                                                          "--barise-frame-visual-y":  "0.1200",
+                                                                          "--barise-frame-visual-w":  "0.3151",
+                                                                          "--barise-frame-visual-h":  "0.7050",
+                                                                          "--barise-frame-stats-x":  "0.0600",
+                                                                          "--barise-frame-stats-y":  "0.5039",
+                                                                          "--barise-frame-stats-w":  "0.5099",
+                                                                          "--barise-frame-stats-h":  "0.1413",
+                                                                          "--barise-frame-footer-x":  "0.0600",
+                                                                          "--barise-frame-footer-y":  "0.8700",
+                                                                          "--barise-frame-footer-w":  "0.8800",
+                                                                          "--barise-frame-footer-h":  "0.0500",
+                                                                          "--barise-frame-s002-headline-x":  "0.0600",
+                                                                          "--barise-frame-s002-headline-y":  "0.1000",
+                                                                          "--barise-frame-s002-headline-w":  "0.5099",
+                                                                          "--barise-frame-s002-headline-h":  "0.1986",
+                                                                          "--barise-frame-s002-subheadline-x":  "0.0600",
+                                                                          "--barise-frame-s002-subheadline-y":  "0.3236",
+                                                                          "--barise-frame-s002-subheadline-w":  "0.5099",
+                                                                          "--barise-frame-s002-subheadline-h":  "0.1173",
+                                                                          "--barise-frame-s002-body-x":  "0.0600",
+                                                                          "--barise-frame-s002-body-y":  "0.4659",
+                                                                          "--barise-frame-s002-body-w":  "0.5099",
+                                                                          "--barise-frame-s002-body-h":  "0.1835",
+                                                                          "--barise-frame-s002-bullets-x":  "0.0600",
+                                                                          "--barise-frame-s002-bullets-y":  "0.6614",
+                                                                          "--barise-frame-s002-bullets-w":  "0.5099",
+                                                                          "--barise-frame-s002-bullets-h":  "0.1835",
+                                                                          "--barise-frame-s002-sources-x":  "0.0600",
+                                                                          "--barise-frame-s002-sources-y":  "0.8700",
+                                                                          "--barise-frame-s002-sources-w":  "0.8800",
+                                                                          "--barise-frame-s002-sources-h":  "0.0500",
+                                                                          "--barise-frame-s002-metric-0-0-x":  "0.0600",
+                                                                          "--barise-frame-s002-metric-0-0-y":  "0.5039",
+                                                                          "--barise-frame-s002-metric-0-0-w":  "0.2490",
+                                                                          "--barise-frame-s002-metric-0-0-h":  "0.1413",
+                                                                          "--barise-frame-s002-metric-0-1-x":  "0.3210",
+                                                                          "--barise-frame-s002-metric-0-1-y":  "0.5039",
+                                                                          "--barise-frame-s002-metric-0-1-w":  "0.2490",
+                                                                          "--barise-frame-s002-metric-0-1-h":  "0.1413",
+                                                                          "--barise-frame-s002-image-x":  "0.6249",
+                                                                          "--barise-frame-s002-image-y":  "0.1200",
+                                                                          "--barise-frame-s002-image-w":  "0.3151",
+                                                                          "--barise-frame-s002-image-h":  "0.7050",
+                                                                          "--barise-solver-source":  "presentation_ast",
+                                                                          "--barise-solver-engine":  "kiwisolver"
+                                                                      },
+                                                    "content_budget":  {
+                                                                           "tier":  "metric",
+                                                                           "headline_chars":  90,
+                                                                           "subheadline_chars":  150,
+                                                                           "body_chars":  240,
+                                                                           "bullet_count":  3,
+                                                                           "stat_count":  4,
+                                                                           "visual_slots":  1
+                                                                       },
+                                                    "asset_requirements":  {
+                                                                               "needs_image":  true,
+                                                                               "needs_chart":  false,
+                                                                               "needs_table":  false,
+                                                                               "needs_timeline":  false,
+                                                                               "needs_diagram":  false,
+                                                                               "needs_icon_set":  false,
+                                                                               "saliency_policy":  "preserve_subject_focus_with_safe_text_zone"
+                                                                           },
+                                                    "design_token_fingerprint":  "keys:animation,catalog_recommendation,density,fonts,grid,letter_spacing_em,line_height,palette,provided_by,scale,shape,spacing",
+                                                    "checks":  {
+                                                                   "inside_safe_area":  true,
+                                                                   "positive_frame_dimensions":  true,
+                                                                   "semantic_group_overlap_count":  1,
+                                                                   "no_semantic_group_overlap":  false,
+                                                                   "node_count":  8
+                                                               }
+                                                },
+                          "headline_alignment":  "left",
+                          "headline_max_width_pct":  70,
+                          "vertical_position":  "center",
+                          "density_level":  "sparse",
+                          "emphasis":  "balanced",
+                          "image_treatment":  "gradient-scrim",
+                          "constraint_layout_schema_version":  3,
+                          "solver_source":  "presentation_ast",
+                          "variant":  "image",
+                          "needs_image":  true,
+                          "image_role":  "product-proof",
+                          "image_prompt":  "A stat_block is used to highlight the core technical capabilities (currency support, settlement speed) directly from the user input. No visual is grounded as the input lacks time-series or categorical data for a chart.",
+                          "decorative_style":  "minimal",
+                          "background_pattern":  "gradient-mesh",
+                          "accent_placement":  "top-left",
+                          "icon_style":  "lucide",
+                          "icon_map":  [
+                                           "Wrench",
+                                           "Settings2",
+                                           "Boxes",
+                                           "Package"
+                                       ],
+                          "accent_color_use":  "subtle",
+                          "gradient_angle":  166,
+                          "overlay_opacity":  0.84,
+                          "entry_animation":  "stagger-cards",
+                          "stagger_children":  true,
+                          "emphasis_animation":  "pulse",
+                          "section_gap_multiplier":  1.0,
+                          "content_padding_multiplier":  1.0,
+                          "design_model_attempted":  "deterministic",
+                          "design_model_used":  "deterministic",
+                          "design_provider_used":  null,
+                          "director_status":  "deterministic_standard",
+                          "director_latency_ms":  0,
+                          "design_tokens_used":  0,
+                          "design_adapter_refs":  [
+                                                      "open-design:hyperframes",
+                                                      "taste-skill:anti-generic"
+                                                  ],
+                          "director_error":  null,
+                          "design_fallback_reason":  null,
+                          "visual_plan":  {
+                                              "needs_image":  true,
+                                              "image_role":  "atmospheric_support",
+                                              "image_prompt":  "A stat_block is used to highlight the core technical capabilities (currency support, settlement speed) directly from the user input. No visual is grounded as the input lacks time-series or categorical data for a chart.",
+                                              "safe_text_region":  "left",
+                                              "scrim_strategy":  "targeted-text-region",
+                                              "background_strategy":  "image-led",
+                                              "primary_visual_kind":  "generated_background",
+                                              "secondary_visual_kind":  "decorative_pattern",
+                                              "image_policy":  "background_only",
+                                              "diagram_style":  "none",
+                                              "background_treatment":  "image_atmosphere",
+                                              "layout_balance":  "split"
+                                          },
+                          "visual_contract":  {
+                                                  "schema_version":  "visual-contract.v2",
+                                                  "primary_visual_kind":  "generated_background",
+                                                  "secondary_visual_kind":  "none",
+                                                  "image_policy":  "background_only",
+                                                  "diagram_style":  "none",
+                                                  "background_treatment":  "duotone",
+                                                  "layout_balance":  "split",
+                                                  "safe_text_region":  "left",
+                                                  "forbidden_combinations":  [
+
+                                                                             ],
+                                                  "status":  "valid",
+                                                  "errors":  [
+
+                                                             ],
+                                                  "source":  "post_design_director",
+                                                  "design_contract_v3":  {
+                                                                             "version":  "design-contract-v3",
+                                                                             "source":  "post_design_director",
+                                                                             "slide_id":  "slide-002",
+                                                                             "slide_index":  2,
+                                                                             "slide_type":  "",
+                                                                             "slide_role":  "two-column",
+                                                                             "style_family_id":  "bold_startup",
+                                                                             "palette_id":  "",
+                                                                             "primary_visual_kind":  "generated_background",
+                                                                             "legacy_primary_visual_kind":  "generated_background",
+                                                                             "visual_owner":  "image",
+                                                                             "image_policy":  "background_only",
+                                                                             "background_strategy":  "image_background",
+                                                                             "background_signature":  "2a57dbd070e50c22",
+                                                                             "layout_intent":  "split",
+                                                                             "safe_text_regions":  [
+                                                                                                       {
+                                                                                                           "id":  "primary-copy",
+                                                                                                           "x":  0.08,
+                                                                                                           "y":  0.12,
+                                                                                                           "w":  0.58,
+                                                                                                           "h":  0.76
+                                                                                                       }
+                                                                                                   ],
+                                                                             "image_requirement":  {
+                                                                                                       "required":  true,
+                                                                                                       "optional":  false,
+                                                                                                       "status":  "missing_required",
+                                                                                                       "role":  "atmospheric_support",
+                                                                                                       "policy":  "background_only",
+                                                                                                       "url":  null,
+                                                                                                       "prompt":  "A stat_block is used to highlight the core technical capabilities (currency support, settlement speed) directly from the user input. No visual is grounded as the input lacks time-series or categorical data for a chart.",
+                                                                                                       "must_not_contain_text":  true,
+                                                                                                       "fallback_allowed":  false
+                                                                                                   },
+                                                                             "structured_visual":  {
+                                                                                                       "kind":  "image"
+                                                                                                   },
+                                                                             "diagram_contract":  null,
+                                                                             "comparison_contract":  null,
+                                                                             "data_viz_contract":  null,
+                                                                             "render_contract":  {
+                                                                                                     "foreground_image_fit":  "cover",
+                                                                                                     "allow_visual_miniature":  false,
+                                                                                                     "allow_broken_image_placeholder":  false,
+                                                                                                     "allow_duplicate_visual_renderers":  false
+                                                                                                 },
+                                                                             "qa_state":  {
+                                                                                              "status":  "blocked",
+                                                                                              "blockers":  [
+                                                                                                               {
+                                                                                                                   "code":  "design_contract_required_image_missing",
+                                                                                                                   "message":  "The selected slide design requires a resolved image asset before export.",
+                                                                                                                   "target":  "image_requirement"
+                                                                                                               }
+                                                                                                           ],
+                                                                                              "warnings":  [
+                                                                                                               {
+                                                                                                                   "code":  "design_contract_prompt_text_risk",
+                                                                                                                   "message":  "The image prompt appears to request text, UI, or diagram content inside a generated image.",
+                                                                                                                   "target":  "image_requirement.prompt"
+                                                                                                               }
+                                                                                                           ]
+                                                                                          },
+                                                                             "repair_history":  [
+
+                                                                                                ]
+                                                                         }
+                                              },
+                          "visual_contract_status":  "valid",
+                          "visual_contract_errors":  [
+
+                                                     ],
+                          "diagram_style":  "none",
+                          "background_treatment":  "duotone",
+                          "image_policy":  "background_only",
+                          "image_requirement":  "required",
+                          "design_contract_v3":  {
+                                                     "version":  "design-contract-v3",
+                                                     "source":  "compiler",
+                                                     "slide_id":  "slide-002",
+                                                     "slide_index":  2,
+                                                     "slide_type":  "",
+                                                     "slide_role":  "two-column",
+                                                     "style_family_id":  "bold_startup",
+                                                     "palette_id":  "",
+                                                     "primary_visual_kind":  "generated_background",
+                                                     "legacy_primary_visual_kind":  "generated_background",
+                                                     "visual_owner":  "image",
+                                                     "image_policy":  "background_only",
+                                                     "background_strategy":  "image_background",
+                                                     "background_signature":  "995cbb2e2b4b2d3a",
+                                                     "layout_intent":  "split",
+                                                     "safe_text_regions":  [
+                                                                               {
+                                                                                   "id":  "primary-copy",
+                                                                                   "x":  0.08,
+                                                                                   "y":  0.12,
+                                                                                   "w":  0.58,
+                                                                                   "h":  0.76
+                                                                               }
+                                                                           ],
+                                                     "image_requirement":  {
+                                                                               "required":  true,
+                                                                               "optional":  false,
+                                                                               "status":  "resolved",
+                                                                               "role":  "atmospheric_support",
+                                                                               "policy":  "background_only",
+                                                                               "url":  "http://127.0.0.1:8003/api/v4/images/6a2d9f7f4f0a7d7439e5913b/slide-2.png",
+                                                                               "prompt":  "A stat_block is used to highlight the core technical capabilities (currency support, settlement speed) directly from the user input. No visual is grounded as the input lacks time-series or categorical data for a chart.",
+                                                                               "must_not_contain_text":  true,
+                                                                               "fallback_allowed":  false
+                                                                           },
+                                                     "structured_visual":  {
+                                                                               "kind":  "image"
+                                                                           },
+                                                     "diagram_contract":  null,
+                                                     "comparison_contract":  null,
+                                                     "data_viz_contract":  null,
+                                                     "render_contract":  {
+                                                                             "foreground_image_fit":  "cover",
+                                                                             "allow_visual_miniature":  false,
+                                                                             "allow_broken_image_placeholder":  false,
+                                                                             "allow_duplicate_visual_renderers":  false
+                                                                         },
+                                                     "qa_state":  {
+                                                                      "status":  "warning",
+                                                                      "blockers":  [
+
+                                                                                   ],
+                                                                      "warnings":  [
+                                                                                       {
+                                                                                           "code":  "design_contract_prompt_text_risk",
+                                                                                           "message":  "The image prompt appears to request text, UI, or diagram content inside a generated image.",
+                                                                                           "target":  "image_requirement.prompt"
+                                                                                       }
+                                                                                   ]
+                                                                  },
+                                                     "repair_history":  [
+
+                                                                        ]
+                                                 },
+                          "design_contract":  {
+                                                  "version":  "design-contract-v3",
+                                                  "source":  "compiler",
+                                                  "slide_id":  "slide-002",
+                                                  "slide_index":  2,
+                                                  "slide_type":  "",
+                                                  "slide_role":  "two-column",
+                                                  "style_family_id":  "bold_startup",
+                                                  "palette_id":  "",
+                                                  "primary_visual_kind":  "generated_background",
+                                                  "legacy_primary_visual_kind":  "generated_background",
+                                                  "visual_owner":  "image",
+                                                  "image_policy":  "background_only",
+                                                  "background_strategy":  "image_background",
+                                                  "background_signature":  "995cbb2e2b4b2d3a",
+                                                  "layout_intent":  "split",
+                                                  "safe_text_regions":  [
+                                                                            {
+                                                                                "id":  "primary-copy",
+                                                                                "x":  0.08,
+                                                                                "y":  0.12,
+                                                                                "w":  0.58,
+                                                                                "h":  0.76
+                                                                            }
+                                                                        ],
+                                                  "image_requirement":  {
+                                                                            "required":  true,
+                                                                            "optional":  false,
+                                                                            "status":  "resolved",
+                                                                            "role":  "atmospheric_support",
+                                                                            "policy":  "background_only",
+                                                                            "url":  "http://127.0.0.1:8003/api/v4/images/6a2d9f7f4f0a7d7439e5913b/slide-2.png",
+                                                                            "prompt":  "A stat_block is used to highlight the core technical capabilities (currency support, settlement speed) directly from the user input. No visual is grounded as the input lacks time-series or categorical data for a chart.",
+                                                                            "must_not_contain_text":  true,
+                                                                            "fallback_allowed":  false
+                                                                        },
+                                                  "structured_visual":  {
+                                                                            "kind":  "image"
+                                                                        },
+                                                  "diagram_contract":  null,
+                                                  "comparison_contract":  null,
+                                                  "data_viz_contract":  null,
+                                                  "render_contract":  {
+                                                                          "foreground_image_fit":  "cover",
+                                                                          "allow_visual_miniature":  false,
+                                                                          "allow_broken_image_placeholder":  false,
+                                                                          "allow_duplicate_visual_renderers":  false
+                                                                      },
+                                                  "qa_state":  {
+                                                                   "status":  "warning",
+                                                                   "blockers":  [
+
+                                                                                ],
+                                                                   "warnings":  [
+                                                                                    {
+                                                                                        "code":  "design_contract_prompt_text_risk",
+                                                                                        "message":  "The image prompt appears to request text, UI, or diagram content inside a generated image.",
+                                                                                        "target":  "image_requirement.prompt"
+                                                                                    }
+                                                                                ]
+                                                               },
+                                                  "repair_history":  [
+
+                                                                     ]
+                                              },
+                          "visual_owner":  "image",
+                          "background_signature":  "995cbb2e2b4b2d3a",
+                          "deck_background_strategy":  "premium_dark",
+                          "cadi_accent":  "#34d399",
+                          "cadi_accent_glow":  "rgba(52,211,153,.22)",
+                          "cadi_card_border":  "rgba(52,211,153,.15)",
+                          "cadi_bg_base":  "#020e08",
+                          "cadi_layout_family":  "hero-split",
+                          "cadi_card_style":  "numbered-cyan",
+                          "cadi_left_right_split":  true,
+                          "cadi_stats_full_width":  false,
+                          "content_alignment":  "left",
+                          "cadi_headline_size":  "h1",
+                          "cadi_headline_weight":  800,
+                          "cadi_subheadline_visible":  true,
+                          "cadi_bg_grain":  true,
+                          "cadi_bg_bloom":  true,
+                          "cadi_bg_grid":  false,
+                          "cadi_bloom_pos":  "top-left",
+                          "cadi_accent_rule":  true,
+                          "cadi_stagger_ms":  90,
+                          "cadi_safe_zone":  "left-40",
+                          "cadi_content_volume":  "balanced",
+                          "cadi_dominant":  "bullets",
+                          "cadi_urgency":  0.0,
+                          "cadi_stat_values":  [
+                                                   "22"
+                                               ],
+                          "cadi_version":  "1.0",
+                          "creative_role":  "solution",
+                          "preferred_kits":  [
+                                                 "MetricsDashboard",
+                                                 "StatHero",
+                                                 "ChartBlock",
+                                                 "FloatingStat"
+                                             ],
+                          "visual_review_reasons":  [
+                                                        "role:solution",
+                                                        "image-aware",
+                                                        "data-emphasis"
+                                                    ]
+                      },
+    "background_style":  "duotone",
+    "background_layers":  [
+                              {
+                                  "type":  "linear-gradient",
+                                  "angle":  156,
+                                  "from":  "#050914",
+                                  "to":  "#07090e",
+                                  "opacity":  1.0
+                              },
+                              {
+                                  "type":  "radial-gradient",
+                                  "at":  "78% 18%",
+                                  "color":  "#ffffff",
+                                  "opacity":  0.12
+                              }
+                          ],
+    "visual_plan":  {
+                        "needs_image":  true,
+                        "image_role":  "atmospheric_support",
+                        "image_prompt":  "A stat_block is used to highlight the core technical capabilities (currency support, settlement speed) directly from the user input. No visual is grounded as the input lacks time-series or categorical data for a chart.",
+                        "safe_text_region":  "left",
+                        "scrim_strategy":  "targeted-text-region",
+                        "background_strategy":  "image-led",
+                        "primary_visual_kind":  "generated_background",
+                        "secondary_visual_kind":  "decorative_pattern",
+                        "image_policy":  "background_only",
+                        "diagram_style":  "none",
+                        "background_treatment":  "image_atmosphere",
+                        "layout_balance":  "split"
+                    },
+    "image_manifest_honored":  null,
+    "visual_plan_honored":  null,
+    "slide_spec":  {
+                       "schema_version":  2,
+                       "slide_index":  2,
+                       "intent":  "solution",
+                       "purpose":  "Present the concrete product solution, not an abstraction",
+                       "layout_hint":  "two-column",
+                       "narrative_role":  "argument",
+                       "density_budget":  {
+                                              "tier":  "metric",
+                                              "headline_chars":  90,
+                                              "subheadline_chars":  150,
+                                              "body_chars":  240,
+                                              "bullet_count":  3,
+                                              "stat_count":  4,
+                                              "visual_slots":  1
+                                          },
+                       "asset_requirements":  {
+                                                  "needs_image":  true,
+                                                  "needs_chart":  false,
+                                                  "needs_table":  false,
+                                                  "needs_timeline":  false,
+                                                  "needs_diagram":  false,
+                                                  "needs_icon_set":  false,
+                                                  "saliency_policy":  "preserve_subject_focus_with_safe_text_zone"
+                                              },
+                       "evidence_requirements":  {
+                                                     "required_refs":  [
+
+                                                                       ],
+                                                     "citation_count":  1,
+                                                     "has_verified_citations":  true,
+                                                     "numeric_claim_policy":  "cite_or_mark_founder_narrative"
+                                                 },
+                       "repair_policy":  {
+                                             "allowed_actions":  [
+                                                                     "rebuild_compiled_artifacts",
+                                                                     "adjust_spacing",
+                                                                     "increase_contrast",
+                                                                     "add_text_scrim",
+                                                                     "recompute_motion_metadata",
+                                                                     "defer_until_asset_ready"
+                                                                 ],
+                                             "blocked_actions":  [
+                                                                     "fabricate_missing_metrics",
+                                                                     "invent_citations",
+                                                                     "replace_user_uploaded_assets"
+                                                                 ],
+                                             "escalation":  "recompile_slide",
+                                             "max_display_repairs":  1,
+                                             "notes":  [
+                                                           "Repair may alter layout mechanics only; it must not create unsupported facts."
+                                                       ]
+                                         }
+                   },
+    "layout_ast":  null,
+    "presentation_ast":  null,
+    "constraint_layout":  null,
+    "qa_contract":  null,
+    "repair_actions":  [
+
+                       ],
+    "last_repair_action":  null,
+    "production_quality_gate":  {
+                                    "slide_index":  2,
+                                    "passed":  true,
+                                    "blocked":  false,
+                                    "score":  84,
+                                    "issues":  [
+                                                   {
+                                                       "code":  "compiled_text_density_high",
+                                                       "severity":  "warn",
+                                                       "slide_index":  2,
+                                                       "message":  "Slide has too much visible text for a single executive slide.",
+                                                       "target":  "props",
+                                                       "recommendation":  "Review this slide in Studio."
+                                                   },
+                                                   {
+                                                       "code":  "slide_text_density_high",
+                                                       "severity":  "warn",
+                                                       "slide_index":  2,
+                                                       "message":  "Visible text density is high for a single professional slide.",
+                                                       "target":  "props",
+                                                       "recommendation":  "Split this into two slides or convert detail into chart/table structure."
+                                                   }
+                                               ],
+                                    "provenance":  {
+                                                       "status":  "source_backed",
+                                                       "numeric_claim_count":  2,
+                                                       "numeric_claims_preview":  [
+                                                                                      "90 sec",
+                                                                                      "90 sec"
+                                                                                  ],
+                                                       "citation_count":  2,
+                                                       "link_count":  0,
+                                                       "requires_user_input":  false,
+                                                       "assumption_marked":  true
+                                                   }
+                                },
+    "provenance":  {
+                       "labels":  {
+
+                                  },
+                       "fact_refs":  {
+
+                                     },
+                       "critical_intent":  false,
+                       "unsupported_numeric_count":  0
+                   }
+}

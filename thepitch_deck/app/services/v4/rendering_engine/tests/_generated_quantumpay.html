@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantumPay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'Inter',system-ui,sans-serif;background:#000}
+
+/* ═══ DECK CONTAINER ═══ */
+#dk{position:relative;width:100vw;height:100vh;overflow:hidden;perspective:1200px}
+
+/* ═══ SLIDE TRANSITIONS ═══ */
+.s{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(.96) translateZ(-30px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.s.on{opacity:1;pointer-events:all;transform:scale(1) translateZ(0)}
+.s.exit{opacity:0;transform:translateX(-6%) scale(.97);transition:all .45s cubic-bezier(.4,0,1,1)}
+
+/* ═══ SLIDE INNER ═══ */
+.si{position:absolute;inset:0;padding:44px 52px;overflow:hidden;display:grid}
+@media(min-width:1400px){.si{padding:52px 68px}}
+
+/* ═══ WEBGL CANVAS ═══ */
+canvas.bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+
+/* ═══ PROGRESS BAR ═══ */
+#progress{position:fixed;top:0;left:0;height:2px;background:#0ea5e9;z-index:9999;transition:width .5s cubic-bezier(.16,1,.3,1)}
+
+/* ═══ NAVIGATION ═══ */
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:999;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;backdrop-filter:blur(8px)}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}
+#pv{left:14px}
+#nx{right:14px}
+#dt{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:999}
+.dd{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;border:none;transition:all .3s}
+.dd.on{background:#0ea5e9;width:20px;border-radius:3px}
+
+/* ═══ TYPOGRAPHY ═══ */
+h1,.h1{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(42px,5vw,72px);font-weight:600;line-height:1.08;letter-spacing:-0.03em}
+h2,.h2{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(32px,4vw,56px);font-weight:600;line-height:1.12;letter-spacing:-0.02em}
+h3,.h3{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(24px,3vw,40px);font-weight:500;line-height:1.2;letter-spacing:-0.01em}
+.disp{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(56px,8vw,108px);font-weight:800;line-height:1.0;letter-spacing:-0.04em}
+.hero{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(40px,5.5vw,72px);font-weight:700;line-height:1.05;letter-spacing:-0.03em}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.body{font-family:'Inter',system-ui,sans-serif;font-size:clamp(16px,1.5vw,22px);line-height:1.6;font-weight:400}
+.label{font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+
+/* ═══ GLASSMORPHISM ═══ */
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(20px) saturate(1.2);border:1px solid rgba(255,255,255,.08);border-radius:16px}
+.glass-dark{background:rgba(0,0,0,.3);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06);border-radius:16px}
+
+/* ═══ PARTICLES ═══ */
+.particles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:#0ea5e950;animation:float-p 20s infinite linear}
+@keyframes float-p{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) translateX(30px);opacity:0}}
+
+/* ═══ ENTRY ANIMATIONS ═══ */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes scale-in{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@keyframes slide-r{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes scale-pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+
+/* ═══ DATA VIZ ANIMATIONS ═══ */
+@keyframes grow-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes grow-bar-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes draw-line{to{stroke-dashoffset:0}}
+.draw-path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw-line 2s cubic-bezier(.16,1,.3,1) forwards}
+
+/* ═══ CHARACTER REVEAL ═══ */
+@keyframes char-reveal{from{opacity:0;transform:translateY(16px) rotateX(-30deg)}to{opacity:1;transform:none}}
+
+/* ═══ STAT BLOCKS ═══ */
+.stat-block{display:flex;flex-direction:column;gap:4px}
+.stat-value{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(48px,6vw,96px);font-weight:700;line-height:1;letter-spacing:-0.04em;color:#0ea5e9}
+.stat-label{font-size:14px;font-weight:500;letter-spacing:0.02em;opacity:0.7}
+
+/* ═══ BULLETS ═══ */
+.bullets{display:flex;flex-direction:column;gap:16px}
+.bullet{display:flex;gap:12px;align-items:flex-start}
+.bullet-dot{width:6px;height:6px;border-radius:50%;background:#0ea5e9;margin-top:8px;flex-shrink:0}
+.bullet-text{font-size:clamp(16px,1.4vw,20px);line-height:1.5}
+
+/* ═══ GRID LAYOUTS ═══ */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* ═══ FILM GRAIN + VIGNETTE ═══ */
+.grain{position:absolute;inset:0;pointer-events:none;opacity:0.015;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 0%,rgba(0,0,0,0.12) 100%)}
+
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="dk">
+<section class="s" data-index="0" data-intent="title">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="aurora" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.26"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%;align-items:center;text-align:center"><h1 class="disp" style="color:#ffffff">QuantumPay</h1><p class="body" style="color:rgba(255,255,255,.55);margin-top:18px;font-size:20px;max-width:640px">Cross-border payments at the speed of light</p></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="1" data-intent="problem">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="flowing" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.2"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%;position:relative"><div class="label" style="color:#0ea5e9;margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">the problem</div><h1 class="hero" style="color:#ffffff;max-width:70%;margin-bottom:32px">Cross-border payments take 3-5 days and cost up to 7% in fees</h1><p class="body" style="color:rgba(255,255,255,.55);max-width:720px;margin-bottom:8px">$156 trillion moves across borders annually. Businesses lose $23B in delays and fees.</p><div style="position:absolute;bottom:0;right:0;text-align:right"><div class="mono" style="font-size:60px;font-weight:800;color:#ffffff">$23B</div><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Lost Annually</div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="2" data-intent="solution">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="nebula" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.2"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><div class="label" style="color:#0ea5e9;margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">our solution</div><h1 class="h1" style="color:#ffffff;max-width:62%;margin-bottom:32px">Payments infrastructure that moves money as fast as data</h1><div style="max-width:560px"><div style="display:flex;gap:16px;margin-bottom:22px;align-items:flex-start"><div style="width:44px;height:44px;flex-shrink:0;background:#0ea5e91a;border:1px solid #0ea5e933;border-radius:11px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M20 4c0 8-5 13-13 13 0-8 5-13 13-13z"/><path d="M7 17c2-4.5 5-7.5 9-9.5"/></svg></div><div style="padding-top:2px"><div class="h2" style="font-size:18px;color:#ffffff;margin-bottom:2px">Instant Settlement</div><div class="body" style="color:rgba(255,255,255,.55);font-size:14px">Real-time in under 10 seconds</div></div></div><div style="display:flex;gap:16px;margin-bottom:22px;align-items:flex-start"><div style="width:44px;height:44px;flex-shrink:0;background:#0ea5e91a;border:1px solid #0ea5e933;border-radius:11px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><polyline points="20 6 9 17 4 12"/></svg></div><div style="padding-top:2px"><div class="h2" style="font-size:18px;color:#ffffff;margin-bottom:2px">Bank-Grade Security</div><div class="body" style="color:rgba(255,255,255,.55);font-size:14px">End-to-end encryption</div></div></div><div style="display:flex;gap:16px;margin-bottom:22px;align-items:flex-start"><div style="width:44px;height:44px;flex-shrink:0;background:#0ea5e91a;border:1px solid #0ea5e933;border-radius:11px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></div><div style="padding-top:2px"><div class="h2" style="font-size:18px;color:#ffffff;margin-bottom:2px">150+ Countries</div><div class="body" style="color:rgba(255,255,255,.55);font-size:14px">One API for global coverage</div></div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="3" data-intent="how_it_works">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="flowing" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.26"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%;align-items:center"><div style="text-align:center"><div class="label" style="color:rgba(255,255,255,.4);margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">how it works</div><h1 class="h1" style="color:#ffffff;text-align:center;margin-bottom:44px">Three steps to global payments</h1></div><div style="display:flex;gap:48px;justify-content:center;flex-wrap:wrap"><div style="text-align:center;width:200px"><div style="width:56px;height:56px;margin:0 auto 14px;background:linear-gradient(135deg,#0ea5e926,#0ea5e90d);border:1px solid #0ea5e940;border-radius:14px;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:24px;font-weight:700;color:#0ea5e9">1</span></div><div class="h2" style="font-size:16px;color:#ffffff">Connect via API</div></div><div style="text-align:center;width:200px"><div style="width:56px;height:56px;margin:0 auto 14px;background:linear-gradient(135deg,#0ea5e926,#0ea5e90d);border:1px solid #0ea5e940;border-radius:14px;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:24px;font-weight:700;color:#0ea5e9">2</span></div><div class="h2" style="font-size:16px;color:#ffffff">Convert instantly</div></div><div style="text-align:center;width:200px"><div style="width:56px;height:56px;margin:0 auto 14px;background:linear-gradient(135deg,#0ea5e926,#0ea5e90d);border:1px solid #0ea5e940;border-radius:14px;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:24px;font-weight:700;color:#0ea5e9">3</span></div><div class="h2" style="font-size:16px;color:#ffffff">Deliver globally</div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="4" data-intent="market">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="flowing" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.16000000000000003"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%;align-items:center"><div style="text-align:center"><div class="label" style="color:#0ea5e9;margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">market opportunity</div><div class="mono" style="font-size:clamp(64px,9vw,120px);font-weight:800;line-height:.9;color:#ffffff">$156T</div><div class="body" style="color:rgba(255,255,255,.55);margin-top:12px">Total cross-border payment volume annually</div><div style="display:flex;justify-content:center"><div style="margin-top:40px;display:flex;gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;width:fit-content"><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">$9.8T</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">TAM</div></div><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">$2.1T</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">SAM</div></div><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">$180B</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">SOM</div></div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="5" data-intent="traction">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="flowing" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.26"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><div class="label" style="color:#0ea5e9;margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">traction</div><div style="display:flex;gap:56px;align-items:center;flex-wrap:wrap"><div><div class="mono" style="font-size:clamp(64px,9vw,120px);font-weight:800;line-height:.9;color:#ffffff">$12.8M</div><div style="color:rgba(255,255,255,.4);margin-top:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase">Annual Recurring Revenue</div></div><div><svg viewBox="0 0 440 200" width="100%" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+      <defs>
+      <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.01"/>
+      </linearGradient>
+    </defs><line x1="48" y1="32.0" x2="416" y2="32.0" stroke="rgba(255,255,255,.08)" stroke-width="1"/><text x="40" y="35.0" fill="rgba(255,255,255,.55)" font-size="9" font-family="Inter,sans-serif" text-anchor="end">14</text><line x1="48" y1="66.0" x2="416" y2="66.0" stroke="rgba(255,255,255,.08)" stroke-width="1"/><text x="40" y="69.0" fill="rgba(255,255,255,.55)" font-size="9" font-family="Inter,sans-serif" text-anchor="end">11</text><line x1="48" y1="100.0" x2="416" y2="100.0" stroke="rgba(255,255,255,.08)" stroke-width="1"/><text x="40" y="103.0" fill="rgba(255,255,255,.55)" font-size="9" font-family="Inter,sans-serif" text-anchor="end">7</text><line x1="48" y1="134.0" x2="416" y2="134.0" stroke="rgba(255,255,255,.08)" stroke-width="1"/><text x="40" y="137.0" fill="rgba(255,255,255,.55)" font-size="9" font-family="Inter,sans-serif" text-anchor="end">3</text><line x1="48" y1="168.0" x2="416" y2="168.0" stroke="rgba(255,255,255,.08)" stroke-width="1"/><text x="40" y="171.0" fill="rgba(255,255,255,.55)" font-size="9" font-family="Inter,sans-serif" text-anchor="end">0</text><path d="M 48.0 149.52173913043478 C 97.06666666666666 149.52173913043478 121.6 131.04347826086956 170.66666666666666 131.04347826086956 C 219.73333333333332 131.04347826086956 244.26666666666665 103.32608695652173 293.3333333333333 103.32608695652173 C 342.4 103.32608695652173 366.93333333333334 49.739130434782595 416.0 49.739130434782595 L 416.0 168 L 48.0 168 Z" fill="url(#area-grad)" opacity="0">
+      <animate attributeName="opacity" to="1" dur="0.8s" begin="0.3s" fill="freeze"/>
+    </path><path d="M 48.0 149.52173913043478 C 97.06666666666666 149.52173913043478 121.6 131.04347826086956 170.66666666666666 131.04347826086956 C 219.73333333333332 131.04347826086956 244.26666666666665 103.32608695652173 293.3333333333333 103.32608695652173 C 342.4 103.32608695652173 366.93333333333334 49.739130434782595 416.0 49.739130434782595" fill="none" stroke="#0ea5e9" stroke-width="2.5" 
+      stroke-linecap="round" stroke-linejoin="round"
+      stroke-dasharray="383.67042575435306" stroke-dashoffset="383.67042575435306">
+      <animate attributeName="stroke-dashoffset" from="383.67042575435306" to="0" 
+        dur="1.2s" begin="0.2s" fill="freeze" 
+        calcMode="spline" keySplines="0.16 1 0.3 1" keyTimes="0;1"/>
+    </path><circle cx="48.0" cy="149.52173913043478" r="3.5" fill="#fff" stroke="#0ea5e9" stroke-width="2" opacity="0">
+          <animate attributeName="opacity" to="1" dur="0.3s" begin="0.4s" fill="freeze"/>
+        </circle><text x="48.0" y="137.52173913043478" fill="#ffffff" 
+              font-size="10" font-family="Inter,sans-serif" font-weight="600" 
+              text-anchor="middle" opacity="0">
+              <animate attributeName="opacity" to="1" dur="0.3s" begin="0.5s" fill="freeze"/>
+              $2.0K
+            </text><text x="48.0" y="184" fill="rgba(255,255,255,.55)" 
+          font-size="9" font-family="Inter,sans-serif" text-anchor="middle">Q1</text><circle cx="170.66666666666666" cy="131.04347826086956" r="3.5" fill="#fff" stroke="#0ea5e9" stroke-width="2" opacity="0">
+          <animate attributeName="opacity" to="1" dur="0.3s" begin="0.5s" fill="freeze"/>
+        </circle><text x="170.66666666666666" y="184" fill="rgba(255,255,255,.55)" 
+          font-size="9" font-family="Inter,sans-serif" text-anchor="middle">Q2</text><circle cx="293.3333333333333" cy="103.32608695652173" r="3.5" fill="#fff" stroke="#0ea5e9" stroke-width="2" opacity="0">
+          <animate attributeName="opacity" to="1" dur="0.3s" begin="0.6000000000000001s" fill="freeze"/>
+        </circle><text x="293.3333333333333" y="184" fill="rgba(255,255,255,.55)" 
+          font-size="9" font-family="Inter,sans-serif" text-anchor="middle">Q3</text><circle cx="416.0" cy="49.739130434782595" r="3.5" fill="#fff" stroke="#0ea5e9" stroke-width="2" opacity="0">
+          <animate attributeName="opacity" to="1" dur="0.3s" begin="0.7000000000000001s" fill="freeze"/>
+        </circle><text x="416.0" y="37.739130434782595" fill="#ffffff" 
+              font-size="10" font-family="Inter,sans-serif" font-weight="600" 
+              text-anchor="middle" opacity="0">
+              <animate attributeName="opacity" to="1" dur="0.3s" begin="0.8s" fill="freeze"/>
+              $12.8K
+            </text><text x="416.0" y="184" fill="rgba(255,255,255,.55)" 
+          font-size="9" font-family="Inter,sans-serif" text-anchor="middle">Q4</text>
+    </svg></div></div><div style="margin-top:40px;display:flex;gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;width:fit-content"><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">2,400+</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Businesses</div></div><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">$4.2B</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Processed</div></div><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">98.7%</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Uptime</div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="6" data-intent="competition">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="prismatic" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.26"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><div class="label" style="color:#0ea5e9;margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">why we win</div><h1 class="hero" style="color:#ffffff;max-width:66%;margin-bottom:36px">We built the infrastructure others rent</h1><div style="max-width:560px"><div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="width:36px;height:36px;flex-shrink:0;background:#0ea5e914;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="body" style="color:rgba(255,255,255,.55);font-size:15px">10x faster settlement than legacy rails</div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="width:36px;height:36px;flex-shrink:0;background:#0ea5e914;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="body" style="color:rgba(255,255,255,.55);font-size:15px">70% lower fees than traditional banks</div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="width:36px;height:36px;flex-shrink:0;background:#0ea5e914;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></div><div class="body" style="color:rgba(255,255,255,.55);font-size:15px">Single API for 150+ countries</div></div><div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="width:36px;height:36px;flex-shrink:0;background:#0ea5e914;border-radius:8px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="body" style="color:rgba(255,255,255,.55);font-size:15px">Built-in compliance for 40+ jurisdictions</div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="7" data-intent="business_model">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="flowing" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.2"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><div class="label" style="color:rgba(255,255,255,.4);margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">business model</div><h1 class="h1" style="color:#ffffff;max-width:80%;margin-bottom:32px">Revenue-per-transaction with strong unit economics</h1><div style="display:flex;gap:36px"><div style="flex:1"><div style="display:flex;align-items:center;gap:18px;padding:18px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;margin-bottom:12px"><div><div class="h2" style="font-size:17px;color:#ffffff">Transaction Fee</div><div class="body" style="color:rgba(255,255,255,.55);font-size:13px">0.5% per transfer</div></div></div><div style="display:flex;align-items:center;gap:18px;padding:18px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;margin-bottom:12px"><div><div class="h2" style="font-size:17px;color:#ffffff">FX Spread</div><div class="body" style="color:rgba(255,255,255,.55);font-size:13px">15-30 bps</div></div></div><div style="display:flex;align-items:center;gap:18px;padding:18px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;margin-bottom:12px"><div><div class="h2" style="font-size:17px;color:#ffffff">Enterprise SaaS</div><div class="body" style="color:rgba(255,255,255,.55);font-size:13px">Platform licensing</div></div></div></div><div style="width:280px;padding:26px;background:#0ea5e910;border:1px solid #0ea5e926;border-radius:14px"><div class="label" style="color:#0ea5e9;margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">unit economics</div><div style="margin-bottom:16px"><div class="mono" style="font-size:34px;font-weight:700;color:#ffffff">8.2x</div><div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">LTV:CAC</div></div><div style="margin-bottom:16px"><div class="mono" style="font-size:34px;font-weight:700;color:#ffffff">72%</div><div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Gross Margin</div></div><div style="margin-bottom:16px"><div class="mono" style="font-size:34px;font-weight:700;color:#ffffff">4 mo</div><div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">CAC Payback</div></div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="8" data-intent="team">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="aurora" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.26"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><div class="label" style="color:rgba(255,255,255,.4);margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">the team</div><h1 class="h1" style="color:#ffffff;max-width:80%;margin-bottom:32px">Built by operators who&#x27;ve scaled global payments</h1><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;width:100%"><div style="padding:20px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px"><div class="h2" style="font-size:17px;color:#ffffff;margin-bottom:3px">Sarah Chen</div><div class="body" style="color:#0ea5e9;font-size:13px;margin-bottom:6px">CEO</div><div class="body" style="color:rgba(255,255,255,.4);font-size:12px">Ex-Stripe, Stanford MBA</div></div><div style="padding:20px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px"><div class="h2" style="font-size:17px;color:#ffffff;margin-bottom:3px">Marcus Webb</div><div class="body" style="color:#0ea5e9;font-size:13px;margin-bottom:6px">CTO</div><div class="body" style="color:rgba(255,255,255,.4);font-size:12px">Ex-Google, Built Gpay</div></div><div style="padding:20px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px"><div class="h2" style="font-size:17px;color:#ffffff;margin-bottom:3px">David Park</div><div class="body" style="color:#0ea5e9;font-size:13px;margin-bottom:6px">CFO</div><div class="body" style="color:rgba(255,255,255,.4);font-size:12px">Ex-Goldman VP</div></div><div style="padding:20px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px"><div class="h2" style="font-size:17px;color:#ffffff;margin-bottom:3px">Elena Ruiz</div><div class="body" style="color:#0ea5e9;font-size:13px;margin-bottom:6px">VP Eng</div><div class="body" style="color:rgba(255,255,255,.4);font-size:12px">Ex-Plaid, PayPal</div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="9" data-intent="roadmap">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="flowing" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.16000000000000003"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%;align-items:center"><div style="text-align:center"><div class="label" style="color:rgba(255,255,255,.4);margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">roadmap</div><h1 class="h1" style="color:#ffffff;text-align:center;margin-bottom:40px">Path to $100M ARR</h1></div><div style="display:flex;gap:16px;width:90%;flex-wrap:wrap;justify-content:center"><div style="flex:1;min-width:150px;padding:24px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;text-align:center"><div class="label" style="color:#0ea5e9;margin-bottom:10px;font-size:11px;letter-spacing:.1em">Q1 2025</div><div class="h2" style="font-size:15px;color:#ffffff">LATAM Expansion</div></div><div style="flex:1;min-width:150px;padding:24px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;text-align:center"><div class="label" style="color:#0ea5e9;margin-bottom:10px;font-size:11px;letter-spacing:.1em">Q3 2025</div><div class="h2" style="font-size:15px;color:#ffffff">$50M ARR</div></div><div style="flex:1;min-width:150px;padding:24px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;text-align:center"><div class="label" style="color:#0ea5e9;margin-bottom:10px;font-size:11px;letter-spacing:.1em">Q1 2026</div><div class="h2" style="font-size:15px;color:#ffffff">APAC Launch</div></div><div style="flex:1;min-width:150px;padding:24px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;text-align:center"><div class="label" style="color:#0ea5e9;margin-bottom:10px;font-size:11px;letter-spacing:.1em">Q4 2026</div><div class="h2" style="font-size:15px;color:#ffffff">Series B</div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+<section class="s" data-index="10" data-intent="ask">
+<div class="si" style="background:#0a1628">
+<canvas class="bg" data-shader="aurora" data-colors="#1a3a5c,#0d2847,#4da8c9,#0a1628" data-speed="0.26"></canvas>
+<div class="slide-content" style="position:relative;z-index:10">
+<div style="display:flex;flex-direction:column;justify-content:center;height:100%;align-items:center"><div style="text-align:center"><div class="label" style="color:#0ea5e9;margin-bottom:14px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:600">the ask</div><div class="mono" style="font-size:clamp(64px,9vw,120px);font-weight:800;line-height:.9;color:#ffffff">$12M</div><div class="body" style="color:rgba(255,255,255,.55);margin-top:14px;font-size:20px">Series A Round</div><div style="display:flex;justify-content:center"><div style="margin-top:40px;display:flex;gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;width:fit-content"><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">40%</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Engineering</div></div><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">35%</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Go-to-Market</div></div><div style="padding:20px 36px;background:rgba(255,255,255,.03);text-align:center"><div class="mono" style="font-size:26px;font-weight:700;color:#ffffff">25%</div><div style="margin-top:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Compliance</div></div></div></div></div>
+</div>
+<div class="grain"></div>
+<div class="vignette"></div>
+</div>
+</section>
+
+</div>
+<button class="nav" id="pv" onclick="go(cur-1)" aria-label="Previous slide">&#8592;</button>
+<button class="nav" id="nx" onclick="go(cur+1)" aria-label="Next slide">&#8594;</button>
+<div id="dt" role="tablist" aria-label="Slide navigation"></div>
+<script>
+
+const VERT=`attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0,1);}`;
+const NOISE=`precision highp float;uniform float u_time;uniform vec2 u_res;uniform vec3 u_c0,u_c1,u_c2,u_c3;
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec2 mod289v2(vec2 x){return x-floor(x*(1./289.))*289.;}
+vec3 permute(vec3 x){return mod289((x*34.+1.)*x);}
+float snoise(vec2 v){const vec4 C=vec4(.211324865,.366025404,-.577350269,.024390243);vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx);vec2 i1=x0.x>x0.y?vec2(1,0):vec2(0,1);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289v2(i);vec3 p=permute(permute(i.y+vec3(0,i1.y,1.))+i.x+vec3(0,i1.x,1.));vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m=m*m;vec3 x=2.*fract(p*C.www)-1.,h=abs(x)-.5,ox=floor(x+.5),a0=x-ox;m*=1.79284291400159-.85373472095314*(a0*a0+h*h);vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}`;
+const _S={
+nebula:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.06;float n1=snoise(uv*1.2+t*.4)*.5+.5;float n2=snoise(uv*2.5-t*.3+2.)*.5+.5;float n3=snoise(uv*4.+t*.2+5.)*.5+.5;float n4=snoise(uv*.8-t*.15+8.)*.5+.5;float cloud=n1*.4+n2*.3+n3*.15+n4*.15;cloud=smoothstep(.25,.75,cloud);vec3 col=u_c3;col=mix(col,u_c0,smoothstep(.3,.6,cloud)*n4);col=mix(col,u_c1,smoothstep(.4,.7,cloud)*(1.-uv.y*.5));col=mix(col,u_c2,smoothstep(.6,.9,cloud)*.4);col+=u_c2*smoothstep(.82,.95,n3*n2)*.15;col*=.8+.2*(1.-smoothstep(.3,.9,length((uv-.5)*1.4)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.02-.01);gl_FragColor=vec4(col,1.);}`,
+flowing:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.05;float n1=snoise(vec2(uv.x*.8+t*.5,uv.y*2.5+t*.1))*.5+.5;float n2=snoise(vec2(uv.x*1.2-t*.3,uv.y*3.5-t*.08)+3.)*.5+.5;float n3=snoise(vec2(uv.x*.5+t*.2,uv.y*1.8+t*.05)+7.)*.5+.5;float flow=n1*.5+n2*.3+n3*.2;flow=smoothstep(.2,.8,flow);float hBias=smoothstep(0.,1.,uv.x);vec3 col=u_c3;col=mix(col,u_c0,flow*(1.-hBias*.4));col=mix(col,u_c1,flow*hBias*.6);col=mix(col,u_c2,(1.-flow)*smoothstep(.5,.9,n3)*.2);col+=vec3(smoothstep(.45,.55,n1)*smoothstep(.4,.6,n2)*.08);col*=.85+.15*(1.-smoothstep(.4,.95,length((uv-.5)*vec2(1.5,1.2))));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.015-.0075);gl_FragColor=vec4(col,1.);}`,
+prismatic:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.07;float n1=snoise(uv*2.+vec2(t*.4,-t*.2))*.5+.5;float n2=snoise(uv*2.5+vec2(-t*.3,t*.5)+4.)*.5+.5;float n3=snoise(uv*1.8+vec2(t*.2,t*.3)+8.)*.5+.5;float z1=smoothstep(.4,.6,n1);float z2=smoothstep(.42,.62,n2);float z3=smoothstep(.48,.68,n3);vec3 col=u_c3*.8;col=mix(col,u_c0,z1*.5);col=mix(col,u_c1,z2*.4);col=mix(col,u_c2,z3*.35);col+=mix(u_c2,u_c3,.5)*z1*z2*z3*.2;col*=.82+.18*(1.-smoothstep(.3,.9,length((uv-.5)*1.3)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.02-.01);gl_FragColor=vec4(col,1.);}`,
+wash:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.03;float n1=snoise(uv*.6+t*.2)*.5+.5;float n2=snoise(uv*.4-t*.15+3.)*.5+.5;float n3=snoise(uv*.8+t*.1+6.)*.5+.5;n1=pow(n1,1.5);n2=pow(n2,1.3);vec3 col=u_c3;col=mix(col,u_c0,n1*.6);col=mix(col,u_c1,n2*.5);col=mix(col,u_c2,n3*.2);col=mix(col,u_c0,smoothstep(.2,.8,dot(uv,vec2(.6,.4)))*.15);col*=.9+.1*(1.-smoothstep(.5,1.,length((uv-.5)*1.1)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.012-.006);gl_FragColor=vec4(col,1.);}`,
+aurora:NOISE+`void main(){vec2 uv=gl_FragCoord.xy/u_res;float t=u_time*.05;float n1=snoise(vec2(uv.x*3.+t*.4,uv.y*.5+t*.02))*.5+.5;float n2=snoise(vec2(uv.x*2.-t*.3,uv.y*.8-t*.015)+4.)*.5+.5;float n3=snoise(vec2(uv.x*4.+t*.2,uv.y*.3+t*.01)+8.)*.5+.5;float b1=smoothstep(.3,.7,n1)*smoothstep(.2,.6,sin(uv.y*3.14+n2*2.)*.5+.5);float b2=smoothstep(.35,.65,n2)*smoothstep(.3,.7,sin(uv.y*2.+n3)*.5+.5);vec3 col=u_c3;col=mix(col,u_c0,b1*.6);col=mix(col,u_c1,b2*.5);col=mix(col,u_c2,b1*b2*.3);col*=.7+.3*smoothstep(1.,.0,uv.y);col+=vec3(smoothstep(.6,.8,n1)*smoothstep(.55,.75,n2)*.1)*u_c2;col*=.85+.15*(1.-smoothstep(.4,.95,length((uv-.5)*1.3)));col+=vec3(fract(sin(dot(uv+t,vec2(12.9898,78.233)))*43758.5453)*.015-.0075);gl_FragColor=vec4(col,1.);}`,
+};
+function _hexGL(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];}
+function _initGL(c){const st=c.dataset.shader||'nebula';const cols=c.dataset.colors.split(',').map(x=>_hexGL(x.trim()));const spd=parseFloat(c.dataset.speed)||.25;const gl=c.getContext('webgl',{alpha:false});if(!gl)return;function _c(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;}const prog=gl.createProgram();gl.attachShader(prog,_c(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,_c(gl.FRAGMENT_SHADER,_S[st]||_S.nebula));gl.linkProgram(prog);gl.useProgram(prog);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(prog,'a_pos');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.uniform3fv(gl.getUniformLocation(prog,'u_c0'),cols[0]);gl.uniform3fv(gl.getUniformLocation(prog,'u_c1'),cols[1]);gl.uniform3fv(gl.getUniformLocation(prog,'u_c2'),cols[2]);gl.uniform3fv(gl.getUniformLocation(prog,'u_c3'),cols[3]);const uT=gl.getUniformLocation(prog,'u_time'),uR=gl.getUniformLocation(prog,'u_res');function rs(){const d=Math.min(devicePixelRatio,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height);gl.uniform2f(uR,c.width,c.height);}rs();window.addEventListener('resize',rs);let s=performance.now();(function r(){gl.uniform1f(uT,(performance.now()-s)/1000*spd);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(r);})();}
+document.querySelectorAll('canvas.bg').forEach(_initGL);
+
+let cur=0;const N=11,sl=[...document.querySelectorAll('.s')],dc=document.getElementById('dt'),bar=document.getElementById('progress');
+for(let i=0;i<N;i++){const b=document.createElement('button');b.className='dd';b.onclick=()=>go(i);dc.appendChild(b);}
+const dt=[...dc.querySelectorAll('.dd')];
+function go(n){if(n===cur||n<0||n>=N)return;sl[cur].classList.add('exit');sl[cur].classList.remove('on');dt[cur].classList.remove('on');setTimeout(()=>sl[cur-1>=0?cur-1:0].classList.remove('exit'),600);cur=n;sl[cur].classList.add('on');dt[cur].classList.add('on');bar.style.width=((cur+1)/N*100)+'%';}
+document.addEventListener('keydown',e=>{if(['ArrowRight',' '].includes(e.key)){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
+sl[0].classList.add('on');dt[0].classList.add('on');bar.style.width=(1/N*100)+'%';
+</script>
+</body></html>

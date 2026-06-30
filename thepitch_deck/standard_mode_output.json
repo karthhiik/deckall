@@ -1,0 +1,343 @@
+{
+  "mode": "standard",
+  "deck_title": "Digital Vaults Investor Pitch",
+  "narrative_arc": "pitch_deck",
+  "n_slides": 10,
+  "duration_ms": 133219,
+  "slides": [
+    {
+      "index": 0,
+      "intent": "title",
+      "layout": "title-only",
+      "headline": "Digital Vaults Investor Pitch",
+      "subheadline": "Securing digital assets against quantum computing threats",
+      "bullets": [
+        "Quantum Computers Will Break the Internet's Locks - Medium Use strong, unique passwords with a password manager.",
+        "What is Lattice-Based Cryptography?",
+        "Quantum Secure Vault: Protect Assets with New Layer of Authorization ..."
+      ],
+      "body": "",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Introduce the company and the problem of quantum computing threats. Transition into the solution that Digital Vaults provides.",
+      "citations": [
+        {
+          "url": "https://medium.com/@phanindra208/quantum-computers-will-break-the-internets-locks-6b63cbae991a",
+          "title": ""
+        },
+        {
+          "url": "https://www.ssh.com/academy/how-quantum-safe-cryptography-protects-data-in-era-of-quantum-computing",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "intent": "problem",
+      "layout": "two-column",
+      "headline": "Quantum Threat Looms",
+      "subheadline": "Current cryptography may not withstand quantum computing power",
+      "bullets": [
+        "Lattice problems resist classical and quantum attacks",
+        "Quantum computers threaten existing cryptography",
+        "Strong security guarantees are needed for data protection"
+      ],
+      "body": "As quantum computing advances, the security of digital assets is at risk. Traditional cryptography may not be enough to protect against quantum threats.",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Highlight the vulnerability of current cryptography to quantum computing power. Emphasize the need for strong security guarantees to protect digital assets.",
+      "citations": [
+        {
+          "url": "https://faculty.eng.ufl.edu/sandip/wp-content/uploads/sites/681/2026/02/csur19.pdf",
+          "title": ""
+        },
+        {
+          "url": "https://medium.com/@phanindra208/quantum-computers-will-break-the-internets-locks-6b63cbae991a",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "intent": "solution",
+      "layout": "two-column",
+      "headline": "How We Solve It at Digital Vaults",
+      "subheadline": null,
+      "bullets": [
+        "Why are we integrating quantum-resistant encryption now?"
+      ],
+      "body": null,
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Cover solution for this pitch",
+      "citations": []
+    },
+    {
+      "index": 3,
+      "intent": "unique_advantage",
+      "layout": "two-column",
+      "headline": "Lattice Cryptography Advantage",
+      "subheadline": "Outlasts Quantum Computer Threats with Strong Security",
+      "bullets": [
+        "Lattice-based encryption resists quantum attacks",
+        "Strong security with larger key sizes",
+        "Supports homomorphic encryption techniques"
+      ],
+      "body": "Digital Vaults utilizes lattice-based cryptography to protect assets from quantum threats, providing strong security guarantees and efficient performance.",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Our unique advantage lies in our use of lattice-based cryptography, which provides strong security against quantum attacks. This allows us to protect our customers' assets with a high level of security and efficiency. With the rise of quantum computing, our solution is well-positioned to meet the evolving security needs of the market.",
+      "citations": []
+    },
+    {
+      "index": 4,
+      "intent": "usp",
+      "layout": "two-column",
+      "headline": "Lattice Cryptography Advantage",
+      "subheadline": "Outlasts Quantum Computer Threats with Advanced Security",
+      "bullets": [
+        "Lattice-based encryption resists quantum attacks",
+        "Supports homomorphic encryption for advanced security",
+        "Larger key sizes for strong security guarantees"
+      ],
+      "body": "Digital Vaults utilizes lattice-based cryptography to provide a secure solution against quantum computer threats, offering a higher level of security than traditional encryption methods.",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Our solution leverages lattice-based cryptography to stay ahead of quantum computer threats. This provides a strong security guarantee, supported by advanced cryptographic techniques like homomorphic encryption. With larger key sizes, we ensure the security of our users' assets.",
+      "citations": [
+        {
+          "url": "https://www.ssh.com/academy/what-is-lattice-based-cryptography-beginners-guide-to-post-quantum-security",
+          "title": ""
+        },
+        {
+          "url": "https://medium.com/@phanindra208/quantum-computers-will-break-the-internets-locks-6b63cbae991a",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "intent": "how_it_works",
+      "layout": "diagram",
+      "headline": "Digital Vaults Security",
+      "subheadline": "Lattice cryptography protects family office data from quantum threats",
+      "bullets": [
+        "Digital Vaults: Protect family office data agai",
+        "g lattice cryptography"
+      ],
+      "body": "Digital Vaults: Protect family office data agai. g lattice cryptography",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Data Ingestion"
+          },
+          {
+            "id": "b",
+            "label": "Lattice-Based Encryption"
+          },
+          {
+            "id": "c",
+            "label": "Secure Storage"
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "Data Encrypted"
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "Secure Transmission"
+          }
+        ]
+      },
+      "image_prompt": null,
+      "speaker_notes": "Digital Vaults uses lattice-based cryptography to protect family office data. This method is more secure against quantum attacks than traditional encryption methods. The process involves data ingestion, lattice-based encryption, and secure storage.",
+      "citations": [
+        {
+          "url": "https://faculty.eng.ufl.edu/sandip/wp-content/uploads/sites/681/2026/02/csur19.pdf",
+          "title": ""
+        },
+        {
+          "url": "https://medium.com/@phanindra208/quantum-computers-will-break-the-internets-locks-6b63cbae991a",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "intent": "market",
+      "layout": "stat-hero",
+      "headline": "Quantifying the Market Opportunity",
+      "subheadline": null,
+      "bullets": [
+        "Quantum computing threatens the same cryptography that secures ..."
+      ],
+      "body": null,
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Cover market for this pitch",
+      "citations": []
+    },
+    {
+      "index": 7,
+      "intent": "business_model",
+      "layout": "two-column",
+      "headline": "Secure Data Storage Revenue",
+      "subheadline": "Family offices pay for lattice-based cryptography protection",
+      "bullets": [
+        "Lattice cryptography secures data against quantum threats",
+        "Family offices subscribe for Digital Vaults data protection",
+        "Annual contracts provide predictable revenue streams"
+      ],
+      "body": "Digital Vaults generates revenue through subscription-based secure data storage for family offices, utilizing lattice-based cryptography for protection against quantum threats.",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Explain how Digital Vaults secures data for family offices using lattice-based cryptography, and how this generates revenue through subscription-based contracts.",
+      "citations": [
+        {
+          "url": "https://faculty.eng.ufl.edu/sandip/wp-content/uploads/sites/681/2026/02/csur19.pdf",
+          "title": ""
+        },
+        {
+          "url": "https://www.ssh.com/academy/what-is-lattice-based-cryptography-beginners-guide-to-post-quantum-security",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "intent": "competition",
+      "layout": "comparison",
+      "headline": "Lattice Cryptography Advantage",
+      "subheadline": "Protecting family office data from quantum threats with advanced encryption",
+      "bullets": [
+        "Digital Vaults: Protect family office data agai",
+        "g lattice cryptography"
+      ],
+      "body": "Digital Vaults: Protect family office data agai. g lattice cryptography",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": {
+        "columns": [
+          {
+            "title": "Legacy Cryptography",
+            "items": [
+              "Vulnerable to quantum attacks",
+              "Relies on factorization and discrete logarithms",
+              "Breakable by quantum computers"
+            ]
+          },
+          {
+            "title": "Lattice-Based Cryptography",
+            "items": [
+              "Resistant to quantum attacks",
+              "Uses larger key sizes for strong security",
+              "Supports advanced cryptographic techniques"
+            ],
+            "highlight": true
+          }
+        ]
+      },
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Our lattice-based cryptography provides a secure solution for family offices, protecting their data from quantum threats. This advanced encryption method is resistant to quantum attacks and offers strong security guarantees.",
+      "citations": [
+        {
+          "url": "https://www.ssh.com/academy/what-is-lattice-based-cryptography-beginners-guide-to-post-quantum-security",
+          "title": ""
+        },
+        {
+          "url": "https://medium.com/@phanindra208/quantum-computers-will-break-the-internets-locks-6b63cbae991a",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "intent": "go_to_market",
+      "layout": "two-column",
+      "headline": "Protecting Family Data",
+      "subheadline": "Lattice cryptography secures family office assets from quantum threats",
+      "bullets": [
+        "Lattice-based encryption resists quantum attacks",
+        "Advanced cryptographic techniques like homomorphic encryption",
+        "Strong security guarantees against classical and quantum attacks"
+      ],
+      "body": "Digital Vaults uses lattice-based cryptography to protect family office data, ensuring strong security guarantees against both classical and quantum attacks.",
+      "stat_blocks": [],
+      "quote": null,
+      "chart": null,
+      "table": null,
+      "timeline": null,
+      "comparison": null,
+      "diagram": null,
+      "image_prompt": null,
+      "speaker_notes": "Our go-to-market strategy focuses on protecting family office data with lattice-based cryptography, providing a secure solution against quantum threats. This approach ensures the confidentiality and integrity of sensitive information.",
+      "citations": [
+        {
+          "url": "https://www.ssh.com/academy/what-is-lattice-based-cryptography-beginners-guide-to-post-quantum-security",
+          "title": ""
+        },
+        {
+          "url": "https://www.ssh.com/academy/how-quantum-safe-cryptography-protects-data-in-era-of-quantum-computing",
+          "title": ""
+        }
+      ]
+    }
+  ]
+}

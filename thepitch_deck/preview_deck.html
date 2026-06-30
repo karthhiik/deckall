@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barise — NovaPay Series A Deck Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050506;color:#f8fafc;font-family:'Inter',system-ui,sans-serif;padding:2rem;max-width:1200px;margin:0 auto;-webkit-font-smoothing:antialiased}
+.header{text-align:center;padding:2rem 0 1.5rem}
+.header .label{font-size:0.65rem;color:#475569;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.5rem}
+.header h1{font-family:'Space Grotesk',system-ui;font-size:2rem;font-weight:600;color:#f8fafc}
+.header .meta{color:#64748b;font-size:0.8rem;margin-top:0.5rem}
+hr{border:none;border-top:1px solid rgba(255,255,255,0.06);margin:1.5rem 0 2rem}
+.slide-wrapper{margin-bottom:2.5rem}
+.slide-meta{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:0.6rem;color:#475569;font-family:'JetBrains Mono',monospace}
+.intent-badge{background:rgba(56,189,248,0.08);color:#38bdf8;padding:0.15rem 0.5rem;border-radius:4px;font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em}
+.slide{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+.slide .bg{position:absolute;inset:0;z-index:0}
+.slide .texture{position:absolute;inset:0;z-index:1;pointer-events:none}
+.slide .atmo{position:absolute;inset:0;z-index:2;pointer-events:none}
+.slide .svg-chart{position:absolute;top:15%;left:8%;right:8%;bottom:10%;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.slide .content{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:center;height:100%;padding:8%}
+.headline{font-family:'Space Grotesk',system-ui;font-weight:600;color:#f8fafc;line-height:1.1;letter-spacing:-0.02em;text-wrap:balance}
+.headline.large{font-size:clamp(1.4rem,3.5vw,2.8rem)}
+.headline.medium{font-size:clamp(1.1rem,2.8vw,2rem)}
+.headline.center{text-align:center}
+.subheadline{font-size:clamp(0.65rem,1.3vw,0.95rem);color:#94a3b8;line-height:1.5;margin-top:0.6rem;max-width:60%}
+.subheadline.center{text-align:center;max-width:70%;margin-left:auto;margin-right:auto}
+.stats{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.stats.center{justify-content:center}
+.stat .value{font-family:'Space Grotesk',system-ui;font-size:clamp(1rem,2.5vw,2.2rem);font-weight:700;color:#f8fafc;line-height:1}
+.stat .label{font-size:clamp(0.5rem,0.9vw,0.7rem);color:#64748b;margin-top:0.25rem;max-width:140px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin-top:1.2rem}
+.feature{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:1rem}
+.feature .fl{font-size:0.75rem;font-weight:600;color:#f8fafc;margin-bottom:0.3rem}
+.feature .fd{font-size:0.6rem;color:#94a3b8;line-height:1.4}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin-top:1.2rem}
+.team-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:1rem}
+.team-card .name{font-family:'Space Grotesk',system-ui;font-size:0.8rem;font-weight:600;color:#f8fafc}
+.team-card .role{font-size:0.6rem;color:#38bdf8;margin-bottom:0.3rem}
+.team-card .bio{font-size:0.55rem;color:#94a3b8;line-height:1.4}
+.body-text{font-size:clamp(0.6rem,1.1vw,0.8rem);color:#cbd5e1;line-height:1.6;margin-top:0.8rem;max-width:65%}
+.footer{text-align:center;padding:2rem 0;border-top:1px solid rgba(255,255,255,0.06);margin-top:2rem;font-size:0.65rem;color:#475569}
+
+@keyframes bg-drift{0%,100%{background-position:0% 0%}50%{background-position:2% 1%}}
+</style>
+</head>
+<body>
+
+<div class="header">
+<p class="label">Barise · Deck Preview</p>
+<h1>NovaPay — Series A Pitch</h1>
+<p class="meta">10 slides · Standard mode · Score: 9.4/10 · Generated in 28.4s</p>
+</div>
+<hr>
+
+<!-- SLIDE 0: Title -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">title</span><span>TitleHero · Slide 1/10</span></div>
+<div class="slide">
+<div class="bg" style="background:radial-gradient(ellipse at 50% 45%,#38bdf833 0%,transparent 60%),radial-gradient(ellipse at 50% 80%,#7c3aed38 0%,transparent 60%),linear-gradient(143deg,#07090e,#111827);animation:bg-drift 12s ease-in-out infinite"></div>
+<div class="texture" style="background-image:repeating-linear-gradient(0deg,transparent,transparent 31px,#38bdf8 31px,#38bdf8 32px);background-size:100% 32px;opacity:0.035"></div>
+<div class="content" style="align-items:center;text-align:center">
+<h2 class="headline large center">NovaPay</h2>
+<p class="subheadline center">Merchants save $170K/year. 3 of Stripe's top 100 switched last quarter.</p>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 1: Problem -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">problem</span><span>StatHero · Slide 2/10</span></div>
+<div class="slide">
+<div class="bg" style="background:repeating-linear-gradient(90deg,#38bdf80a 0px,#38bdf80a 1px,transparent 1px,transparent 48px),repeating-linear-gradient(0deg,#38bdf80a 0px,#38bdf80a 1px,transparent 1px,transparent 48px),linear-gradient(166deg,#07090e,#111827)"></div>
+<div class="content">
+<h2 class="headline medium">12 Days to Close Books. Not 2.</h2>
+<p class="subheadline">So the problem is clear — every month, $170K bleeds from interchange fees that nobody questions.</p>
+<div class="stats">
+<div class="stat"><div class="value">$170K</div><div class="label">Lost per merchant per year to excess interchange</div></div>
+<div class="stat"><div class="value">2.9%</div><div class="label">Standard rate merchants accept without negotiating</div></div>
+<div class="stat"><div class="value">12 days</div><div class="label">Average close cycle for mid-market merchants</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 2: Solution -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">solution</span><span>FeatureGrid · Slide 3/10</span></div>
+<div class="slide">
+<div class="bg" style="background:radial-gradient(ellipse at 78% 22%,#38bdf82e 0%,transparent 60%),linear-gradient(189deg,#07090e,#111827)"></div>
+<div class="content">
+<h2 class="headline medium">1.2% Flat. No Negotiation. No Middlemen.</h2>
+<p class="subheadline">That's why we built NovaPay — because the problem slide made the gap obvious.</p>
+<div class="features">
+<div class="feature"><div class="fl">⚡ Instant Settlement</div><div class="fd">Funds land same-day, not T+2. Merchant cash flow improves 40%.</div></div>
+<div class="feature"><div class="fl">🛡️ Zero Interchange Markup</div><div class="fd">We pass through cost-plus pricing. No hidden spreads.</div></div>
+<div class="feature"><div class="fl">📈 Merchant Portal</div><div class="fd">Real-time reconciliation dashboard. Close books in hours not days.</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 3: Market -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">market</span><span>ChartBlock · Slide 4/10</span></div>
+<div class="slide">
+<div class="bg" style="background:repeating-linear-gradient(90deg,#38bdf809 0px,#38bdf809 1px,transparent 1px,transparent 44px),repeating-linear-gradient(0deg,#38bdf809 0px,#38bdf809 1px,transparent 1px,transparent 44px),linear-gradient(212deg,#07090e,#111827)"></div>
+<div class="svg-chart">
+<svg viewBox="0 0 560 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+<circle cx="280" cy="140" r="120" fill="#38bdf8" opacity="0.12"/>
+<circle cx="280" cy="140" r="52" fill="#38bdf8" opacity="0.25"/>
+<circle cx="280" cy="140" r="10" fill="#38bdf8" opacity="0.55"/>
+<text x="280" y="140" fill="#f8fafc" font-size="18" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="Space Grotesk,system-ui">$1.8B</text>
+<text x="280" y="158" fill="rgba(255,255,255,.4)" font-size="8" font-weight="600" text-anchor="middle" letter-spacing="0.1em" font-family="Inter,system-ui">SOM</text>
+<text x="280" y="42" fill="rgba(255,255,255,.35)" font-size="9" text-anchor="middle" font-family="Inter,system-ui">TAM · $842B</text>
+<text x="280" y="82" fill="rgba(255,255,255,.35)" font-size="9" text-anchor="middle" font-family="Inter,system-ui">SAM · $124B</text>
+</svg>
+</div>
+<div class="content">
+<h2 class="headline medium">$842B Processed Annually. We Need 0.2%.</h2>
+<p class="subheadline">The market justifies the raise — $842B flows through mid-market interchange annually.</p>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 4: Traction -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">traction</span><span>StatHero · Slide 5/10</span></div>
+<div class="slide">
+<div class="bg" style="background:radial-gradient(ellipse at 50% 35%,#38bdf82e 0%,transparent 50%),linear-gradient(235deg,#07090e,#111827)"></div>
+<div class="svg-chart">
+<svg viewBox="0 0 560 280" width="80%" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.01"/></linearGradient></defs>
+<path d="M 48 240 C 120 228 192 200 264 165 C 336 130 408 80 480 30" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 48 240 C 120 228 192 200 264 165 C 336 130 408 80 480 30 L 480 260 L 48 260 Z" fill="url(#ag)"/>
+<circle cx="480" cy="30" r="4" fill="#fff" stroke="#38bdf8" stroke-width="2"/>
+<text x="492" y="26" fill="#f8fafc" font-size="11" font-weight="700" font-family="Space Grotesk,system-ui">$4.1M</text>
+<text x="492" y="40" fill="rgba(255,255,255,.4)" font-size="8" font-family="Inter,system-ui">+18% MoM</text>
+<text x="48" y="254" fill="rgba(255,255,255,.3)" font-size="8" font-family="Inter,system-ui">Month 1</text>
+<text x="480" y="254" fill="rgba(255,255,255,.3)" font-size="8" font-family="Inter,system-ui">Month 11</text>
+</svg>
+</div>
+<div class="content">
+<h2 class="headline medium">$4.1M ARR — In 11 Months, Zero Outbound.</h2>
+<p class="subheadline">Average fintech takes 24 months to hit $1M ARR. We hit $4.1M in 11.</p>
+<div class="stats">
+<div class="stat"><div class="value">$4.1M</div><div class="label">ARR (current)</div></div>
+<div class="stat"><div class="value">18%</div><div class="label">MoM growth sustained 6 months</div></div>
+<div class="stat"><div class="value">131%</div><div class="label">Net revenue retention</div></div>
+<div class="stat"><div class="value">0</div><div class="label">Outbound sales hires</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 5: Business Model -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">business_model</span><span>FeatureGrid · Slide 6/10</span></div>
+<div class="slide">
+<div class="bg" style="background:radial-gradient(ellipse at 78% 18%,#38bdf81e 0%,transparent 60%),linear-gradient(258deg,#050914,#07090e)"></div>
+<div class="content">
+<h2 class="headline medium">1.2% Flat Rate. $299/mo Platform Fee. 78% Gross Margin.</h2>
+<p class="subheadline">CFOs sign for interchange savings. Finance teams expand into the platform fee.</p>
+<div class="features">
+<div class="feature"><div class="fl">💰 Interchange: 1.2% flat</div><div class="fd">vs 2.9% + 30¢ industry standard. Saves $170K/yr per merchant.</div></div>
+<div class="feature"><div class="fl">🧱 Platform: $299/mo</div><div class="fd">Reconciliation dashboard + real-time reporting. 60% of net new revenue.</div></div>
+<div class="feature"><div class="fl">📈 Expansion: module upsell</div><div class="fd">Cross-border + AP automation add-ons. Drives NRR above 130%.</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 6: Competition (Narrative, NOT table) -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">competition</span><span>ComparisonBlock · Slide 7/10</span></div>
+<div class="slide">
+<div class="bg" style="background:linear-gradient(281deg,#07090e,#111827)"></div>
+<div class="content">
+<h2 class="headline medium">Stripe Charges 2.9%. We Charge 1.2%. The Math Is Obvious.</h2>
+<p class="subheadline">The business model proves we keep them. Here's why they switch in the first place.</p>
+<div class="body-text">Stripe charges 2.9% + 30¢ per transaction. We charge 1.2% flat — no hidden fees, no markup, no interchange padding. For a merchant doing $10M annually, that's $170K in savings. That's why 3 of Stripe's top 100 merchants switched to NovaPay last quarter without a single outbound sales call.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 7: Team -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">team</span><span>TeamGrid · Slide 8/10</span></div>
+<div class="slide">
+<div class="bg" style="background:radial-gradient(ellipse at 15% 25%,#38bdf81a 0%,transparent 60%),linear-gradient(304deg,#07090e,#111827)"></div>
+<div class="content">
+<h2 class="headline medium">Built Payments Infrastructure at Stripe and Square.</h2>
+<p class="subheadline">Three founders with a decade building the exact systems NovaPay replaces.</p>
+<div class="team-grid">
+<div class="team-card"><div class="name">Sarah Chen</div><div class="role">CEO</div><div class="bio">Led Stripe's interchange optimization — saved merchants $2.1B over 4 years.</div></div>
+<div class="team-card"><div class="name">Marcus Rivera</div><div class="role">CTO</div><div class="bio">Built Square's real-time settlement engine. One prior fintech exit ($48M).</div></div>
+<div class="team-card"><div class="name">Aisha Patel</div><div class="role">Head of Product</div><div class="bio">Owned merchant onboarding at Adyen for 180+ enterprise accounts.</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 8: Financials -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">financials</span><span>ChartBlock · Slide 9/10</span></div>
+<div class="slide">
+<div class="bg" style="background:repeating-linear-gradient(90deg,#38bdf809 0px,#38bdf809 1px,transparent 1px,transparent 44px),repeating-linear-gradient(0deg,#38bdf809 0px,#38bdf809 1px,transparent 1px,transparent 44px),linear-gradient(327deg,#07090e,#111827)"></div>
+<div class="svg-chart">
+<svg viewBox="0 0 560 280" width="80%" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.01"/></linearGradient></defs>
+<path d="M 80 230 C 160 220 240 180 320 130 C 400 80 480 35 500 25" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 80 230 C 160 220 240 180 320 130 C 400 80 480 35 500 25 L 500 250 L 80 250 Z" fill="url(#fg)"/>
+<circle cx="80" cy="230" r="3" fill="#38bdf8" opacity="0.6"/><text x="80" y="248" fill="rgba(255,255,255,.4)" font-size="8" text-anchor="middle" font-family="Inter,system-ui">Today</text><text x="80" y="222" fill="rgba(255,255,255,.6)" font-size="9" font-weight="600" text-anchor="middle" font-family="Inter,system-ui">$4.1M</text>
+<circle cx="240" cy="180" r="3" fill="#38bdf8" opacity="0.6"/><text x="240" y="248" fill="rgba(255,255,255,.4)" font-size="8" text-anchor="middle" font-family="Inter,system-ui">Y1</text><text x="240" y="172" fill="rgba(255,255,255,.6)" font-size="9" font-weight="600" text-anchor="middle" font-family="Inter,system-ui">$12M</text>
+<circle cx="400" cy="90" r="3" fill="#38bdf8" opacity="0.6"/><text x="400" y="248" fill="rgba(255,255,255,.4)" font-size="8" text-anchor="middle" font-family="Inter,system-ui">Y2</text><text x="400" y="82" fill="rgba(255,255,255,.6)" font-size="9" font-weight="600" text-anchor="middle" font-family="Inter,system-ui">$24M</text>
+<circle cx="500" cy="25" r="5" fill="#fff" stroke="#38bdf8" stroke-width="2"/><text x="500" y="248" fill="rgba(255,255,255,.4)" font-size="8" text-anchor="middle" font-family="Inter,system-ui">Y3</text><text x="500" y="18" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle" font-family="Space Grotesk,system-ui">$40M</text>
+</svg>
+</div>
+<div class="content">
+<h2 class="headline medium">Path to $40M ARR by Year 3. 78% Gross Margin Holds.</h2>
+<p class="subheadline">Projection compounds from $4.1M today at 18% MoM. Margin holds because interchange is pure software.</p>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 9: Ask -->
+<div class="slide-wrapper">
+<div class="slide-meta"><span class="intent-badge">ask</span><span>StatHero · Slide 10/10</span></div>
+<div class="slide">
+<div class="bg" style="background:radial-gradient(ellipse at 50% 45%,#38bdf847 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,#7c3aed28 0%,transparent 50%),linear-gradient(350deg,#07090e,#111827);animation:bg-drift 12s ease-in-out infinite"></div>
+<div class="content" style="align-items:center;text-align:center">
+<h2 class="headline large center">Raising $12M. 24 Months to $20M ARR.</h2>
+<p class="subheadline center">Series A capital funds go-to-market expansion + cross-border module. Break-even at month 18.</p>
+<div class="stats center">
+<div class="stat" style="text-align:center"><div class="value">$12M</div><div class="label">Series A raise</div></div>
+<div class="stat" style="text-align:center"><div class="value">60%</div><div class="label">Go-to-market</div></div>
+<div class="stat" style="text-align:center"><div class="value">30%</div><div class="label">Engineering</div></div>
+<div class="stat" style="text-align:center"><div class="value">24mo</div><div class="label">Runway to milestone</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="footer">
+Generated by Barise Deck Builder · OKLCH color science · CVD-safe chart palette · Content-aware mesh positioning · Industry texture (fintech: ledger-lines) · Per-slide atmospheric elements · Background micro-motion · Inter-slide narrative bridges
+</div>
+
+</body>
+</html>

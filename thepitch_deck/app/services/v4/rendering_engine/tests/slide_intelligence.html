@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Slide Intelligence System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;font-family:system-ui,-apple-system,sans-serif;color:#fff;padding:40px}
+h1{font-size:24px;margin-bottom:8px}
+.subtitle{color:#666;font-size:14px;margin-bottom:40px}
+.section{margin-bottom:40px}
+.section-title{font-size:14px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;border-bottom:1px solid #222;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#111;border:1px solid #222;border-radius:8px;padding:16px}
+.card-title{font-size:14px;font-weight:600;margin-bottom:8px}
+.card-desc{font-size:12px;color:#666;margin-bottom:12px}
+.tag{display:inline-block;padding:3px 8px;border-radius:4px;font-size:10px;margin-right:4px;margin-bottom:4px}
+.tag-pattern{background:#1a3a1a;color:#4ade80}
+.tag-shade{background:#1a1a3a;color:#818cf8}
+.tag-bad{background:#3a1a1a;color:#f87171}
+.tag-emotion{background:#3a2a1a;color:#fbbf24}
+pre{background:#000;padding:16px;border-radius:8px;font-size:11px;overflow-x:auto;line-height:1.6}
+.code{color:#a5f3fc}
+.comment{color:#666}
+.string{color:#fde047}
+.key{color:#c4b5fd}
+.test-area{margin-top:40px;padding:24px;background:#111;border-radius:8px;border:1px solid #222}
+.test-btn{padding:12px 24px;background:linear-gradient(135deg,#6366F1,#EC4899);border:none;border-radius:6px;color:#fff;font-weight:600;cursor:pointer;margin-right:12px}
+.test-output{margin-top:20px;font-family:monospace;font-size:12px;white-space:pre-wrap;color:#4ade80}
+select{padding:8px 12px;border-radius:5px;background:#1a1a1a;border:1px solid #333;color:#fff;font-size:12px;margin-right:12px}
+</style>
+</head>
+<body>
+
+<h1>🧠 Slide Intelligence System</h1>
+<p class="subtitle">Psychologically-backed pattern/shade selection for pitch decks</p>
+
+<div class="section">
+<div class="section-title">❌ Blacklisted Combos (NEVER USE)</div>
+<div class="grid">
+<div class="card">
+<div class="card-title">Dead Combos</div>
+<div class="card-desc">These pattern+shade combinations produce dull, lifeless results</div>
+<span class="tag tag-bad">Gradient + Editorial</span>
+<span class="tag tag-bad">Gradient + Soft</span>
+<span class="tag tag-bad">Clouds + Soft</span>
+<span class="tag tag-bad">Clouds + Editorial</span>
+<span class="tag tag-bad">Silk + Soft</span>
+<span class="tag tag-bad">Silk + Editorial</span>
+</div>
+<div class="card">
+<div class="card-title">Why They Fail</div>
+<div class="card-desc">Technical reasons for failure</div>
+<p style="font-size:11px;color:#888;line-height:1.6">
+• <b>Editorial</b> desaturates colors → kills vibrancy<br>
+• <b>Soft</b> has weak contrast → looks washed out<br>
+• <b>Gradient</b> is simple → needs strong shade to compensate<br>
+• <b>Clouds</b> can be flat → needs Cinema/Filmic for depth<br>
+• <b>Silk</b> can create dark blobs → needs careful shade pairing
+</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">✅ Slide Type → Pattern/Shade Rules</div>
+<div class="grid" id="rulesGrid"></div>
+</div>
+
+<div class="section">
+<div class="section-title">📊 The Emotional Arc</div>
+<pre>
+<span class="comment">// Energy levels through a pitch deck</span>
+
+Position    Emotion        Energy    Allowed Patterns           Allowed Shades
+─────────────────────────────────────────────────────────────────────────────────
+OPENING     Hook/Grab      HIGH      Aurora, Organic            Cinema
+EARLY       Tension        MEDIUM    Organic, Flow              Filmic
+MID-EARLY   Relief         MEDIUM    Clouds, Flow               Filmic, Natural  
+MIDDLE      Grounding      CALM      Flow, Gradient*            Natural, Filmic
+MID-LATE    Understanding  CALM      Gradient*, Silk*           Filmic, Natural
+LATE        Momentum       RISING    Silk*, Flow                Cinema, Filmic
+PRE-CLOSE   Trust          WARM      Aurora, Clouds             Cinema+Lifted
+CLOSING     Action         PEAK      Aurora                     Cinema
+
+<span class="comment">* These patterns require careful shade pairing (see blacklist)</span>
+</pre>
+</div>
+
+<div class="test-area">
+<div class="section-title">🧪 Test the Intelligence</div>
+<select id="slideType">
+<option value="title">Title / Cover</option>
+<option value="problem">Problem</option>
+<option value="solution">Solution</option>
+<option value="market">Market / TAM</option>
+<option value="product">Product / How It Works</option>
+<option value="traction">Traction / Metrics</option>
+<option value="team">Team</option>
+<option value="competition">Competition</option>
+<option value="business_model">Business Model</option>
+<option value="timeline">Timeline / Roadmap</option>
+<option value="vision">Vision</option>
+<option value="ask">Ask / CTA</option>
+<option value="closing">Thank You / Closing</option>
+</select>
+<select id="prevPattern">
+<option value="">Previous Pattern: None</option>
+<option value="Aurora">Previous: Aurora</option>
+<option value="Flow">Previous: Flow</option>
+<option value="Clouds">Previous: Clouds</option>
+<option value="Organic">Previous: Organic</option>
+<option value="Silk">Previous: Silk</option>
+<option value="Gradient">Previous: Gradient</option>
+</select>
+<button class="test-btn" onclick="testSelection()">Get Recommendation</button>
+<button class="test-btn" style="background:#333" onclick="generateFullDeck()">Generate Full 8-Slide Deck</button>
+<div class="test-output" id="output"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// SLIDE INTELLIGENCE SYSTEM
+// Precise pattern/shade selection with NO room for error
+// ═══════════════════════════════════════════════════════════════════════════
+
+var SlideIntelligence = {
+  
+  // ═══ BLACKLIST: NEVER USE THESE COMBOS ═══
+  // These produce dull, dead, lifeless backgrounds
+  BLACKLIST: [
+    'Gradient+Editorial',
+    'Gradient+Soft',
+    'Clouds+Soft',
+    'Clouds+Editorial',
+    'Silk+Soft',
+    'Silk+Editorial',
+    'Organic+Soft',      // Can wash out
+    'Organic+Editorial'  // Loses tension
+  ],
+  
+  // ═══ SLIDE TYPE DEFINITIONS ═══
+  // Each type has: emotion, energy, allowed patterns, allowed shades, preferred combos
+  SLIDE_TYPES: {
+    
+    // OPENING - High energy, memorable
+    title: {
+      emotion: 'HOOK',
+      energy: 'HIGH',
+      patterns: ['Aurora'],  // Aurora ONLY for title - most dramatic
+      shades: ['Cinema'],
+      preferred: ['Aurora+Cinema'],
+      contrast: 'Medium',
+      description: 'Dramatic opening, grab attention, memorable first impression'
+    },
+    
+    // TENSION - Uncomfortable, urgent
+    problem: {
+      emotion: 'TENSION',
+      energy: 'MEDIUM-HIGH',
+      patterns: ['Organic', 'Flow'],
+      shades: ['Filmic', 'Cinema'],
+      preferred: ['Organic+Filmic', 'Flow+Filmic'],
+      contrast: 'Soft',
+      description: 'Create discomfort, make the pain real, urgency'
+    },
+    
+    // RELIEF - Opening up, hope
+    solution: {
+      emotion: 'RELIEF',
+      energy: 'MEDIUM',
+      patterns: ['Clouds', 'Flow'],
+      shades: ['Filmic', 'Natural'],
+      preferred: ['Clouds+Filmic', 'Flow+Natural'],
+      contrast: 'Soft',
+      description: 'Tension breaks, clarity emerges, "aha moment"'
+    },
+    
+    // GROUNDING - Credible, data-focused
+    market: {
+      emotion: 'GROUNDING',
+      energy: 'CALM',
+      patterns: ['Flow', 'Aurora'],  // NOT Gradient alone - too boring
+      shades: ['Natural', 'Filmic'],
+      preferred: ['Flow+Natural', 'Aurora+Filmic'],
+      contrast: 'Soft',
+      description: 'Trust, stability, let the data shine'
+    },
+    
+    // UNDERSTANDING - Clear, sophisticated
+    product: {
+      emotion: 'UNDERSTANDING',
+      energy: 'CALM',
+      patterns: ['Gradient', 'Flow', 'Silk'],
+      shades: ['Filmic', 'Natural', 'Cinema'],  // Gradient MUST have Filmic/Cinema
+      preferred: ['Gradient+Filmic', 'Flow+Natural', 'Silk+Cinema'],
+      contrast: 'Soft',
+      description: 'Show how it works, elegant, intelligent'
+    },
+    
+    // MOMENTUM - Energy, progress
+    traction: {
+      emotion: 'MOMENTUM',
+      energy: 'RISING',
+      patterns: ['Silk', 'Flow', 'Aurora'],
+      shades: ['Cinema', 'Filmic'],
+      preferred: ['Silk+Cinema', 'Flow+Cinema', 'Aurora+Filmic'],
+      contrast: 'Soft',
+      description: 'Excitement, progress, things are moving!'
+    },
+    
+    // TRUST - Warm, human
+    team: {
+      emotion: 'TRUST',
+      energy: 'WARM',
+      patterns: ['Aurora', 'Clouds', 'Flow'],
+      shades: ['Cinema', 'Natural'],
+      preferred: ['Aurora+Cinema', 'Flow+Natural'],
+      contrast: 'Lifted',  // Lifted for optimism
+      description: 'Warmth, competence, human connection'
+    },
+    
+    // CONTRAST - Differentiation
+    competition: {
+      emotion: 'CONTRAST',
+      energy: 'MEDIUM',
+      patterns: ['Organic', 'Flow', 'Gradient'],
+      shades: ['Filmic', 'Cinema'],
+      preferred: ['Organic+Cinema', 'Gradient+Filmic'],
+      contrast: 'Medium',
+      description: 'Stand out, differentiation, us vs them'
+    },
+    
+    // LOGIC - Business clarity
+    business_model: {
+      emotion: 'LOGIC',
+      energy: 'CALM',
+      patterns: ['Flow', 'Gradient', 'Silk'],
+      shades: ['Filmic', 'Natural'],
+      preferred: ['Flow+Filmic', 'Gradient+Filmic'],
+      contrast: 'Soft',
+      description: 'Clear revenue model, how we make money'
+    },
+    
+    // PROGRESSION - Forward movement
+    timeline: {
+      emotion: 'PROGRESSION',
+      energy: 'MEDIUM',
+      patterns: ['Flow', 'Silk', 'Aurora'],
+      shades: ['Natural', 'Filmic'],
+      preferred: ['Flow+Natural', 'Silk+Filmic'],
+      contrast: 'Soft',
+      description: 'Roadmap, milestones, forward movement'
+    },
+    
+    // ASPIRATION - Dream big
+    vision: {
+      emotion: 'ASPIRATION',
+      energy: 'HIGH',
+      patterns: ['Aurora', 'Clouds'],
+      shades: ['Cinema', 'Filmic'],
+      preferred: ['Aurora+Cinema', 'Clouds+Filmic'],
+      contrast: 'Medium',
+      description: 'Big picture, the future, dream with us'
+    },
+    
+    // ACTION - Call to action, memorable
+    ask: {
+      emotion: 'ACTION',
+      energy: 'PEAK',
+      patterns: ['Aurora'],  // Aurora ONLY for ask - bookend with title
+      shades: ['Cinema'],
+      preferred: ['Aurora+Cinema'],
+      contrast: 'Medium',
+      description: 'Memorable close, inspire action, join us'
+    },
+    
+    // CLOSE - Graceful ending
+    closing: {
+      emotion: 'CLOSE',
+      energy: 'CALM',
+      patterns: ['Clouds', 'Flow', 'Aurora'],
+      shades: ['Natural', 'Filmic', 'Cinema'],
+      preferred: ['Clouds+Filmic', 'Flow+Natural'],
+      contrast: 'Lifted',
+      description: 'Thank you, graceful ending'
+    }
+  },
+  
+  // ═══ CHECK IF COMBO IS BLACKLISTED ═══
+  isBlacklisted: function(pattern, shade) {
+    return this.BLACKLIST.includes(pattern + '+' + shade);
+  },
+  
+  // ═══ GET VALID COMBOS FOR SLIDE TYPE ═══
+  getValidCombos: function(slideType) {
+    var type = this.SLIDE_TYPES[slideType];
+    if (!type) return [];
+    
+    var combos = [];
+    var self = this;
+    
+    type.patterns.forEach(function(pattern) {
+      type.shades.forEach(function(shade) {
+        if (!self.isBlacklisted(pattern, shade)) {
+          combos.push({
+            pattern: pattern,
+            shade: shade,
+            combo: pattern + '+' + shade,
+            isPreferred: type.preferred.includes(pattern + '+' + shade)
+          });
+        }
+      });
+    });
+    
+    return combos;
+  },
+  
+  // ═══ SELECT PATTERN/SHADE FOR A SLIDE ═══
+  // prevPattern: avoid repeating consecutive patterns
+  selectForSlide: function(slideType, prevPattern) {
+    var type = this.SLIDE_TYPES[slideType];
+    if (!type) {
+      console.error('Unknown slide type:', slideType);
+      return null;
+    }
+    
+    var combos = this.getValidCombos(slideType);
+    
+    // Filter out previous pattern to avoid repetition
+    if (prevPattern) {
+      var filtered = combos.filter(function(c) {
+        return c.pattern !== prevPattern;
+      });
+      // Only use filtered if we have options left
+      if (filtered.length > 0) {
+        combos = filtered;
+      }
+    }
+    
+    // Prefer the preferred combos
+    var preferred = combos.filter(function(c) { return c.isPreferred; });
+    if (preferred.length > 0) {
+      combos = preferred;
+    }
+    
+    // Random selection from valid options
+    var selected = combos[Math.floor(Math.random() * combos.length)];
+    
+    return {
+      pattern: selected.pattern,
+      shade: selected.shade,
+      contrast: type.contrast,
+      emotion: type.emotion,
+      energy: type.energy,
+      description: type.description
+    };
+  },
+  
+  // ═══ GENERATE FULL DECK ═══
+  // Given array of slide types, generate pattern/shade for each
+  generateDeck: function(slideTypes) {
+    var deck = [];
+    var prevPattern = null;
+    var self = this;
+    
+    slideTypes.forEach(function(slideType, index) {
+      var selection = self.selectForSlide(slideType, prevPattern);
+      selection.slideType = slideType;
+      selection.index = index + 1;
+      deck.push(selection);
+      prevPattern = selection.pattern;
+    });
+    
+    return deck;
+  },
+  
+  // ═══ STANDARD 8-SLIDE PITCH DECK ═══
+  generateStandardPitchDeck: function() {
+    return this.generateDeck([
+      'title',
+      'problem', 
+      'solution',
+      'market',
+      'product',
+      'traction',
+      'team',
+      'ask'
+    ]);
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// UI FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+function testSelection() {
+  var slideType = document.getElementById('slideType').value;
+  var prevPattern = document.getElementById('prevPattern').value || null;
+  
+  var result = SlideIntelligence.selectForSlide(slideType, prevPattern);
+  var validCombos = SlideIntelligence.getValidCombos(slideType);
+  
+  var output = '═══════════════════════════════════════════════════\n';
+  output += 'SLIDE TYPE: ' + slideType.toUpperCase() + '\n';
+  output += '═══════════════════════════════════════════════════\n\n';
+  output += 'Emotion:     ' + result.emotion + '\n';
+  output += 'Energy:      ' + result.energy + '\n';
+  output += 'Description: ' + result.description + '\n\n';
+  output += '─── RECOMMENDATION ───\n';
+  output += 'Pattern:     ' + result.pattern + '\n';
+  output += 'Shade:       ' + result.shade + '\n';
+  output += 'Contrast:    ' + result.contrast + '\n\n';
+  output += '─── ALL VALID COMBOS ───\n';
+  validCombos.forEach(function(c) {
+    output += (c.isPreferred ? '★ ' : '  ') + c.combo + '\n';
+  });
+  
+  document.getElementById('output').textContent = output;
+}
+
+function generateFullDeck() {
+  var deck = SlideIntelligence.generateStandardPitchDeck();
+  
+  var output = '═══════════════════════════════════════════════════════════════════\n';
+  output += '                    GENERATED 8-SLIDE PITCH DECK                    \n';
+  output += '═══════════════════════════════════════════════════════════════════\n\n';
+  
+  deck.forEach(function(slide) {
+    output += slide.index + '. ' + slide.slideType.toUpperCase().padEnd(12) + ' │ ';
+    output += slide.pattern.padEnd(10) + ' │ ';
+    output += slide.shade.padEnd(10) + ' │ ';
+    output += slide.contrast.padEnd(8) + ' │ ';
+    output += slide.emotion + '\n';
+  });
+  
+  output += '\n═══════════════════════════════════════════════════════════════════\n';
+  output += 'Energy Arc: ';
+  deck.forEach(function(slide) {
+    var bar = '';
+    switch(slide.energy) {
+      case 'HIGH': bar = '████'; break;
+      case 'PEAK': bar = '████'; break;
+      case 'RISING': bar = '███░'; break;
+      case 'MEDIUM-HIGH': bar = '███░'; break;
+      case 'MEDIUM': bar = '██░░'; break;
+      case 'WARM': bar = '██░░'; break;
+      case 'CALM': bar = '█░░░'; break;
+      default: bar = '██░░';
+    }
+    output += bar + ' ';
+  });
+  output += '\n';
+  
+  document.getElementById('output').textContent = output;
+}
+
+// Build rules grid
+function buildRulesGrid() {
+  var grid = document.getElementById('rulesGrid');
+  var types = SlideIntelligence.SLIDE_TYPES;
+  
+  Object.keys(types).forEach(function(key) {
+    var type = types[key];
+    var card = document.createElement('div');
+    card.className = 'card';
+    
+    var html = '<div class="card-title">' + key.replace('_', ' ').toUpperCase() + '</div>';
+    html += '<div class="card-desc">' + type.description + '</div>';
+    html += '<span class="tag tag-emotion">' + type.emotion + ' • ' + type.energy + '</span><br><br>';
+    
+    type.patterns.forEach(function(p) {
+      html += '<span class="tag tag-pattern">' + p + '</span>';
+    });
+    html += '<br>';
+    type.shades.forEach(function(s) {
+      html += '<span class="tag tag-shade">' + s + '</span>';
+    });
+    
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+}
+
+buildRulesGrid();
+</script>
+</body>
+</html>

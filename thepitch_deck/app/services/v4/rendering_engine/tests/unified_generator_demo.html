@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Unified Deck Generator Demo — System Wiring Visualization</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;font-family:'Inter',sans-serif;color:#fff;min-height:100vh;padding:40px}
+.header{max-width:1200px;margin:0 auto 40px}
+.header h1{font-size:32px;font-weight:800;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header p{color:#666;margin-top:8px;font-size:14px}
+.section{max-width:1200px;margin:0 auto 60px}
+.section-title{font-size:14px;color:#888;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-title::after{content:'';flex:1;height:1px;background:#222}
+.flow-diagram{background:#0a0a0a;border:1px solid #1a1a1a;border-radius:16px;padding:40px;position:relative;overflow:hidden}
+.flow-row{display:flex;gap:20px;align-items:stretch;margin-bottom:24px}
+.flow-box{flex:1;background:#111;border:1px solid #222;border-radius:12px;padding:20px}
+.flow-box.highlight{border-color:#6366f140;background:linear-gradient(135deg,#6366f108,transparent)}
+.flow-box h3{font-size:13px;font-weight:700;color:#888;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Unified Deck Generator</h1>
+<p>The missing wiring layer that connects ALL rendering systems together</p>
+</div>
+
+<div class="section">
+<div class="section-title">System Architecture</div>
+<div class="flow-diagram">
+<pre style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6366f1;line-height:1.6">
+┌────────────────────────────────────────────────────────────────────────────┐
+│                          UNIFIED DECK GENERATOR                            │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  INPUT: Company name, industry, slide content                              │
+│    ↓                                                                       │
+│  <span style="color:#22c55e">color_intelligence.select_palette()</span>                                       │
+│    → ShaderPalette with 50+ domain-matched colors                          │
+│    ↓                                                                       │
+│  FOR EACH SLIDE:                                                           │
+│    <span style="color:#f97316">slide_intelligence.select_for_slide()</span>                                   │
+│      → Pattern (Aurora/Flow/Silk...) + Shade (Cinema/Filmic/Natural)       │
+│      → <span style="color:#ec4899">Maps to ACTUAL shader colors from palette</span>  ← THE MISSING LINK       │
+│    ↓                                                                       │
+│    <span style="color:#a855f7">emotional_design_engine.generate_design_brief()</span>                         │
+│      → CSS recipes, composition rules, motion presets                      │
+│    ↓                                                                       │
+│    <span style="color:#0ea5e9">slide_compositor.decide_layout()</span>                                        │
+│      → Spatial zones, color hierarchy, Bible compliance                    │
+│    ↓                                                                       │
+│    <span style="color:#eab308">layout_engine.calculate_layout()</span>                                        │
+│      → Precise 8px-grid positions for all elements                         │
+│    ↓                                                                       │
+│    <span style="color:#14b8a6">texture_engine.generate_texture()</span> (for non-WebGL slides)                │
+│      → SVG textures (mesh_gradient, aurora, smoke, silk)                   │
+│    ↓                                                                       │
+│  RENDER: Complete HTML with WebGL shaders, SVG charts, animations          │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">The Problem This Solves</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div class="flow-box">
+<h3>❌ Before: Disconnected Systems</h3>
+<ul style="font-size:13px;color:#888;line-height:1.8;list-style:none">
+<li>• <span style="color:#f97316">slide_intelligence</span> outputs "Aurora + Cinema"</li>
+<li>• But shader needs actual hex colors → <span style="color:#ef4444">BROKEN LINK</span></li>
+<li>• <span style="color:#22c55e">color_intelligence</span> has 50+ palettes</li>
+<li>• But manual decks hardcode ONE palette → <span style="color:#ef4444">WASTED</span></li>
+<li>• <span style="color:#a855f7">emotional_design_engine</span> has CSS recipes</li>
+<li>• But LLM can't access them → <span style="color:#ef4444">IGNORED</span></li>
+<li>• <span style="color:#0ea5e9">texture_engine</span> has SVG generators</li>
+<li>• But nothing calls them → <span style="color:#ef4444">UNUSED</span></li>
+</ul>
+</div>
+<div class="flow-box highlight">
+<h3>✓ After: Unified Generator</h3>
+<ul style="font-size:13px;color:#888;line-height:1.8;list-style:none">
+<li>• <span style="color:#22c55e">ONE entry point</span> orchestrates ALL systems</li>
+<li>• Pattern/Shade → <span style="color:#22c55e">Actual shader colors</span> automatically</li>
+<li>• Palette <span style="color:#22c55e">auto-selected</span> from industry/content</li>
+<li>• Emotional engine <span style="color:#22c55e">drives CSS recipes</span></li>
+<li>• Layout engine <span style="color:#22c55e">positions elements</span> precisely</li>
+<li>• Texture engine used for <span style="color:#22c55e">non-WebGL slides</span></li>
+<li>• Content Bible <span style="color:#22c55e">validates everything</span></li>
+</ul>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Premium Backgrounds</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#08080c;font-family:system-ui,sans-serif;color:#fff}
+.header{padding:30px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05)}
+.header h1{font-size:28px;font-weight:700}
+.header p{color:rgba(255,255,255,0.4);font-size:13px;margin-top:6px}
+.tabs{display:flex;justify-content:center;gap:8px;padding:20px;flex-wrap:wrap}
+.tab{padding:10px 20px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);cursor:pointer;font-size:13px;transition:all .15s}
+.tab:hover{background:rgba(255,255,255,0.1)}
+.tab.on{background:rgba(99,102,241,0.3);border-color:rgba(99,102,241,0.5)}
+.preview{position:relative;width:100%;height:calc(100vh - 180px);min-height:400px}
+.preview canvas{position:absolute;inset:0;width:100%;height:100%}
+.demo{position:absolute;inset:0;display:flex;align-items:center;padding:60px}
+.demo h2{font-size:42px;font-weight:800;line-height:1.1}
+.demo p{font-size:16px;color:rgba(255,255,255,0.5);margin-top:16px;max-width:450px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Premium Background System</h1>
+<p>6 unique designs • Click tabs to switch</p>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="preview">
+<canvas id="c"></canvas>
+<div class="demo">
+<div>
+<div style="font-size:11px;color:#818CF8;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">SERIES A</div>
+<h2>We turn data into<br><span style="color:#818CF8">decisions</span></h2>
+<p>AI-powered analytics helping 500+ companies make faster, smarter business decisions.</p>
+</div>
+</div>
+</div>
+<script>
+var c=document.getElementById('c'),gl=c.getContext('webgl');
+function rs(){var d=Math.min(devicePixelRatio,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height);}
+rs();window.onresize=rs;
+
+var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}';
+var noise='vec3 m289(vec3 x){return x-floor(x/289.)*289.;}vec2 m289v(vec2 x){return x-floor(x/289.)*289.;}vec3 pm(vec3 x){return m289((x*34.+1.)*x);}float sn(vec2 v){vec4 C=vec4(.2113,.366,-.5774,.0244);vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx);vec2 i1=x0.x>x0.y?vec2(1,0):vec2(0,1);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=m289v(i);vec3 p=pm(pm(i.y+vec3(0,i1.y,1.))+i.x+vec3(0,i1.x,1.));vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m*m*m;vec3 x=2.*fract(p*C.www)-1.,h=abs(x)-.5,ox=floor(x+.5),a0=x-ox;m*=1.79-.85*(a0*a0+h*h);vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}';

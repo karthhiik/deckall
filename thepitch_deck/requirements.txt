@@ -1,0 +1,63 @@
+# Core
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+httpx>=0.27.0
+websockets>=12.0
+
+# MCP
+mcp[cli]>=1.0.0
+fastmcp>=2.0.0
+
+# Vector DB
+chromadb>=0.5.0
+
+# LLM Clients
+openai>=1.50.0
+groq>=0.9.0
+huggingface-hub>=0.20.0
+
+# Database & Cache
+motor>=3.3.0
+pymongo>=4.6.0
+redis>=5.0.0
+celery[redis]>=5.3.0
+
+# PPTX / PDF / HTML Generation
+python-pptx>=0.6.23
+python-docx>=1.1.0
+weasyprint>=61.0
+Pillow>=10.2.0
+playwright>=1.41.0
+matplotlib>=3.8.0
+jinja2>=3.1.0
+
+# Research APIs
+tavily-python>=0.3.0
+firecrawl-py>=0.0.16
+exa-py>=1.0.0
+
+# Storage
+azure-storage-blob>=12.19.0
+
+# Auth & Security
+python-jose[cryptography]>=3.3.0
+
+# Observability
+structlog>=24.1.0
+
+# Utilities
+aiofiles>=23.2.0
+tenacity>=8.2.0
+dirtyjson>=1.0.8
+
+# Profile Verification
+dnspython>=2.6.0
+rapidfuzz>=3.6.0
+
+# Document Parsing (Onboarding)
+unstructured[pdf,pptx]>=0.12.0
+python-magic>=0.4.27
+pytesseract>=0.3.10
